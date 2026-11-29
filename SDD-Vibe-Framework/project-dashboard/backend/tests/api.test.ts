@@ -1,0 +1,203 @@
+import { after, before, describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { FastifyInstance } from 'fastify';
+import { createDatabase } from '../src/db/database.js';
+import { DbAdapter } from '../src/db/adapter.js';
+import { buildServer } from '../src/server.js';
+import {
+  queueDashboardRequest,
+  readDashboardInbox,
+  syncTaskToDocs,
+  updateInboxStatus,
+} from '../src/services/agentBridge.js';
+
+describe('project-dashboard API (universal workspace sync)', () => {
+  let db: DbAdapter;
+  let app: FastifyInstance;
+  let tmpWorkspace: string;
+  const prevEnvRoot = process.env.SDD_WORKSPACE_ROOT;
+
+  before(async () => {
+    process.env.DISABLE_WORKSPACE_WATCHER = '1';
+    tmpWorkspace = fs.mkdtempSync(path.join(os.tmpdir(), 'sdd-api-test-'));
+    const repoRoot = path.resolve(process.cwd(), '../..');
+    fs.copyFileSync(path.join(repoRoot, 'AGENTS.md'), path.join(tmpWorkspace, 'AGENTS.md'));
+    fs.cpSync(path.join(repoRoot, 'docs'), path.join(tmpWorkspace, 'docs'), { recursive: true });
+    fs.cpSync(path.join(repoRoot, '.agents'), path.join(tmpWorkspace, '.agents'), { recursive: true });
+    process.env.SDD_WORKSPACE_ROOT = tmpWorkspace;
+    db = await createDatabase({ provider: 'sqlite', databaseUrl: ':memory:' });
+    app = await buildServer(db);
+  });
+
+  after(async () => {
+    await app.close();
+    await db.close();
+    if (prevEnvRoot === undefined) delete process.env.SDD_WORKSPACE_ROOT;
+    else process.env.SDD_WORKSPACE_ROOT = prevEnvRoot;
+    fs.rmSync(tmpWorkspace, { recursive: true, force: true });
+  });
+
+  it('GET /api/v1/health reports sqlite provider', async () => {
+    const res = await app.inject({ method: 'GET', url: '/api/v1/health' });
+    assert.equal(res.statusCode, 200);
+    const body = res.json();
+    assert.equal(body.ok, true);
+    assert.equal(body.dbProvider, 'sqlite');
+  });
+
+  it('GET /api/v1/bootstrap returns live SDD-Vibe-Framework project and workspaceContext', async () => {
+    const res = await app.inject({ method: 'GET', url: '/api/v1/bootstrap' });
+    assert.equal(res.statusCode, 200);
+    const body = res.json();
+    assert.ok(body.projects.length >= 1);
+    assert.equal(body.projects[0].id, 'proj-workspace');
+    assert.ok(body.workspaceContext);
+    assert.ok(Array.isArray(body.workspaceContext.commands));
+    assert.ok(body.workspaceContext.commands.length >= 1);
+    assert.ok(Array.isArray(body.workspaceContext.features));
+  });
+
+  it('POST /api/v1/workspace/sync re-scans workspace on demand', async () => {
+    const res = await app.inject({ method: 'POST', url: '/api/v1/workspace/sync' });
+    assert.equal(res.statusCode, 200);
+    const body = res.json();
+    assert.ok(body.workspaceContext.lastSyncedAt);
+  });
+
+  it('POST /api/v1/projects/:id/updates persists developer project update', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/v1/projects/proj-workspace/updates',
+      payload: {
+        authorId: 'mem-lead',
+        updateType: 'commit',
+        summary: 'Added universal workspace sync tests',
+        commitRef: 'test-ref-1',
+      },
+    });
+    assert.equal(res.statusCode, 201);
+    const created = res.json();
+    assert.equal(created.projectId, 'proj-workspace');
+    assert.equal(created.commitRef, 'test-ref-1');
+  });
+
+  it('POST /api/v1/tasks and PATCH /api/v1/tasks/:id persist Kanban status', async () => {
+    const createRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/tasks',
+      payload: {
+        projectId: 'proj-workspace',
+        title: 'Verify live SDD spec sync',
+        status: 'backlog',
+        priority: 'high',
+      },
+    });
+    assert.equal(createRes.statusCode, 201);
+    const taskId = createRes.json().id;
+
+    const patchRes = await app.inject({
+      method: 'PATCH',
+      url: `/api/v1/tasks/${taskId}`,
+      payload: { status: 'done' },
+    });
+    assert.equal(patchRes.statusCode, 200);
+    assert.equal(patchRes.json().status, 'done');
+  });
+
+  it('POST /api/v1/telemetry/events calculates cost and persists event', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/api/v1/telemetry/events',
+      payload: {
+        projectId: 'proj-workspace',
+        memberId: 'mem-agent-sdd',
+        model: 'gemini-2.5-flash-lite',
+        tier: 'lean',
+        command: '/testing-ca-agent',
+        inputTokens: 10000,
+        outputTokens: 2000,
+        cachedTokens: 4000,
+      },
+    });
+    assert.equal(res.statusCode, 201);
+    const body = res.json();
+    assert.equal(body.tier, 'lean');
+    assert.ok(body.costUsd > 0);
+  });
+
+  it('PATCH /api/v1/projects/:id updates project status and progress', async () => {
+    const res = await app.inject({
+      method: 'PATCH',
+      url: '/api/v1/projects/proj-workspace',
+      payload: { status: 'paused', progress: 82 },
+    });
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.json().status, 'paused');
+    assert.equal(res.json().progress, 82);
+  });
+
+  it('POST /api/v1/chat, /api/v1/boards, and /api/v1/members persist studio items', async () => {
+    const chatRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/chat',
+      payload: { senderId: 'mem-lead', content: '/status', kind: 'text' },
+    });
+    assert.equal(chatRes.statusCode, 201);
+    const chatBody = chatRes.json();
+    assert.ok(chatBody.reply);
+    assert.equal(chatBody.reply.senderId, 'mem-agent-sdd');
+    assert.ok(chatBody.reply.content.includes('branch'));
+
+    const delRes = await app.inject({ method: 'DELETE', url: '/api/v1/chat' });
+    assert.equal(delRes.statusCode, 200);
+    assert.equal(delRes.json().ok, true);
+
+    const boardRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/boards',
+      payload: { name: 'QA Squad', subtitle: 'Testing', memberIds: ['mem-lead'] },
+    });
+    assert.equal(boardRes.statusCode, 201);
+
+    const memberRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/members',
+      payload: { name: 'Nadia Kim', role: 'Staff Engineer', kind: 'human' },
+    });
+    assert.equal(memberRes.statusCode, 201);
+    assert.equal(memberRes.json().avatarInitials, 'NK');
+  });
+
+  it('agentBridge queues, updates inbox status, and syncs tasks to docs in temp workspace', () => {
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'sdd-bridge-'));
+    try {
+      fs.mkdirSync(path.join(tmpRoot, 'docs'), { recursive: true });
+      fs.writeFileSync(path.join(tmpRoot, 'docs', 'task.md'), '# Task\n', 'utf8');
+
+      const item = queueDashboardRequest(tmpRoot, {
+        kind: 'feature',
+        target: 'demo',
+        instruction: 'Add OAuth login endpoint',
+      });
+      assert.ok(item);
+      assert.equal(item.id, 'REQ-001');
+      assert.equal(item.status, 'PENDING');
+
+      const pending = readDashboardInbox(tmpRoot);
+      assert.equal(pending.length, 1);
+
+      const updated = updateInboxStatus(tmpRoot, 'REQ-001', 'DONE');
+      assert.equal(updated?.status, 'DONE');
+
+      syncTaskToDocs(tmpRoot, { id: 'TASK-99', title: 'Test bridge', status: 'done', priority: 'high' });
+      const taskMd = fs.readFileSync(path.join(tmpRoot, 'docs', 'task.md'), 'utf8');
+      assert.ok(taskMd.includes('TASK-99'));
+      assert.ok(taskMd.includes('[x]'));
+    } finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
+});

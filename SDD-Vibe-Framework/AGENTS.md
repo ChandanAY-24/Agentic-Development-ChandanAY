@@ -19,6 +19,7 @@ Canonical `.agents/` contracts (`.agents/commands/`, `.agents/skills/`) serve as
 - **MUST** maintain proper development log files (`*.log`) during all development, test runs, and debugging inside a separate `logs/` directory.
 - **MUST** establish complete domain knowledge and system design before Step 5 (First Prompting); if not manually prepared, ask the agent to formulate system design during planning and integrate it into Prompt 1.
 - **MUST** enforce staged web development (Frontend-First): build frontend first, verify design and features completely via interactive demo run (`/run-ca-agent`), then lock formal specs and proceed to TDD backend persistence, security, and maintenance.
+- **MUST** check `docs/dashboard-inbox.md` (and `GET http://localhost:4000/api/v1/agent/pending` if running) for `PENDING` dashboard updates/requests before starting work or when running `/implement-ca-agent` or `/task-ca-agent`, develop them per SDD-Vibe rules, and mark them `DONE`.
 - **MUST** preserve canonical project guidelines, approved specifications, and repository standards.
 - **MUST** rely on canonical `AGENTS.md` and `.agents/` as the single source of truth across all coding platforms.
 - **MUST NOT** assume external tools or uninstalled third-party skills exist.

@@ -1,0 +1,762 @@
+import React, { useMemo, useState } from 'react';
+import {
+  ArrowUpDown,
+  Calendar,
+  FolderPlus,
+  Play,
+  Plus,
+  Search,
+  ShieldCheck,
+  X,
+} from 'lucide-react';
+import { useWorkspace } from '../context/WorkspaceContext';
+import { api } from '../services/api';
+import { Priority, Project, ProjectStatus, TaskStatus, WorkspaceCheckResult } from '../types';
+import { QuickActionModal } from '../components/modals/QuickActionModal';
+
+const COLUMNS: Array<{ status: TaskStatus; label: string; dot: string }> = [
+  { status: 'backlog', label: 'To do', dot: '#a1a1aa' },
+  { status: 'in_progress', label: 'In progress', dot: '#38bdf8' },
+  { status: 'review', label: 'In review', dot: '#f59e0b' },
+  { status: 'done', label: 'Done', dot: '#84cc16' },
+];
+
+const PRIORITY_STYLE: Record<Priority, string> = {
+  low: 'bg-zinc-500/15 text-[var(--text-secondary)]',
+  medium: 'bg-amber-500/15 text-amber-600 dark:text-amber-300',
+  high: 'bg-rose-500/15 text-rose-600 dark:text-rose-300',
+  critical: 'bg-rose-600/25 text-rose-700 dark:text-rose-200',
+};
+
+export const ProjectsPage: React.FC = () => {
+  const { snapshot, moveTaskStatus, updateProject, refresh } = useWorkspace();
+  const [tab, setTab] = useState<'board' | 'tasks' | 'timeline' | 'sdd'>('board');
+  const [checkResult, setCheckResult] = useState<WorkspaceCheckResult | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [agentPrompt, setAgentPrompt] = useState('');
+  const [dispatching, setDispatching] = useState(false);
+  const [selectedProjectId, setSelectedProjectId] = useState<string>('all');
+  const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
+  const [drawerProject, setDrawerProject] = useState<Project | null>(null);
+  const [modalOpen, setModalOpen] = useState(false);
+  const [modalMode, setModalMode] = useState<'project' | 'task'>('task');
+
+  // Tasks list tab state
+  const [taskSearch, setTaskSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState<string>('all');
+  const [sortBy, setSortBy] = useState<'title' | 'dueDate' | 'hours'>('dueDate');
+
+  const filteredTasks = useMemo(() => {
+    const q = taskSearch.trim().toLowerCase();
+    return snapshot.tasks
+      .filter((t) => (selectedProjectId === 'all' ? true : t.projectId === selectedProjectId))
+      .filter((t) => (statusFilter === 'all' ? true : t.status === statusFilter))
+      .filter((t) => (!q ? true : t.title.toLowerCase().includes(q)))
+      .sort((a, b) => {
+        if (sortBy === 'title') return a.title.localeCompare(b.title);
+        if (sortBy === 'hours') return (b.estimatedHours ?? 8) - (a.estimatedHours ?? 8);
+        return a.dueDate.localeCompare(b.dueDate);
+      });
+  }, [snapshot.tasks, selectedProjectId, statusFilter, taskSearch, sortBy]);
+
+  const activeDrawerProject = drawerProject
+    ? snapshot.projects.find((p) => p.id === drawerProject.id) ?? drawerProject
+    : null;
+
+  return (
+    <div className="space-y-4">
+      {/* Top Tabs + Actions */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex items-center p-1 rounded-full glass-panel !rounded-full">
+          <button
+            type="button"
+            onClick={() => setTab('board')}
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1.5 ${
+              tab === 'board' ? 'tandeo-pill-active' : 'text-[var(--text-secondary)]'
+            }`}
+          >
+            Board <span className="opacity-70 font-mono">{filteredTasks.length}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab('tasks')}
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition ${
+              tab === 'tasks' ? 'tandeo-pill-active' : 'text-[var(--text-secondary)]'
+            }`}
+          >
+            Tasks
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab('timeline')}
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition ${
+              tab === 'timeline' ? 'tandeo-pill-active' : 'text-[var(--text-secondary)]'
+            }`}
+          >
+            Timeline
+          </button>
+          <button
+            type="button"
+            onClick={() => setTab('sdd')}
+            className={`px-4 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1.5 ${
+              tab === 'sdd' ? 'tandeo-pill-active' : 'text-[var(--text-secondary)]'
+            }`}
+          >
+            <ShieldCheck className="w-3.5 h-3.5" />
+            SDD Specs & Gate
+          </button>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => { setModalMode('project'); setModalOpen(true); }}
+            className="px-3.5 py-2 rounded-full glass-panel !rounded-full text-xs font-semibold text-[var(--text-primary)] flex items-center gap-1.5 hover:border-[var(--glass-border-hover)]"
+          >
+            <FolderPlus className="w-3.5 h-3.5" />
+            New project
+          </button>
+          <button
+            type="button"
+            onClick={() => { setModalMode('task'); setModalOpen(true); }}
+            className="px-3.5 py-2 rounded-full tandeo-pill-active text-xs font-semibold flex items-center gap-1.5"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            New task
+          </button>
+        </div>
+      </div>
+
+      {/* Project Filter Pills */}
+      <div className="flex items-center gap-2 overflow-x-auto pb-1">
+        <button
+          type="button"
+          onClick={() => setSelectedProjectId('all')}
+          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 transition ${
+            selectedProjectId === 'all'
+              ? 'tandeo-warm-card shadow-sm'
+              : 'glass-panel-subtle text-[var(--text-secondary)]'
+          }`}
+        >
+          All projects
+        </button>
+        {snapshot.projects.map((p) => (
+          <button
+            key={p.id}
+            type="button"
+            onClick={() => setSelectedProjectId(p.id)}
+            className={`px-3.5 py-1.5 rounded-full text-xs font-medium shrink-0 flex items-center gap-1.5 transition ${
+              selectedProjectId === p.id
+                ? 'tandeo-warm-card font-semibold shadow-sm'
+                : 'glass-panel-subtle text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: p.color ?? 'var(--accent-strong)' }} />
+            {p.name}
+          </button>
+        ))}
+      </div>
+
+      {/* BOARD TAB */}
+      {tab === 'board' && (
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+          {COLUMNS.map((col) => {
+            const colTasks = filteredTasks.filter((t) => t.status === col.status);
+            return (
+              <div
+                key={col.status}
+                onDragOver={(e) => e.preventDefault()}
+                onDrop={() => {
+                  if (draggedTaskId) {
+                    void moveTaskStatus(draggedTaskId, col.status);
+                    setDraggedTaskId(null);
+                  }
+                }}
+                className="glass-panel p-3.5 space-y-3 min-h-[420px]"
+              >
+                <div className="flex items-center justify-between px-1">
+                  <div className="flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full" style={{ backgroundColor: col.dot }} />
+                    <span className="text-xs font-semibold text-[var(--text-primary)]">{col.label}</span>
+                    <span className="text-xs font-mono text-[var(--text-muted)]">{colTasks.length}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setModalOpen(true)}
+                    className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                  >
+                    <Plus className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                <div className="space-y-2.5">
+                  {colTasks.map((t) => {
+                    const proj = snapshot.projects.find((p) => p.id === t.projectId);
+                    const member = snapshot.members.find((m) => m.id === t.assigneeId);
+                    return (
+                      <div
+                        key={t.id}
+                        draggable
+                        onDragStart={() => setDraggedTaskId(t.id)}
+                        className="p-3.5 rounded-2xl glass-panel-subtle glass-panel-hover cursor-grab active:cursor-grabbing space-y-2.5"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="flex items-center gap-1.5 text-[10px] font-medium text-[var(--text-muted)]">
+                            <span
+                              className="w-1.5 h-1.5 rounded-full"
+                              style={{ backgroundColor: proj?.color ?? 'var(--accent-strong)' }}
+                            />
+                            {proj?.name ?? 'Studio'}
+                          </span>
+                          <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold capitalize ${PRIORITY_STYLE[t.priority]}`}>
+                            {t.priority === 'medium' ? 'Med' : t.priority}
+                          </span>
+                        </div>
+
+                        <div className="text-sm font-semibold text-[var(--text-primary)] leading-snug">
+                          {t.title}
+                        </div>
+
+                        <div className="flex items-center justify-between pt-1">
+                          <div className="flex items-center gap-1.5 text-[11px] text-[var(--text-muted)]">
+                            <Calendar className="w-3 h-3" />
+                            <span>{t.dueDate}</span>
+                          </div>
+                          <div className="flex items-center gap-2">
+                            <span className="text-[11px] font-mono text-[var(--text-muted)]">
+                              {t.estimatedHours ?? 8}h
+                            </span>
+                            <div
+                              className="w-6 h-6 rounded-full flex items-center justify-center text-[9px] font-bold text-zinc-900"
+                              style={{ backgroundColor: member?.accentColor ?? '#a3e635' }}
+                              title={member?.name}
+                            >
+                              {member?.avatarInitials ?? 'TM'}
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+
+      {/* TASKS TAB */}
+      {tab === 'tasks' && (
+        <div className="glass-panel p-4 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="relative flex-1 min-w-[220px] max-w-sm">
+              <Search className="w-3.5 h-3.5 text-[var(--text-muted)] absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                value={taskSearch}
+                onChange={(e) => setTaskSearch(e.target.value)}
+                placeholder="Search tasks..."
+                className="w-full pl-9 pr-3 py-2 rounded-full glass-panel-subtle text-xs outline-none text-[var(--text-primary)]"
+              />
+            </div>
+            <div className="flex items-center gap-2">
+              <select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="px-3 py-1.5 rounded-full glass-panel-subtle text-xs outline-none text-[var(--text-primary)]"
+              >
+                <option value="all">All stages</option>
+                {COLUMNS.map((c) => (
+                  <option key={c.status} value={c.status}>{c.label}</option>
+                ))}
+              </select>
+              <button
+                type="button"
+                onClick={() =>
+                  setSortBy((s) => (s === 'dueDate' ? 'hours' : s === 'hours' ? 'title' : 'dueDate'))
+                }
+                className="px-3 py-1.5 rounded-full glass-panel-subtle text-xs flex items-center gap-1.5 text-[var(--text-secondary)]"
+              >
+                <ArrowUpDown className="w-3 h-3" />
+                Sort: {sortBy}
+              </button>
+            </div>
+          </div>
+
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-[var(--glass-border)] text-[var(--text-muted)]">
+                  <th className="py-2.5 px-3 font-medium">Task</th>
+                  <th className="py-2.5 px-3 font-medium">Project</th>
+                  <th className="py-2.5 px-3 font-medium">Stage</th>
+                  <th className="py-2.5 px-3 font-medium">Priority</th>
+                  <th className="py-2.5 px-3 font-medium">Assignee</th>
+                  <th className="py-2.5 px-3 font-medium">Due</th>
+                  <th className="py-2.5 px-3 font-medium text-right">Est.</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--glass-border)]">
+                {filteredTasks.map((t) => {
+                  const proj = snapshot.projects.find((p) => p.id === t.projectId);
+                  const member = snapshot.members.find((m) => m.id === t.assigneeId);
+                  return (
+                    <tr key={t.id} className="hover:bg-[var(--glass-bg-subtle)] transition">
+                      <td className="py-3 px-3 font-semibold text-[var(--text-primary)]">{t.title}</td>
+                      <td className="py-3 px-3 text-[var(--text-secondary)]">{proj?.name}</td>
+                      <td className="py-3 px-3">
+                        <select
+                          value={t.status}
+                          onChange={(e) => void moveTaskStatus(t.id, e.target.value as TaskStatus)}
+                          className="px-2 py-1 rounded-lg glass-panel-subtle text-[11px] outline-none"
+                        >
+                          {COLUMNS.map((c) => (
+                            <option key={c.status} value={c.status}>{c.label}</option>
+                          ))}
+                        </select>
+                      </td>
+                      <td className="py-3 px-3">
+                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold capitalize ${PRIORITY_STYLE[t.priority]}`}>
+                          {t.priority}
+                        </span>
+                      </td>
+                      <td className="py-3 px-3">{member?.name}</td>
+                      <td className="py-3 px-3 font-mono text-[var(--text-muted)]">{t.dueDate}</td>
+                      <td className="py-3 px-3 text-right font-mono">{t.estimatedHours ?? 8}h</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* TIMELINE TAB */}
+      {tab === 'timeline' && (
+        <div className="glass-panel p-5 space-y-4 overflow-x-auto">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="font-heading font-semibold text-base text-[var(--text-primary)]">
+                Projects over time
+              </h2>
+              <p className="text-xs text-[var(--text-muted)]">
+                Kick-off to deadline, shaded to progress · Click a project to inspect
+              </p>
+            </div>
+          </div>
+
+          <div className="min-w-[720px] relative space-y-3 pt-2">
+            {/* Month Header */}
+            <div className="grid grid-cols-12 text-xs text-[var(--text-muted)] pb-2 border-b border-[var(--glass-border)]">
+              <div className="col-span-3">Project</div>
+              <div className="col-span-9 grid grid-cols-5 text-center font-medium">
+                {[-2, -1, 0, 1, 2].map((offset) => {
+                  const d = new Date();
+                  d.setMonth(d.getMonth() + offset);
+                  return <span key={offset}>{d.toLocaleDateString([], { month: 'long' })}</span>;
+                })}
+              </div>
+            </div>
+
+            {/* Today Vertical Marker */}
+            <div className="relative space-y-3">
+              <div
+                className="absolute top-0 bottom-0 w-px bg-[var(--text-primary)]/40 z-10 pointer-events-none"
+                style={{ left: '72%' }}
+              >
+                <span className="absolute -top-5 -translate-x-1/2 px-2 py-0.5 rounded-full tandeo-pill-active text-[10px] font-semibold">
+                  Today
+                </span>
+              </div>
+
+              {snapshot.projects.map((p, idx) => {
+                const startPct = (idx % 3) * 14 + 4;
+                const widthPct = Math.max(24, Math.min(62, p.progress * 0.65));
+                return (
+                  <div
+                    key={p.id}
+                    onClick={() => setDrawerProject(p)}
+                    className="grid grid-cols-12 items-center py-2 px-2 rounded-xl hover:bg-[var(--glass-bg-subtle)] cursor-pointer transition"
+                  >
+                    <div className="col-span-3 pr-3">
+                      <div className="text-sm font-semibold text-[var(--text-primary)]">{p.name}</div>
+                      <div className="text-[11px] text-[var(--text-muted)]">
+                        {p.loggedHours ?? 120}h · due {p.deadline ?? '17 Dec'}
+                      </div>
+                    </div>
+                    <div className="col-span-9 relative h-9 flex items-center">
+                      <div
+                        className="h-8 rounded-full flex items-center justify-between px-3 shadow-sm transition-all"
+                        style={{
+                          marginLeft: `${startPct}%`,
+                          width: `${widthPct}%`,
+                          backgroundColor: p.color ?? 'var(--accent)',
+                          color: '#14180c',
+                        }}
+                      >
+                        <span className="text-xs font-semibold truncate">{p.name}</span>
+                        <div className="flex -space-x-1.5 shrink-0">
+                          {snapshot.members.slice(0, 3).map((m) => (
+                            <span
+                              key={m.id}
+                              className="w-5 h-5 rounded-full border border-white flex items-center justify-center text-[8px] font-bold bg-zinc-900 text-white"
+                            >
+                              {m.avatarInitials}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* SDD SPECS & QUALITY GATE TAB */}
+      {tab === 'sdd' && (
+        <div className="space-y-4">
+          <div className="glass-panel p-5 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="font-heading font-semibold text-base text-[var(--text-primary)]">
+                SDD-Vibe Living Specs & Quality Gate
+              </h2>
+              <p className="text-xs text-[var(--text-muted)]">
+                Live data parsed from docs/spec.md, docs/decision-log.md, git status, and logs/
+              </p>
+            </div>
+            <button
+              type="button"
+              disabled={checking}
+              onClick={async () => {
+                setChecking(true);
+                try {
+                  const res = await api.runWorkspaceCheck();
+                  setCheckResult(res);
+                } finally {
+                  setChecking(false);
+                }
+              }}
+              className="px-4 py-2 rounded-full tandeo-pill-active text-xs font-semibold flex items-center gap-1.5 disabled:opacity-50"
+            >
+              <Play className="w-3.5 h-3.5" />
+              {checking ? 'Running checks...' : 'Run check_docs & manifest'}
+            </button>
+          </div>
+
+          {checkResult && (
+            <div className="glass-panel p-4 space-y-2 text-xs">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className={`px-2.5 py-0.5 rounded-full font-semibold ${checkResult.docsOk ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-500'}`}>
+                  check_docs.py: {checkResult.docsOk ? 'PASS' : 'FAIL'}
+                </span>
+                <span className={`px-2.5 py-0.5 rounded-full font-semibold ${checkResult.manifestOk ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-500'}`}>
+                  manifest.py --check: {checkResult.manifestOk ? 'PASS' : 'FAIL'}
+                </span>
+              </div>
+              <pre className="p-3 rounded-xl bg-black/20 text-[11px] font-mono overflow-x-auto whitespace-pre-wrap">
+                {checkResult.docsOutput}{'\n'}{checkResult.manifestOutput}
+              </pre>
+            </div>
+          )}
+
+          {/* Agent Development Queue (Dashboard -> Agent) */}
+          <div className="glass-panel p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-sm font-heading font-semibold text-[var(--text-primary)]">
+                  Agent Development Queue ({snapshot.workspaceContext?.inbox?.length ?? 0})
+                </div>
+                <div className="text-xs text-[var(--text-muted)]">
+                  Updates here write to docs/dashboard-inbox.md so AI agents develop them automatically
+                </div>
+              </div>
+            </div>
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                if (!agentPrompt.trim() || dispatching) return;
+                setDispatching(true);
+                try {
+                  await api.dispatchToAgent({
+                    kind: 'feature',
+                    target: snapshot.projects[0]?.name ?? 'workspace',
+                    instruction: agentPrompt.trim(),
+                  });
+                  setAgentPrompt('');
+                  await refresh();
+                } finally {
+                  setDispatching(false);
+                }
+              }}
+              className="flex flex-wrap items-center gap-2"
+            >
+              <input
+                value={agentPrompt}
+                onChange={(e) => setAgentPrompt(e.target.value)}
+                placeholder="Describe a feature, fix, or update for the agent to develop..."
+                className="flex-1 min-w-[220px] px-3.5 py-2 rounded-full glass-panel-subtle text-xs outline-none text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
+              />
+              <button
+                type="submit"
+                disabled={dispatching || !agentPrompt.trim()}
+                className="px-4 py-2 rounded-full tandeo-pill-active text-xs font-semibold disabled:opacity-50"
+              >
+                {dispatching ? 'Queueing...' : 'Send to Agent'}
+              </button>
+            </form>
+            <div className="space-y-2 max-h-56 overflow-y-auto">
+              {(snapshot.workspaceContext?.inbox ?? []).map((item) => (
+                <div key={item.id} className="p-3 rounded-xl glass-panel-subtle flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div className="min-w-0 flex-1">
+                    <div className="font-semibold text-[var(--text-primary)]">
+                      {item.id} · {item.instruction}
+                    </div>
+                    <div className="text-[10px] font-mono text-[var(--text-muted)]">
+                      {item.kind} · {item.target} · {new Date(item.createdAt).toLocaleString()}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1 shrink-0">
+                    {(['PENDING', 'IN_PROGRESS', 'DONE'] as const).map((st) => (
+                      <button
+                        key={st}
+                        type="button"
+                        onClick={async () => {
+                          await api.updateInboxStatus(item.id, st);
+                          await refresh();
+                        }}
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-mono transition ${
+                          item.status === st
+                            ? 'tandeo-pill-active font-bold'
+                            : 'bg-black/10 dark:bg-white/10 text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                        }`}
+                      >
+                        {st}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+              {(snapshot.workspaceContext?.inbox?.length ?? 0) === 0 && (
+                <div className="text-xs text-[var(--text-muted)]">No queued agent requests yet.</div>
+              )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div className="glass-panel p-5 space-y-3">
+              <div className="text-sm font-heading font-semibold text-[var(--text-primary)]">
+                Feature Specs ({snapshot.workspaceContext?.features.length ?? 0})
+              </div>
+              <div className="space-y-2">
+                {(snapshot.workspaceContext?.features ?? []).map((f) => (
+                  <div key={f.id} className="p-3 rounded-xl glass-panel-subtle flex items-center justify-between gap-2 text-xs">
+                    <div className="min-w-0">
+                      <div className="font-semibold text-[var(--text-primary)] truncate">
+                        {f.id} · {f.title}
+                      </div>
+                      <div className="text-[10px] font-mono text-[var(--text-muted)] truncate">{f.filePath} · v{f.version}</div>
+                    </div>
+                    <span className="px-2 py-0.5 rounded-full bg-black/10 dark:bg-white/10 font-mono text-[10px] shrink-0">
+                      {f.status}
+                    </span>
+                  </div>
+                ))}
+                {(snapshot.workspaceContext?.features.length ?? 0) === 0 && (
+                  <div className="text-xs text-[var(--text-muted)]">No features indexed in docs/spec.md yet.</div>
+                )}
+              </div>
+            </div>
+
+            <div className="glass-panel p-5 space-y-3">
+              <div className="text-sm font-heading font-semibold text-[var(--text-primary)]">
+                Git Working Tree ({snapshot.workspaceContext?.gitDirtyCount ?? 0} modified)
+              </div>
+              <div className="space-y-1 max-h-40 overflow-y-auto">
+                {(snapshot.workspaceContext?.gitDirtyFiles ?? []).map((line) => (
+                  <div key={line} className="text-[11px] font-mono text-[var(--text-secondary)]">
+                    {line}
+                  </div>
+                ))}
+                {(snapshot.workspaceContext?.gitDirtyFiles?.length ?? 0) === 0 && (
+                  <div className="text-xs text-[var(--text-muted)]">Working tree clean.</div>
+                )}
+              </div>
+
+              <div className="pt-2 border-t border-[var(--glass-border)] text-sm font-heading font-semibold text-[var(--text-primary)]">
+                Logs ({snapshot.workspaceContext?.logs.length ?? 0})
+              </div>
+              <div className="space-y-2 max-h-44 overflow-y-auto">
+                {(snapshot.workspaceContext?.logs ?? []).map((l) => (
+                  <div key={l.file} className="p-2.5 rounded-xl glass-panel-subtle text-[11px]">
+                    <div className="flex justify-between font-mono font-semibold text-[var(--text-primary)]">
+                      <span>{l.file}</span>
+                      <span>{l.lines} lines</span>
+                    </div>
+                    {l.tailLines && l.tailLines.length > 0 && (
+                      <div className="mt-1 text-[10px] font-mono text-[var(--text-muted)] truncate">
+                        {l.tailLines[l.tailLines.length - 1]}
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Project Detail Slide-Over Drawer */}
+      {activeDrawerProject && (
+        <div
+          className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-xs"
+          onClick={() => setDrawerProject(null)}
+        >
+          <div
+            className="w-full max-w-md h-full glass-panel !rounded-l-3xl !rounded-r-none p-6 overflow-y-auto flex flex-col justify-between space-y-6"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="space-y-5">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h2 className="font-heading text-2xl font-bold text-[var(--text-primary)]">
+                    {activeDrawerProject.name}
+                  </h2>
+                  <p className="text-xs text-[var(--text-muted)] mt-0.5">
+                    {activeDrawerProject.client ?? activeDrawerProject.branch}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDrawerProject(null)}
+                  className="p-1.5 rounded-full glass-panel-subtle text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              <div className="flex items-start gap-2.5 text-sm text-[var(--text-secondary)]">
+                <span
+                  className="w-3 h-3 rounded-full mt-1 shrink-0"
+                  style={{ backgroundColor: activeDrawerProject.color ?? 'var(--accent-strong)' }}
+                />
+                <p>{activeDrawerProject.description}</p>
+              </div>
+
+              {/* Status Switcher */}
+              <div className="space-y-2">
+                <div className="text-xs font-semibold text-[var(--text-muted)]">Status</div>
+                <div className="inline-flex items-center gap-1.5">
+                  {(['active', 'paused', 'completed'] as ProjectStatus[]).map((st) => (
+                    <button
+                      key={st}
+                      type="button"
+                      onClick={() => void updateProject(activeDrawerProject.id, { status: st })}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold capitalize transition ${
+                        activeDrawerProject.status === st
+                          ? 'tandeo-pill-active'
+                          : 'glass-panel-subtle text-[var(--text-secondary)]'
+                      }`}
+                    >
+                      {st === 'completed' ? 'Done' : st}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Hours Budget */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-[var(--text-muted)]">Hours</span>
+                  <span className="font-mono font-semibold text-[var(--text-primary)]">
+                    {activeDrawerProject.loggedHours ?? 420} h of {activeDrawerProject.budgetHours ?? 600} h budget
+                  </span>
+                </div>
+                <div className="h-2.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                  <div
+                    className="h-full rounded-full"
+                    style={{
+                      width: `${Math.min(
+                        100,
+                        Math.round(
+                          ((activeDrawerProject.loggedHours ?? 420) /
+                            (activeDrawerProject.budgetHours ?? 600)) *
+                            100
+                        )
+                      )}%`,
+                      backgroundColor: activeDrawerProject.color ?? 'var(--accent-strong)',
+                    }}
+                  />
+                </div>
+              </div>
+
+              {/* Deadline & People */}
+              <div className="space-y-1.5">
+                <div className="text-xs text-[var(--text-muted)]">Deadline</div>
+                <div className="text-sm font-semibold text-[var(--text-primary)]">
+                  {activeDrawerProject.startDate ?? '—'} — {activeDrawerProject.deadline ?? '—'}
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <div className="text-xs text-[var(--text-muted)]">People</div>
+                <div className="flex items-center gap-1.5">
+                  {snapshot.members.slice(0, 6).map((m) => (
+                    <div
+                      key={m.id}
+                      className="w-8 h-8 rounded-full flex items-center justify-center text-[10px] font-bold text-zinc-900"
+                      style={{ backgroundColor: m.accentColor }}
+                      title={m.name}
+                    >
+                      {m.avatarInitials}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Tasks by Stage */}
+              <div className="space-y-2">
+                <div className="text-xs text-[var(--text-muted)]">Tasks by stage</div>
+                <div className="grid grid-cols-4 gap-2">
+                  {COLUMNS.map((c) => {
+                    const count = snapshot.tasks.filter(
+                      (t) => t.projectId === activeDrawerProject.id && t.status === c.status
+                    ).length;
+                    return (
+                      <div key={c.status} className="p-3 rounded-xl glass-panel-subtle text-center">
+                        <div className="font-heading text-lg font-bold text-[var(--text-primary)]">{count}</div>
+                        <div className="text-[10px] text-[var(--text-muted)]">{c.label}</div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                setModalMode('task');
+                setDrawerProject(null);
+                setModalOpen(true);
+              }}
+              className="w-full py-3 rounded-full tandeo-pill-active text-xs font-semibold flex items-center justify-center gap-2"
+            >
+              <Plus className="w-4 h-4" />
+              Add a task to {activeDrawerProject.name}
+            </button>
+          </div>
+        </div>
+      )}
+
+      <QuickActionModal
+        open={modalOpen}
+        initialMode={modalMode}
+        defaultProjectId={activeDrawerProject?.id}
+        onClose={() => setModalOpen(false)}
+      />
+    </div>
+  );
+};

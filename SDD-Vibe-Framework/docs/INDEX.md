@@ -51,6 +51,7 @@
 - [`risk-register.md`](risk-register.md) — Delivery and technical risk tracking.
 - [`decision-log.md`](decision-log.md) — Business, product and delivery decisions.
 - [`task.md`](task.md) — Scoped, traceable units of work.
+- [`dashboard-inbox.md`](dashboard-inbox.md) — Live queue of Project Dashboard requests & tasks for AI agents.
 - [`phases.md`](phases.md) — Release milestones and phase-level acceptance.
 - [`release-checklist.md`](release-checklist.md) — Evidence-based final ship/no-ship approval.
 - [`runbook.md`](runbook.md) — Incident response and operating procedures.

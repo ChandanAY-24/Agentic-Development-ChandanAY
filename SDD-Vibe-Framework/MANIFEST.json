@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 204,
+  "file_count_excluding_manifest": 267,
   "files": [
     {
       "path": ".agents/README.md",
@@ -348,7 +348,7 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "6a60f0051fe33c66581f1407a20855b4e5e345f8bb9c7170d846868875a04459"
+      "sha256": "d48b115df6312223972f164c60681078193b4658cfaaad08acc40d0bd50c3e12"
     },
     {
       "path": "CLAUDE.md",
@@ -384,7 +384,7 @@
     },
     {
       "path": "docs/INDEX.md",
-      "sha256": "66d11d27794403bddef1d9b874918ae6b5b6f0200be5a46fd21163469e8fd14d"
+      "sha256": "9b04e4e9ac7a547082e327ee700db23159fe68badff0f81700f78ae3c932d1e8"
     },
     {
       "path": "docs/acceptance-criteria.md",
@@ -445,6 +445,10 @@
     {
       "path": "docs/constitution.md",
       "sha256": "911e63789c7b6018e664049350cc2dbe6d7ddb496258b461ce8e4940f76e7c43"
+    },
+    {
+      "path": "docs/dashboard-inbox.md",
+      "sha256": "44af9be75f8d969e8882d86dba513815e0eff9e345bc7d7931510aacb3c49423"
     },
     {
       "path": "docs/database.md",
@@ -672,7 +676,7 @@
     },
     {
       "path": "docs/task.md",
-      "sha256": "05821871e4b71fcdce8a2a4297db7c40945cdb73c5512a05edc699c915947ca5"
+      "sha256": "a75ab5d8bb4d096f7893df0da784095ae5bacee71cab8ff44510e0633d9a0ef2"
     },
     {
       "path": "docs/tech-stacks.md",
@@ -720,7 +724,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "2ac4affc99f8a7abf8ab8ab52f29aec213dca51ef00537de02433564cc129e5f"
+      "sha256": "305d92e1175d9c5a1e6e6e924c7c88b05a4be6a15d3feb3776f3b7b40098fb0f"
     },
     {
       "path": "playbooks/01-Setup-Project.txt",
@@ -767,6 +771,250 @@
       "sha256": "e3af70247d45ce94964fa2ec62a04f089f15a1c327941f7cb22fa479ea40e232"
     },
     {
+      "path": "project-dashboard/.gitignore",
+      "sha256": "19a6b52c6a699241179cbbf22cd561c7916b6cc0ca1960c61186567fa62a9312"
+    },
+    {
+      "path": "project-dashboard/GEMINI.md",
+      "sha256": "44d7eb96f6358cf6249e321dce2b8594d15923c388822ec31cd0f6b1156aa68b"
+    },
+    {
+      "path": "project-dashboard/LICENSE",
+      "sha256": "95c533c86f4e32c92cbb1388827e2fc336ef2be037064b244563698a99ed945b"
+    },
+    {
+      "path": "project-dashboard/README.md",
+      "sha256": "e4b5d765ca52ffe5f083ca59a0d76496f555cf6758971714283e2e4926bb9f94"
+    },
+    {
+      "path": "project-dashboard/RUN_GUIDE.md",
+      "sha256": "8c90091f3aa5a446fbbd2aa80097230f147462eaa5e15db9c642dcbf61159a09"
+    },
+    {
+      "path": "project-dashboard/backend/.env.example",
+      "sha256": "b2fca479cb92c0407484dbc939273d6fc8c031b881fb624ef19b32a476887946"
+    },
+    {
+      "path": "project-dashboard/backend/package-lock.json",
+      "sha256": "0247470244786dd1c9dcab87420ce256544918d8c440d7dc9eb0b943bc0e4b3a"
+    },
+    {
+      "path": "project-dashboard/backend/package.json",
+      "sha256": "ef36d34dd775651606903ecccc16a43657bdd9f8f7d347b71920a0dab71556d1"
+    },
+    {
+      "path": "project-dashboard/backend/src/db/adapter.ts",
+      "sha256": "899658bd1b20c28e74756a7a0484ecf1848242a0e3bbc54d6f6a4d205f3f6361"
+    },
+    {
+      "path": "project-dashboard/backend/src/db/database.ts",
+      "sha256": "296db0f83cdf2658f5ce989fa9d7f11d8d7b286f4a1b5ab641abc9a6685965e6"
+    },
+    {
+      "path": "project-dashboard/backend/src/db/postgresAdapter.ts",
+      "sha256": "37f7a67828219c1cdf8a2b938609c6ecc49998dc4124ad6a670446a4fb128043"
+    },
+    {
+      "path": "project-dashboard/backend/src/db/schema.pg.sql",
+      "sha256": "0344f16b57f1473c62e45437efc93cdd4ce74bc78e0732b1f50662f7e1f5ab7a"
+    },
+    {
+      "path": "project-dashboard/backend/src/db/schema.sql",
+      "sha256": "0344f16b57f1473c62e45437efc93cdd4ce74bc78e0732b1f50662f7e1f5ab7a"
+    },
+    {
+      "path": "project-dashboard/backend/src/db/seed.ts",
+      "sha256": "b6a2abd52e7634167bae8874569b29b5b7d9f7d50ef99e9e4398e218718ed50f"
+    },
+    {
+      "path": "project-dashboard/backend/src/db/sqliteAdapter.ts",
+      "sha256": "d377ebb29406afddb70b80f5bd6833d8940997ad9d760f2988a2f3e45453769e"
+    },
+    {
+      "path": "project-dashboard/backend/src/routes/api.ts",
+      "sha256": "3cef2f395d1840e68ac75fee9dc0b6b6912e6a1d8ea708bfed741b3cebd7f41d"
+    },
+    {
+      "path": "project-dashboard/backend/src/server.ts",
+      "sha256": "55a324c0ab55afee989de7687186b01ca0386a9993af4d92b3de86256a5bb730"
+    },
+    {
+      "path": "project-dashboard/backend/src/services/agentBridge.ts",
+      "sha256": "5ab4c3adcd461cc90e6e3086fc4abde2d9786884a73c8e6e6944596d32b74286"
+    },
+    {
+      "path": "project-dashboard/backend/src/services/logger.ts",
+      "sha256": "17f6ae73bfadcbb89822806a23eb7e006310fa03c2e577e9fc87b9690398bc39"
+    },
+    {
+      "path": "project-dashboard/backend/src/services/telemetryService.ts",
+      "sha256": "3b38aa3bb30db39402fe4ac8f9e1c1c185c2ff7ec4760f45672498b7c6fe9e44"
+    },
+    {
+      "path": "project-dashboard/backend/src/services/workspaceScanner.ts",
+      "sha256": "7e317daec61b24d0c5cf1b0e54f5586081ad76ea4110545e9be170c481ac5663"
+    },
+    {
+      "path": "project-dashboard/backend/src/services/workspaceSync.ts",
+      "sha256": "9575878ccfeeaa9df1ce39d9c228163251cf1775971dc747b6d2a6cb938c78a8"
+    },
+    {
+      "path": "project-dashboard/backend/tests/api.test.ts",
+      "sha256": "be192bef5f02b8e06ec8b6e590fa669dbc88884664278ab69b351be3bb5fdb1e"
+    },
+    {
+      "path": "project-dashboard/backend/tests/telemetry.test.ts",
+      "sha256": "e0d65392bfb36adde6e4e9c34f448b6736cdea28c9b1006a8864007c58f72b7f"
+    },
+    {
+      "path": "project-dashboard/backend/tsconfig.json",
+      "sha256": "f3d2d8e20a70906aed0bf1b896e729025c05bdf101aa58dd748bc66318cf2788"
+    },
+    {
+      "path": "project-dashboard/docs/architecture/CONTROL_FLOW.md",
+      "sha256": "9dfccee201d90e9cef2d4f7307c7898e78aafc243b347f7b50d7002f1a8a6a19"
+    },
+    {
+      "path": "project-dashboard/docs/architecture/COUPLING_COHESION.md",
+      "sha256": "e2fa10ba8770851797ed59a40b550f21881eb9e530e6ed6eb0c651f9b83e10f1"
+    },
+    {
+      "path": "project-dashboard/docs/architecture/DFD.md",
+      "sha256": "04ea28a3e267bd0e6cfdeedbb65d9bde60fec6dc861b9ea38af24b043f4ec199"
+    },
+    {
+      "path": "project-dashboard/docs/architecture/HLD.md",
+      "sha256": "69e9e40f7f9693aec6bc88c28f9b36f086d51f63528c1c26f6df60a8192143c0"
+    },
+    {
+      "path": "project-dashboard/docs/architecture/LLD.md",
+      "sha256": "ea26bec65259810418bd9f939a76ff4250ed336a51a1bb42fcb571bc22f239c7"
+    },
+    {
+      "path": "project-dashboard/docs/architecture/UML.md",
+      "sha256": "01db874e1ea2a4ec896821435387faa992d15b1eccbd309ca1aa962c751fb139"
+    },
+    {
+      "path": "project-dashboard/docs/architecture/USE_CASES.md",
+      "sha256": "6aef7ab98a456c0f3d3042194abdafe6a2be34d8751321a49dcf967f3267a164"
+    },
+    {
+      "path": "project-dashboard/docs/architecture/WORKFLOW.md",
+      "sha256": "5e2ec7fb64465217c230b4bb7f107eeab27f80715de15ec306ee665968349c9e"
+    },
+    {
+      "path": "project-dashboard/frontend/index.html",
+      "sha256": "1fecb313427223fe64ae89913bab875fdc8f6045acfb77d67455fbe8a63ad51b"
+    },
+    {
+      "path": "project-dashboard/frontend/package-lock.json",
+      "sha256": "8acefabe36cb803028e39f66c0edbe2a908189d1edd763fb8f2dc8868a30ad7a"
+    },
+    {
+      "path": "project-dashboard/frontend/package.json",
+      "sha256": "c5c9567eab98fa7346b9d28e038293c30989a2db8098407925299487b5f066cf"
+    },
+    {
+      "path": "project-dashboard/frontend/postcss.config.js",
+      "sha256": "e32657baf631d7c5f4dc67b4b2ee0ec8e7d5b3c41860e09cddce7c0377cd80bc"
+    },
+    {
+      "path": "project-dashboard/frontend/src/App.tsx",
+      "sha256": "7c4688976c9e19663e3b35154c48759f6b89f3fc369aa601a82b26849c9e1e0e"
+    },
+    {
+      "path": "project-dashboard/frontend/src/components/layout/AppShell.tsx",
+      "sha256": "b0de0a406a787090c8acd0e1d3187bdd5ef84af42b5c77df754a5e5e4ce1807e"
+    },
+    {
+      "path": "project-dashboard/frontend/src/components/modals/CommandFinderModal.tsx",
+      "sha256": "30e5442b80801ca0d9eb4ac237d7b8d6c39fefbceeccdd34e38b6c8d881ca329"
+    },
+    {
+      "path": "project-dashboard/frontend/src/components/modals/QuickActionModal.tsx",
+      "sha256": "937b411688e18adfc89e21184a91ed394c48b865b450a3a0c91558f3ee7ab4ca"
+    },
+    {
+      "path": "project-dashboard/frontend/src/components/ui/Badges.tsx",
+      "sha256": "4e7fc35ce6b67d05028be21c30d4bc7b649237da61f0867d0d3ad424e81c5424"
+    },
+    {
+      "path": "project-dashboard/frontend/src/context/AppearanceContext.tsx",
+      "sha256": "f17e37fe2f67a2e5a5e63ef7fedab400e7632802d3867775671634257f1cf701"
+    },
+    {
+      "path": "project-dashboard/frontend/src/context/WorkspaceContext.tsx",
+      "sha256": "3c34f9e8e3f0feb3d1594f0da66781a9f87764b2cee4c1a9e9eae10bc08cb8be"
+    },
+    {
+      "path": "project-dashboard/frontend/src/data/seed.ts",
+      "sha256": "664bfa749da6d94a472702cdd139e9e3ed53622c7a04def895bcdccf7fd39e51"
+    },
+    {
+      "path": "project-dashboard/frontend/src/main.tsx",
+      "sha256": "b35e5f70ee285e1e35ff9ac7ae6b7238beea6d1b1b7993c84d9c3f16876c34c7"
+    },
+    {
+      "path": "project-dashboard/frontend/src/pages/AnalyticsPage.tsx",
+      "sha256": "dd53fbd9ff4096af57af850ef26b287a6925bf574b5db6f4847d6434f0d967bf"
+    },
+    {
+      "path": "project-dashboard/frontend/src/pages/CalendarPage.tsx",
+      "sha256": "672cbb7b9e0048e1837a5232791dcacfad40e32238a14c2cd29c4dbc5094b674"
+    },
+    {
+      "path": "project-dashboard/frontend/src/pages/HomePage.tsx",
+      "sha256": "dccfcaa72e692d1e49b46cb268d058c194bb06570ddc198bbcd0719e1d8b459f"
+    },
+    {
+      "path": "project-dashboard/frontend/src/pages/MeetingsPage.tsx",
+      "sha256": "aae92dc19c5e4a9008e274e455dac88585ac239f501b39ffbb2bdf547f001dc8"
+    },
+    {
+      "path": "project-dashboard/frontend/src/pages/ProjectsPage.tsx",
+      "sha256": "4becdaafbbfbb8b50b95c57f5000a5933520a558e2e4a6c7008519c24d71baa2"
+    },
+    {
+      "path": "project-dashboard/frontend/src/pages/SettingsPage.tsx",
+      "sha256": "e1f2dd7ae0641392dc36e1651d7e8e85ad4d074df4be4ba8cabfc10cf1e17d4b"
+    },
+    {
+      "path": "project-dashboard/frontend/src/pages/SignInPage.tsx",
+      "sha256": "30ba44da49d6101245542db4a10d5ca1fff4bebcc2cd8b8fdf29ea385f928e13"
+    },
+    {
+      "path": "project-dashboard/frontend/src/pages/TeamPage.tsx",
+      "sha256": "36fd2ff80b067ea7052edcae9f20990e17db840870e73fcce2280f721d1957de"
+    },
+    {
+      "path": "project-dashboard/frontend/src/services/api.ts",
+      "sha256": "e91758a6ee91a5d8d8f9e0b2f63ed9ac9f9cf1bfafffc026a0dcb6ba363da4da"
+    },
+    {
+      "path": "project-dashboard/frontend/src/styles/tokens.css",
+      "sha256": "3fd882550e61aebc7d7c507e3b017658087156f0c5f3c1e74b3082cb2be079ef"
+    },
+    {
+      "path": "project-dashboard/frontend/src/types/index.ts",
+      "sha256": "f757ea3ba18ceff0c1618cb9d4c1536470b13321c63079d0f2140986dc78f9f0"
+    },
+    {
+      "path": "project-dashboard/frontend/tailwind.config.ts",
+      "sha256": "80bc0bca04a4dcdff205a7cb43069cba0fc37f9b4fe0e295b73414a64778e3f2"
+    },
+    {
+      "path": "project-dashboard/frontend/tsconfig.json",
+      "sha256": "1cb12b613ca7da1583e4085fec00f0a897c86ebdb7fae3bd36671ca32b0d9218"
+    },
+    {
+      "path": "project-dashboard/frontend/vite.config.ts",
+      "sha256": "b9a65b29a29c05041949745dbbf385469642d33d55d5d995046d8d8e9c0385d3"
+    },
+    {
+      "path": "project-dashboard/logs/.gitkeep",
+      "sha256": "5c778de94fb06193269f70bf944fb042783d11a0670733033dd2964f21b7a664"
+    },
+    {
       "path": "scripts/check_docs.py",
       "sha256": "05f6c6b6c3b0f36efb52c01679238d113bd1c6c06dd8c3b605ea4776cfb9e999"
     },
@@ -792,7 +1040,11 @@
     },
     {
       "path": "scripts/init_project.py",
-      "sha256": "34d0ddc97e9265eab512e2b3d8c34e6c75b6a0f65f449252ebcb306b5e7ae5ab"
+      "sha256": "d5e65e97ff893a54728467c600f645338151eb0b01437ab370fcb8d401e970a5"
+    },
+    {
+      "path": "scripts/log_telemetry.py",
+      "sha256": "918e9c5661b7087eddd8b7e24ec93dd85cbfd20a19bccfc7fce661bd9dbde82b"
     },
     {
       "path": "scripts/manifest.py",

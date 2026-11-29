@@ -57,6 +57,16 @@ def clean_samples(dry_run: bool) -> None:
                 spec.write_text(cleaned, encoding="utf-8", newline="\n")
                 print("cleaned sample rows from docs/spec.md")
 
+    db_dir = ROOT / "project-dashboard" / "backend" / "data"
+    if db_dir.exists():
+        for db_file in db_dir.glob("*.db*"):
+            rel = db_file.relative_to(ROOT).as_posix()
+            if dry_run:
+                print(f"[dry-run] reset dashboard db {rel}")
+            else:
+                db_file.unlink()
+                print(f"reset dashboard db: {rel}")
+
 
 def install_git_hooks(git_root: Path | None, dry_run: bool) -> None:
     if git_root is None:

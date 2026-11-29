@@ -93,3 +93,4 @@ Status values: BACKLOG, READY, IN_PROGRESS, BLOCKED, REVIEW, DONE (separate from
 
 - **MUST** verify the latest approved feature spec version before changing implementation.
 - **MUST** stop if this document conflicts with approved guidelines; pursue a guideline revision rather than an implicit exception.
+
