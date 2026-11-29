@@ -34,4 +34,7 @@ logs/*.log
 examples/
 **/node_modules/
 
+# Local-only resources and agent memory (never pushed to GitHub)
+My Resources/
+
 
