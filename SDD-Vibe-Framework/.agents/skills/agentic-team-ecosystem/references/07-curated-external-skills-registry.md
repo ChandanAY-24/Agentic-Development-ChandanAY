@@ -71,6 +71,7 @@ Use this single table to know **with 0 confusion** which skill (Core, **Antigrav
 | **Architecture Diagrams** | **#1** | `diagram-design` (`cathrynlavery/diagram-design`) | Tier 3 | Phase-Gate (Steps 2 & 7) | **Team 2 & Team 11:** Zero-dependency editorial HTML+SVG diagrams (52+ types: HLD/LLD/DFD/UML/ER/Sankey; imports Mermaid/draw.io/PlantUML) |
 | **Verification Ledger** | **#2** | `100x-engineer-skill` (`DeadInternetStudios/100x-engineer-skill`) | Tier 3 | Domain-Intuition | **Team 4, Team 5, Team 7:** Formal state/invariant mapping (`verify/ledger.tsv`) and multi-model review rounds |
 | **Agent Control Plane** | **#1** | `paperclip` (`paperclipai/paperclip`) | Tier 2 | Domain-Intuition | **Team 1 & Team 14:** Open-source multi-agent control plane (virtual org charts, BYOA adapters, token budgets, heartbeats, approval gates) |
+| **Skill Observation** | **#2** | [`task-observer`](https://github.com/rebelytics/one-skill-to-rule-them-all) (`rebelytics/one-skill-to-rule-them-all`) | Tier 3 | Domain-Intuition | **Team 11 & Team 14:** Observes multi-step sessions for friction/patterns and proposes human-approved skill improvements (`npx skills add rebelytics/one-skill-to-rule-them-all --skill task-observer`) |
 | **Meta-Orchestration** | **#3** | `ponytail` / `i-have-adhd` / `bla` / `hallmark` / `godmod` / `openclaw` / `ruflo` / `claude-octopus` | Tier 3 | Domain-Intuition | Specialized workflow/orchestration helpers; adapt `.agents/` contracts for all harnesses |
 
 ---

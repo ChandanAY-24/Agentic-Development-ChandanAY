@@ -196,6 +196,8 @@ src/modules/students/enroll.ts`"]:::code
 
 ## ⚡ Quick-Start Guide
 
+> **Prerequisites (Zero External Dependencies):** **Python 3.9+** (`python --version`) and **Node.js ≥ 18.0.0** (`node --version`). No `npm install` or `pip install` is required for the framework itself. **Git / GitHub is optional** — works 100% locally from a ZIP download, or connect your own GitHub repo in your IDE anytime.
+
 ### Step 1: Scaffolding into Your Project Workspace
 Extract or copy the `SDD-Vibe-Framework/` directory into your project root:
 ```bash

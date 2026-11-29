@@ -186,3 +186,9 @@ Launch `/dashboard-ca-agent` (`http://127.0.0.1:4200`) and watch the **AI Model 
 - [ ] **External Skills Bounded:** Max 1–3 external skills per step from `07-curated-external-skills-registry.md`.
 - [ ] **Logs Redirected:** Verbose output written to `logs/*.log`, only tail/errors read into context.
 - [ ] **Checkpoint Before Reset:** End sessions by updating `docs/memory.md` (Memory Lanes) and `docs/task.md`, then `/compact` or start a fresh tab.
+
+---
+
+## 7. Optional External Context-Compression Reference
+
+- **[Headroom (`headroomlabs-ai/headroom`)](https://github.com/headroomlabs-ai/headroom)** *(Optional — Developer Choice)*: Open-source context optimization and reversible compression layer (MCP server, local API proxy, and CLI wrapper) that compresses verbose tool outputs, JSON payloads, logs, and code reads before they reach the LLM while preserving prefix cache alignment.

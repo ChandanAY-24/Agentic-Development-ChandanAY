@@ -304,6 +304,31 @@ SDD-Vibe/
 
 ---
 
+## 📋 System Requirements & Prerequisites
+
+**SDD-Vibe-Framework** requires **zero external `npm` or `pip` packages** (`devDependencies: {}` in `package.json`, and all Python scripts use only the Python standard library).
+
+| Requirement | Minimum / Supported | Purpose |
+| :--- | :--- | :--- |
+| **Operating System** | Windows 10/11, macOS, or Linux | Runs terminal wrappers (`activate-ca-agents.bat` / `activate-ca-agents`) and IDEs |
+| **Python** *(Required)* | **Python 3.9+** | Runs `init_project.py`, `sync_ide_adapters.py`, `check_docs.py`, and `manifest.py` |
+| **Node.js** *(Required)* | **Node.js ≥ 18.0.0** | Runs `scripts/run-tests.js` and the zero-dependency Mission Control dashboard (`:4200`) |
+| **AI Coding IDE / CLI** *(Required)* | Any 1+: Antigravity, Claude Code, Cursor, Windsurf, OpenCode, Codex, Trae, or VS Code | Discovers `.agents/` commands, skills, and rules |
+| **Git & GitHub** *(Optional)* | Git `2.x+` (GitHub / GitLab / Bitbucket / Local-only) | **Not required to start** — download the ZIP and work 100% locally, or connect your own GitHub repo in your IDE anytime |
+| **Stack & Audit Tools** *(Optional)* | `pre-commit`, `gitleaks`, `semgrep`, `trivy`, `playwright`, Docker, [Headroom](https://github.com/headroomlabs-ai/headroom), [`task-observer`](https://github.com/rebelytics/one-skill-to-rule-them-all) | Only needed if you enable optional pre-commit hooks, context/token compression, session skill observation, or project-specific security/E2E gates |
+
+### Pre-Flight Verification (Optional Check)
+```bash
+python --version   # or: py -3 --version (Windows)
+node --version     # >= v18.0.0
+```
+
+### Download / Clone / Fork Options
+- **Local ZIP (No Git or GitHub Required):** Click **Code → Download ZIP** on GitHub, extract `SDD-Vibe-Framework/`, and work 100% locally.
+- **GitHub Fork / Template / Clone (Optional):** **Fork** the repository, click **Use this template**, or run `git clone https://github.com/ChandanAY-24/Agentic-Development-ChandanAY.git` if you want version control, team PR workflows, or CI.
+
+---
+
 ## ⚡ Quick-Start Guide (Step-by-Step for Any Project)
 
 ### Option A: 1-Click GitHub Template

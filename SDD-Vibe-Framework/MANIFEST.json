@@ -124,7 +124,7 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md",
-      "sha256": "e2a7299fa9c33c8a67144d56d0ee3b0fe3a3c04e8aab6c59ed4dcec625d4dfbb"
+      "sha256": "44c0199a64af970cfa0842ed18cdc6d3dc45ce8042d3ec5f8d59f4e007184257"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/08-production-security-geo-checklist.md",
@@ -364,7 +364,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "264e5a0de1dfb5ef899b7edead7f11b22d672847ba4b33d7ca39f972194e94ad"
+      "sha256": "6ea70e2b68444792f6f53dbe0903c92253601478979e9ffa1ce3c33b1bc098ce"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -692,7 +692,7 @@
     },
     {
       "path": "guides/SDD-Vibe-External-Skills-Guide.md",
-      "sha256": "25315c1a3a0e5772e47d665aa5ac9e2214f5cf3348cc6157ca4ca75245c0f671"
+      "sha256": "c65bdc5edcbc78840eefa24a17fe43ec8fa82afd941faaa3b05b03fe94d5ff24"
     },
     {
       "path": "guides/SDD-Vibe-Production-Guide-SMS.md",
@@ -712,7 +712,7 @@
     },
     {
       "path": "guides/SDD-Vibe-Token-Optimization-Guide.md",
-      "sha256": "6c1a43c018f1cfab911822a2566fd4264e5b3ce500144bde41faf132cd4e2710"
+      "sha256": "b77211f1a4325672731fdfddd97c58feeb226a8d14db924b3a9de5e1756768ab"
     },
     {
       "path": "logs/.gitkeep",
