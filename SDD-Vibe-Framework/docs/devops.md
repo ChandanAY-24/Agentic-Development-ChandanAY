@@ -54,6 +54,13 @@ Git/PR/CI/CD engineering controls.
 
 - **MUST** — Never use `--no-verify`, force-push to protected branches or disable required CI checks without a recorded approval.
 
+### 10. GitHub `README.md`, Release Versions & `.md`/`.txt` Standards
+
+- **MUST** — Keep `README.md` detailed, well-designed, cleanly formatted, and professionally presented (covering project purpose, architecture/workflow overview, quick-start setup, feature/command reference, and license).
+- **SHOULD** — Include **diagrams (Mermaid/SVG), screenshots/images, and optional demo videos/GIFs** where helpful for architectural or UI clarity, ensuring all relative asset paths resolve.
+- **MUST** — Maintain accurate **Release Versions** (`vX.Y.Z`) and release descriptions consistently across `README.md`, `CHANGELOG.md`, `docs/CHANGELOG.md`, and `package.json` / manifest metadata on every release.
+- **MUST** — Format all required `.md` and `.txt` files according to project criteria (UTF-8, clean headings/tables/code fences, resolved relative links, governed `docs/*.md` headers/closing sections, valid `.agents/` YAML frontmatter, and `0` errors in `scripts/check_docs.py` and `scripts/manifest.py --check`).
+
 ## Evidence and change control
 
 - **MUST** record owner, revision/date, relevant approval reference, and traceable evidence in the applicable project instantiation.

@@ -44,7 +44,7 @@
     },
     {
       "path": ".agents/commands/plan-ca-agent.md",
-      "sha256": "911e378f2002deaedd2da7f2f3fa51364812b1af710f5541ef07e80b4bbc2140"
+      "sha256": "89997cc95012922de235285a86532c1e83eb8d6a1d208c2be5e10a233c0d6dc5"
     },
     {
       "path": ".agents/commands/release-check-ca-agent.md",
@@ -156,7 +156,7 @@
     },
     {
       "path": ".agents/skills/documentation-sync/SKILL.md",
-      "sha256": "e3a4c83e40fbf7a4208d5f253628218944b4c277c7b9645e854f992e7c87c41b"
+      "sha256": "9a2bfff82815db8c7a0578255b9a1ae171cb38a2f9492f2ee1a484829e560cd3"
     },
     {
       "path": ".agents/skills/ml-evaluation/SKILL.md",
@@ -236,7 +236,7 @@
     },
     {
       "path": ".agents/workflows/plan-ca-agent.md",
-      "sha256": "1c2e77cd8289ff08c2602dc6d89e48de23baa278318041abef635a5eb6d21bc2"
+      "sha256": "b11c576aa9c3975270ffbdf440ceb1a4c5b7e7a90520bcc474b8dc47946adcd4"
     },
     {
       "path": ".agents/workflows/release-check-ca-agent.md",
@@ -516,7 +516,7 @@
     },
     {
       "path": "docs/devops.md",
-      "sha256": "0f0448e756593a25b2dcae342ad9267bc85a64c767a6c50c9a39ee212b44f80b"
+      "sha256": "7e6f2e4c5a63fcf101fca91ccf8619b27b0d0147bf78c4d6252f751b54e6de70"
     },
     {
       "path": "docs/diagrams/3d-agentic-ecosystem.svg",

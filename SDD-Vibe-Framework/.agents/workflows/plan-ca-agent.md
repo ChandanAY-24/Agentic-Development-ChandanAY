@@ -24,8 +24,12 @@ argument-hint: "[goal or TASK-###]"
 1. **MUST** read `AGENTS.md` and the relevant `docs/` source of truth.
 2. **MUST** inspect existing artifacts and identify missing approvals or conflicts.
 3. **MUST** perform only the approved operation: Analyze scope, requirements, dependencies and risks; propose a bounded plan; obtain approval before production implementation.
-4. **MUST** run applicable objective checks; never invent execution results.
-5. **MUST** report changed files, actual results, deviations and next authorized action.
+4. **MUST** execute the **Post-Planning `docs/*.md` Handoff** once planning docs are written:
+   - Enforce the `NNN-` numeric prefix on **both** Flat (`docs/features/NNN-name.md`) and Modular (`docs/features/NNN-name/{feature,acceptance,test-plan}.md`) feature specs, whichever format the developer chooses.
+   - Register new docs in `docs/INDEX.md`, index features in `docs/spec.md`, break down tasks in `docs/task.md`, and checkpoint **Global Verified State + Architecture & Domain Lane** in `docs/memory.md`.
+   - Run `python scripts/check_docs.py` and `python scripts/manifest.py generate` / `--check` (`0` errors required).
+5. **MUST** run applicable objective checks; never invent execution results.
+6. **MUST** report changed files, actual results, deviations and next authorized action.
 
 ## Stop conditions
 

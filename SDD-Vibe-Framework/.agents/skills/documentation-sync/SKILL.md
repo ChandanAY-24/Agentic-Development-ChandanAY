@@ -26,7 +26,10 @@ description: "Keep docs consistent: product.md, prd.md, docs/features, spec.md i
    - Identify any `docs/*.md` file missing from `docs/INDEX.md`, any `FEAT-###` missing from `docs/spec.md`, or any stale spec version references in `docs/task.md`.
 3. **Changelog & Memory Update:**
    - Record feature/behavior changes in `docs/CHANGELOG.md`, process changes in `docs/guideline-CHANGELOG.md`, and verified state recaps in `docs/memory.md`.
-4. **Automated Gate Execution:**
+4. **README, Visuals & Release Version Sync:**
+   - Verify `README.md` reflects the latest release version (`vX.Y.Z`), accurate project description, clean presentation, and valid diagrams/images/optional demo videos where helpful.
+   - Ensure all required `.md` and `.txt` files follow project formatting criteria (governed headers, valid YAML frontmatter, clean tables/fences, resolved links).
+5. **Automated Gate Execution:**
    - Run `python scripts/check_docs.py` and `python scripts/manifest.py --check` and confirm **0 errors** before reporting completion.
 
 ## Restrictions

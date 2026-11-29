@@ -28,8 +28,12 @@ argument-hint: "[goal or TASK-###]"
    - **Zero-Confusion Skill Disclosure:** Consult `docs/skills.md` and `07-curated-external-skills-registry.md` if a specialized skill is needed; suggest **at most 1 Rank #1** external skill with `Skill | Ecosystem | Why Now | Consent Mode` and never load silently.
 3. **MUST** inspect existing artifacts and identify missing approvals, conflicts, or `[ASSUMPTION]` items.
 4. **MUST** output a **Domain & Ambiguity Scorecard** (`0` unresolved `CRITICAL` blockers required) and propose a bounded plan; obtain explicit developer approval before production implementation or Phase 2/3 transition.
-5. **MUST** run applicable objective checks; never invent execution results.
-6. **MUST** report changed files, actual results, deviations, `[ASSUMPTION]` items, and next authorized action.
+5. **MUST** execute the **Post-Planning `docs/*.md` Handoff** once planning docs are written:
+   - Enforce the `NNN-` numeric prefix on **both** Flat (`docs/features/NNN-name.md`) and Modular (`docs/features/NNN-name/{feature,acceptance,test-plan}.md`) feature specs, whichever format the developer chooses.
+   - Register new docs in `docs/INDEX.md`, index features in `docs/spec.md`, break down tasks in `docs/task.md`, and checkpoint **Global Verified State + Architecture & Domain Lane** in `docs/memory.md`.
+   - Run `python scripts/check_docs.py` and `python scripts/manifest.py generate` / `--check` (`0` errors required).
+6. **MUST** run applicable objective checks; never invent execution results.
+7. **MUST** report changed files, actual results, deviations, `[ASSUMPTION]` items, and next authorized action.
 
 ## Stop conditions
 
