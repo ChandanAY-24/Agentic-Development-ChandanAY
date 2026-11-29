@@ -241,7 +241,7 @@ Team 11 (Docs) • 12 (BI) • 13 (Marketing)`"]:::grp
 
 ### 2. External Skill Mapping & Exact Trigger Timing
 
-External skills are **optional (Developer Choice)** and **never loaded randomly**. Follow the registry in [`07-curated-external-skills-registry.md`](SDD-Vibe-Framework/.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md) and the full parameter & team-ownership tables in **[SDD-Vibe-External-Skills-Guide.md](SDD-Vibe-External-Skills-Guide.md)**: activate **at most 1–3 external skills per step**, pick **Rank #1 only** per category, and pass the **5-Point Security Vetting Checklist** before installing.
+External skills are **optional (Developer Choice)** and **never loaded randomly**. Follow the registry in [`07-curated-external-skills-registry.md`](SDD-Vibe-Framework/.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md) and the full parameter & team-ownership tables in **[SDD-Vibe-External-Skills-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-External-Skills-Guide.md)**: activate **at most 1–3 external skills per step**, pick **Rank #1 only** per category, and pass the **5-Point Security Vetting Checklist** before installing.
 
 | Trigger Timing | Task / Bottleneck | Rank #1 External Skill | Frequency Tier | Owning Team |
 |---|---|---|---|---|
@@ -273,6 +273,18 @@ Run `python scripts/sync_ide_adapters.py --ides all` (inside `SDD-Vibe-Framework
 
 ---
 
+## 🔗 Solo ↔ Team Development (Single Connection Point)
+
+**SDD-Vibe** runs both **Solo Developer Development** and **Team Developer Development** (multi-developer GitHub repos + the 14-team `agentic-team-ecosystem`) from the same codebase by connecting them at **one single architectural seam**:
+
+- **Shared Upstream (Stage A):** Architecture, domain synthesis, and `:3000` sensory UI demo (`PROTOTYPE` → `DRAFT`) are identical.
+- **The Single Connection Point (`APPROVED FEAT-###` → `TASK-###` in [`SDD-Vibe-Framework/docs/task.md`](SDD-Vibe-Framework/docs/task.md)):**
+  - **Solo (`Mode: solo`):** Sequential `TASK-###` execution (`1 FEAT-###` at a time) using `Global Verified State` in `docs/memory.md`.
+  - **Team (`Mode: team`):** Parallel `READY` `TASK-###` branches (`feat/FEAT-###-TASK-###-*`) with **disjoint `Allowed files`**, serialized shared dependencies (`Depends on`), scoped `Related-Agent Memory Lanes`, and `/handoff-ca-agent` transfers.
+- **Full Playbook:** See **[SDD-Vibe-Solo-Team-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Solo-Team-Guide.md)** for GitHub branch/worktree mechanics, the 4-channel developer sync loop, risk prevention matrix, and Solo ↔ Team scaling.
+
+---
+
 ## 📁 Repository Architecture Blueprint
 
 ```text
@@ -285,14 +297,9 @@ SDD-Vibe/
 │   ├── SECURITY.md                                   # Vulnerability disclosure & security policy
 │   └── workflows/frameworks-ci.yml                   # CI pipeline validating SDD-Vibe-Framework
 │
-├── 🧭 UNIFIED 1-IN-2 GUIDES (STANDALONE):
-│   ├── SDD-Vibe-Production-Guide-Universal.md        # Universal 1-in-2 Production Guide for ANY Project
-│   ├── SDD-Vibe-Production-Guide-SMS.md              # Reference 1-in-2 Production Guide (EduSphere SMS Demo)
-│   ├── SDD-Vibe-Custom-Slash-Command-Universal.md    # Universal 17-Command Reference (1-in-2 Pipeline)
-│   └── SDD-Vibe-Custom-Slash-Command-SMS.md          # Reference 1-in-2 Slash Commands Guide (SMS Demo)
-│
 └── 📦 CANONICAL STARTER BLUEPRINT:
     └── SDD-Vibe-Framework/                           # Unified 1-in-2 Starter Template (Port 4200)
+        └── guides/                                    # All SDD-Vibe-*.md Master & Reference Guides
 ```
 
 ---
@@ -304,7 +311,7 @@ Click **Use this template → Create a new repository** on GitHub *(enabled via 
 
 ### Option B: Copy & Rename the Unified Blueprint
 1. Copy `SDD-Vibe-Framework/` to your clean workspace.
-2. Rename the directory to your target application name in lowercase `kebab-case` (e.g. `my-awesome-saas/`).
+2. Rename the directory to your target application name using **any naming style you prefer** — `UPPERCASE`, `lowercase`, `CamelCase`, `PascalCase`, `snake_case`, or `kebab-case` (e.g., `MyAwesomeSaaS/`, `my-awesome-saas/`, `MY_SAAS/`, or `myAwesomeApp/`).
 3. Open the directory at the root in your AI coding IDE (Cursor, Windsurf, Claude Code, Antigravity, VS Code).
 
 ### Step 2: Collision-Free Activation (`activate ca agents`) & Slash Commands
@@ -333,16 +340,17 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 ## 📖 Complete Documentation Catalog
 
 ### 1. Unified 1-in-2 Framework Master Guides
-- **[SDD-Vibe-Activation-Guide.md](SDD-Vibe-Activation-Guide.md)** — Complete guide to collision-free **`activate ca agents`** / `/activate-ca-agent`, terminal wrappers, `.py` scripts, and `agentic-team-ecosystem` registration.
-- **[SDD-Vibe-Team-Based-Guide.md](SDD-Vibe-Team-Based-Guide.md)** — Detailed **"When & What to Use"** playbook for all **4 Groups & 14 Teams** (`agentic-team-ecosystem`), domain maps, model tiers, and situation-based triggers.
-- **[SDD-Vibe-External-Skills-Guide.md](SDD-Vibe-External-Skills-Guide.md)** — Complete tabular external skills reference with **all parameters viewed** (`Rank #1` critical criteria, Trust Tier, Multiple-Times Use, Developer's Choice & Suggest-to-User mode, Working Details, and Team 1–14 ownership).
-- **[SDD-Vibe-Token-Optimization-Guide.md](SDD-Vibe-Token-Optimization-Guide.md)** — Dual-Budget Token Strategy: burn 50–80% fewer tokens on routine work while unleashing Full-Potential models on planning, research, complex computations, and security.
-- **[SDD-Vibe-Production-Guide-Universal.md](SDD-Vibe-Production-Guide-Universal.md)** — Universal 1-in-2 production guide with variable mapping for any SaaS, web app, or enterprise platform.
-- **[SDD-Vibe-Custom-Slash-Command-Universal.md](SDD-Vibe-Custom-Slash-Command-Universal.md)** — Tabular operational reference for all 17 commands across the 4-phase hybrid pipeline.
+- **[SDD-Vibe-Solo-Team-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Solo-Team-Guide.md)** — **Single Connection Point (`APPROVED FEAT-###` → `TASK-###`)** unifying Solo Developer and Multi-Developer Team workflows on the same GitHub repository (branch/worktree isolation, disjoint `Allowed files`, 4-channel sync, risk prevention, and 14-team ecosystem alignment).
+- **[SDD-Vibe-Activation-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Activation-Guide.md)** — Complete guide to collision-free **`activate ca agents`** / `/activate-ca-agent`, terminal wrappers, `.py` scripts, and `agentic-team-ecosystem` registration.
+- **[SDD-Vibe-Team-Based-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Team-Based-Guide.md)** — Detailed **"When & What to Use"** playbook for all **4 Groups & 14 Teams** (`agentic-team-ecosystem`), domain maps, model tiers, and situation-based triggers.
+- **[SDD-Vibe-External-Skills-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-External-Skills-Guide.md)** — Complete tabular external skills reference with **all parameters viewed** (`Rank #1` critical criteria, Trust Tier, Multiple-Times Use, Developer's Choice & Suggest-to-User mode, Working Details, and Team 1–14 ownership).
+- **[SDD-Vibe-Token-Optimization-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Token-Optimization-Guide.md)** — Dual-Budget Token Strategy: burn 50–80% fewer tokens on routine work while unleashing Full-Potential models on planning, research, complex computations, and security.
+- **[SDD-Vibe-Production-Guide-Universal.md](SDD-Vibe-Framework/guides/SDD-Vibe-Production-Guide-Universal.md)** — Universal 1-in-2 production guide with variable mapping for any SaaS, web app, or enterprise platform.
+- **[SDD-Vibe-Custom-Slash-Command-Universal.md](SDD-Vibe-Framework/guides/SDD-Vibe-Custom-Slash-Command-Universal.md)** — Tabular operational reference for all 17 commands across the 4-phase hybrid pipeline.
 
 ### 2. Concrete Reference Implementations (Hospital & School Management System Guides)
-- **[SDD-Vibe-Custom-Slash-Command-SMS.md](SDD-Vibe-Custom-Slash-Command-SMS.md)** — Complete, layman-friendly, step-by-step granular SDLC guide for building a **Role-Based Hospital Management System (CityCare HMS)** with `/-ca-agent` slash commands, GitHub/official skills & plugins, and `"In Case of Scenario..."` walkthroughs.
-- **[SDD-Vibe-Production-Guide-SMS.md](SDD-Vibe-Production-Guide-SMS.md)** — Step-by-step 1-in-2 production guide for building **EduSphere SMS** (Frontend Sensory Demo → PostgreSQL RLS, TDD & FERPA compliance).
+- **[SDD-Vibe-Custom-Slash-Command-SMS.md](SDD-Vibe-Framework/guides/SDD-Vibe-Custom-Slash-Command-SMS.md)** — Complete, layman-friendly, step-by-step granular SDLC guide for building a **Role-Based Hospital Management System (CityCare HMS)** with `/-ca-agent` slash commands, GitHub/official skills & plugins, and `"In Case of Scenario..."` walkthroughs.
+- **[SDD-Vibe-Production-Guide-SMS.md](SDD-Vibe-Framework/guides/SDD-Vibe-Production-Guide-SMS.md)** — Step-by-step 1-in-2 production guide for building **EduSphere SMS** (Frontend Sensory Demo → PostgreSQL RLS, TDD & FERPA compliance).
 
 ---
 

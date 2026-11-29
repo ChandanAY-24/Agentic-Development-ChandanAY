@@ -2,14 +2,14 @@
 ### How to Burn 50–80% Fewer Tokens on Routine Work While Unleashing Full Reasoning Power Where It Matters Most
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-![Dual-Budget Token Optimization 3D Stack](docs/diagrams/3d-token-optimization.svg)
+![Dual-Budget Token Optimization 3D Stack](../docs/diagrams/3d-token-optimization.svg)
 
 <div align="center">
 
 [![Framework](https://img.shields.io/badge/Framework-SDD--Vibe_(1--in--2)-blue?style=for-the-badge)](.)
 [![Strategy](https://img.shields.io/badge/Strategy-Smart_Token_Budgeting-indigo?style=for-the-badge)](.)
-[![Telemetry](https://img.shields.io/badge/Telemetry-Dashboard_Port_4200-teal?style=for-the-badge)](PROJECT-MANAGER-DASHBOARD-GUIDE.md)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE.md)
+[![Telemetry](https://img.shields.io/badge/Telemetry-Dashboard_Port_4200-teal?style=for-the-badge)](../../PROJECT-MANAGER-DASHBOARD-GUIDE.md)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](../../LICENSE.md)
 
 **Engineering Lead:** Chandan Adhikary · **Standard:** Production-Grade Universal Release 2.0.0
 
@@ -112,7 +112,7 @@ Match the model to the cognitive difficulty of each SDD-Vibe command:
 ---
 
 ### Pillar 2: Progressive Disclosure & Scoped Memory Lanes
-- **Skills (`SKILL.md`):** Only load the single `SKILL.md` and the 1–2 reference files needed for your current step (per [`06-kanban-gsheet-and-token-ops.md`](SDD-Vibe-Framework/.agents/skills/agentic-team-ecosystem/references/06-kanban-gsheet-and-token-ops.md)). Never load all 14 team reference files at once.
+- **Skills (`SKILL.md`):** Only load the single `SKILL.md` and the 1–2 reference files needed for your current step (per [`06-kanban-gsheet-and-token-ops.md`](../.agents/skills/agentic-team-ecosystem/references/06-kanban-gsheet-and-token-ops.md)). Never load all 14 team reference files at once.
 - **Related-Agent Memory Lanes (`docs/memory.md`):** Instead of re-explaining the whole project in every new chat, agents read/write only their **Role Lane** (e.g., *Lane 2: UI/UX*, *Lane 3: Implementation & TDD*, *Lane 4: Security & Error Triage*) in 5–10 bullet lines.
 - **External GitHub Tools for Token Savings:**
   - `serena` *(Tier 2)*: Semantic symbol-level code lookup & editing (avoids reading entire files).

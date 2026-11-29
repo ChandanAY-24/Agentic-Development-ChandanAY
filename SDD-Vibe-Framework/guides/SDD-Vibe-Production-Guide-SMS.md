@@ -1,7 +1,7 @@
 # AI-Powered Project Development — 1-in-2 Single Workflow (`SDD-Vibe`) Reference Guide: EduSphere SMS
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-![Feature Spec Lifecycle & Change Control](docs/diagrams/flow-feature-lifecycle.svg)
+![Feature Spec Lifecycle & Change Control](../docs/diagrams/flow-feature-lifecycle.svg)
 
 **Framework:** SDD-Vibe (1-in-2 Single Workflow)  
 **Author:** Chandan Adhikary  
@@ -54,7 +54,7 @@ Before writing code, EduSphere establishes its domain taxonomy (`CAP-###` → `R
 
 ## 5. Recommended GitHub & Official Skills / Plugins for EduSphere SMS
 
-All external skills are **optional (Developer Choice)** and vetted per [`07-curated-external-skills-registry.md`](SDD-Vibe-Framework/.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md):
+All external skills are **optional (Developer Choice)** and vetted per [`07-curated-external-skills-registry.md`](../.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md):
 - **Core Baseline:** [`anthropics/skills`](https://github.com/anthropics/skills), `claude-mem`, `serena`
 - **Discovery & Visual Plan Review:** `grill-me`, [`backnotprop/plannotator`](https://github.com/backnotprop/plannotator), [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design)
 - **Next.js / React UI Demo:** [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills), [`juxtopposed/realtimecolors`](https://github.com/juxtopposed/realtimecolors), [`ibelick/motion-primitives`](https://github.com/ibelick/motion-primitives)

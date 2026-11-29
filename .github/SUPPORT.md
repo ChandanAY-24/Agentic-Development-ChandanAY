@@ -8,8 +8,8 @@ Need help using **SDD-Vibe** or instantiating `SDD-Vibe-Framework/` in your proj
 ## Documentation & Guides
 
 - **Quick Start & Architecture:** [README.md](../README.md)
-- **Workspace Activation:** [SDD-Vibe-Activation-Guide.md](../SDD-Vibe-Activation-Guide.md)
-- **14-Team Playbook:** [SDD-Vibe-Team-Based-Guide.md](../SDD-Vibe-Team-Based-Guide.md)
+- **Workspace Activation:** [SDD-Vibe-Activation-Guide.md](../SDD-Vibe-Framework/guides/SDD-Vibe-Activation-Guide.md)
+- **14-Team Playbook:** [SDD-Vibe-Team-Based-Guide.md](../SDD-Vibe-Framework/guides/SDD-Vibe-Team-Based-Guide.md)
 - **In-IDE Dashboard:** [PROJECT-MANAGER-DASHBOARD-GUIDE.md](../PROJECT-MANAGER-DASHBOARD-GUIDE.md)
 
 ## Asking Questions & Reporting Issues

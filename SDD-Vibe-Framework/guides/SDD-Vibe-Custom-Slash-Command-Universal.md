@@ -2,7 +2,7 @@
 ### Operational Reference for `.agents/commands/` Across All 4 Hybrid Pipeline Phases
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-![SDD-Vibe 1-in-2 Single Workflow 3D Stack](docs/diagrams/3d-sdd-vibe-pipeline.svg)
+![SDD-Vibe 1-in-2 Single Workflow 3D Stack](../docs/diagrams/3d-sdd-vibe-pipeline.svg)
 
 **Framework:** SDD-Vibe (1-in-2 Single Workflow)  
 **Author / Engineering Lead:** Chandan Adhikary  
@@ -67,5 +67,5 @@ All 17 custom slash commands carry the `-ca-agent` suffix to prevent collisions 
 
 ## 4. Paired External GitHub / Official Skills & Execution Playbooks
 
-- **Curated External Skills Registry:** Follow [`07-curated-external-skills-registry.md`](SDD-Vibe-Framework/.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md) (Tier 1–3, Rank #1 per category: [`anthropics/skills`](https://github.com/anthropics/skills), [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills), [`backnotprop/plannotator`](https://github.com/backnotprop/plannotator), [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design), [`juxtopposed/realtimecolors`](https://github.com/juxtopposed/realtimecolors), [`ibelick/motion-primitives`](https://github.com/ibelick/motion-primitives), [`microsoft/playwright`](https://github.com/microsoft/playwright), [`gitleaks/gitleaks`](https://github.com/gitleaks/gitleaks), [`semgrep/semgrep`](https://github.com/semgrep/semgrep), [`aquasecurity/trivy`](https://github.com/aquasecurity/trivy)).
+- **Curated External Skills Registry:** Follow [`07-curated-external-skills-registry.md`](../.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md) (Tier 1–3, Rank #1 per category: [`anthropics/skills`](https://github.com/anthropics/skills), [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills), [`backnotprop/plannotator`](https://github.com/backnotprop/plannotator), [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design), [`juxtopposed/realtimecolors`](https://github.com/juxtopposed/realtimecolors), [`ibelick/motion-primitives`](https://github.com/ibelick/motion-primitives), [`microsoft/playwright`](https://github.com/microsoft/playwright), [`gitleaks/gitleaks`](https://github.com/gitleaks/gitleaks), [`semgrep/semgrep`](https://github.com/semgrep/semgrep), [`aquasecurity/trivy`](https://github.com/aquasecurity/trivy)).
 - **11 Execution Playbooks (`playbooks/*.txt`):** `01-Setup-Project.txt` through `11-Checklist.txt` inside `SDD-Vibe-Framework/playbooks/` enforce step-by-step gates for setup, TDD, features, auth, MCP, integrations, QA, debugging, validation, error handling, and release.

@@ -1,7 +1,7 @@
 # AI-Powered Project Development — Universal 1-in-2 Single Workflow (`SDD-Vibe`) Production Guide for Any Project
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-![Feature Spec Lifecycle & Change Control](docs/diagrams/flow-feature-lifecycle.svg)
+![Feature Spec Lifecycle & Change Control](../docs/diagrams/flow-feature-lifecycle.svg)
 
 **Framework:** SDD-Vibe (1-in-2 Single Workflow: Vibe-Coding Sensory Discovery + SDD-TDD Contract Assurance)  
 **Author:** Chandan Adhikary  
@@ -64,7 +64,7 @@ Replace these placeholders when adapting this guide to any project:
 
 | Placeholder | Meaning | Example (EduSphere SMS) |
 |---|---|---|
-| `{{PROJECT_NAME}}` | Lowercase kebab-case workspace name | `edusphere-sms` |
+| `{{PROJECT_NAME}}` | Project workspace folder name (developer choice: `UPPERCASE`, `lowercase`, `CamelCase`, `snake_case`, `kebab-case`, etc.) | `EduSphereSMS` / `edusphere-sms` |
 | `{{DOMAIN}}` | Industry & regulatory domain | `K-12 Multi-Tenant EdTech (FERPA)` |
 | `{{FRONTEND_STACK}}` | UI framework & styling tokens | `Next.js App Router + Tailwind + Shadcn UI` |
 | `{{BACKEND_STACK}}` | API, ORM & database engine | `TypeScript API + Prisma + PostgreSQL RLS` |
@@ -111,7 +111,7 @@ Replace these placeholders when adapting this guide to any project:
 3. Use dedicated chat tabs per Group/Step (e.g., Tab 1: `/team-ecosystem-ca-agent` + `/plan-ca-agent`, Tab 2: `/run-ca-agent`, Tab 3: `/tdd-ca-agent`, Tab 4: `/dashboard-ca-agent`) to keep context windows lean.
 
 ### External Skill Mapping & Exact Trigger Timing (Max 1–3/Step, Rank #1 Only)
-All external skills require the **5-Point Security Vetting Checklist** ([`07-curated-external-skills-registry.md`](SDD-Vibe-Framework/.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md)) before installation:
+All external skills require the **5-Point Security Vetting Checklist** ([`07-curated-external-skills-registry.md`](../.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md)) before installation:
 - **Core (Always-On):** `anthropics/skills`, `claude-mem`, `serena`, `playwright`, `gitleaks`.
 - **Step 1 (Discovery):** `grill-me` (Team 2 + Team 14 requirement grilling) → triggers `/plan-ca-agent`.
 - **Step 2 (Architecture):** `find-skill` (Team 2 verified skill lookup) → triggers `/task-ca-agent`.

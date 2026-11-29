@@ -123,7 +123,7 @@ IN REVIEW → APPROVED`"]:::gov
 
 ## 🤖 Agentic Team Ecosystem Workflow (First Choice)
 
-> **First-Choice Feature Development:** Whole features are developed through [`.agents/skills/agentic-team-ecosystem/SKILL.md`](.agents/skills/agentic-team-ecosystem/SKILL.md) (`/team-ecosystem-ca-agent`), with **SDD-Vibe's 18 `-ca-agent` slash commands, spec locks, and TDD gates triggering at each step** and **Team 14 (Manual Workflow Guider)** coaching the developer at every gate. *(See `SDD-Vibe-Team-Based-Guide.md` in the root repo for the detailed "When & What to Use" guide for all 14 teams.)*
+> **First-Choice Feature Development:** Whole features are developed through [`.agents/skills/agentic-team-ecosystem/SKILL.md`](.agents/skills/agentic-team-ecosystem/SKILL.md) (`/team-ecosystem-ca-agent`), with **SDD-Vibe's 18 `-ca-agent` slash commands, spec locks, and TDD gates triggering at each step** and **Team 14 (Manual Workflow Guider)** coaching the developer at every gate. *(See [`guides/SDD-Vibe-Team-Based-Guide.md`](guides/SDD-Vibe-Team-Based-Guide.md) for the detailed "When & What to Use" guide for all 14 teams.)*
 
 ### Steps 0–9 Execution & Trigger Matrix
 
@@ -182,18 +182,30 @@ src/modules/students/enroll.ts`"]:::code
 
 ---
 
+## 🔗 Solo ↔ Team Single Connection Point (`FEAT-###` → `TASK-###`)
+
+**SDD-Vibe** supports both **Solo Developer Development** and **Team Developer Development** (human teams and/or the 14-team `agentic-team-ecosystem`) through **one single architectural seam**:
+
+- **Shared Upstream (Stage A):** Architecture, domain synthesis, and `:3000` sensory UI demo (`PROTOTYPE` → `DRAFT`) are identical for Solo and Team.
+- **The Single Seam (`docs/spec.md` + `docs/task.md`):** Once `FEAT-###` is `APPROVED` (`docs/approvals/APR-###.md`), `TASK-###` items in `docs/task.md` carry `Mode` (`solo | team`), `Owner`, `Branch`, `Depends on`, and `Allowed files`:
+  - **Solo (`Mode: solo`):** Sequential `TASK-###` execution (`1 FEAT-###` at a time) using `Global Verified State` in `docs/memory.md`.
+  - **Team (`Mode: team`):** Parallel `READY` `TASK-###` branches (`feat/FEAT-###-TASK-###-*`) with disjoint `Allowed files`, serialized shared dependencies, scoped `Related-Agent Memory Lanes` in `docs/memory.md`, and `/handoff-ca-agent` transfers.
+- **Shared Downstream (Stage B):** Both modes converge at `/review-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, and `/release-check-ca-agent`.
+
+---
+
 ## ⚡ Quick-Start Guide
 
 ### Step 1: Scaffolding into Your Project Workspace
 Extract or copy the `SDD-Vibe-Framework/` directory into your project root:
 ```bash
-# Rename to your target project name (kebab-case)
-mv SDD-Vibe-Framework my-production-app
-cd my-production-app
+# Rename to your target project name (any casing style is your choice: e.g., MyApp, my-app, MY_APP, myApp)
+mv SDD-Vibe-Framework MyProductionApp
+cd MyProductionApp
 ```
 
 ### Step 2: Collision-Free Activation (`activate ca agents`) & Slash Commands
-After renaming `SDD-Vibe-Framework/` to `my-production-app/` (see `SDD-Vibe-Activation-Guide.md` in the root repo for full details):
+After renaming `SDD-Vibe-Framework/` to your chosen project folder name (e.g., `MyProductionApp/` — see [`guides/SDD-Vibe-Activation-Guide.md`](guides/SDD-Vibe-Activation-Guide.md) for full details):
 1. **In AI Chat (Zero-Friction):** Type **`activate ca agents`** (or `/activate-ca-agent`) — automatically runs `python scripts/init_project.py --ides all`, verifies `logs/` + `check_docs.py` + `manifest.py --check`, and readies all `18` `*-ca-agent` commands. *(Uses `activate ca agents` instead of bare `activate`/`start`/`run` to avoid conflicts with Python `venv`, PowerShell `Start-Process`, and IDE built-ins.)*
 2. **In Terminal (Wrapper or `.py`):**
    ```bash

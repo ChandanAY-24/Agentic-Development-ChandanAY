@@ -2,14 +2,14 @@
 ### Complete Operational Playbook for the 4-Group / 14-Team `agentic-team-ecosystem`
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-![14-Team Agentic Ecosystem 3D Topology](docs/diagrams/3d-agentic-ecosystem.svg)
+![14-Team Agentic Ecosystem 3D Topology](../docs/diagrams/3d-agentic-ecosystem.svg)
 
 <div align="center">
 
 [![Ecosystem](https://img.shields.io/badge/Ecosystem-4_Groups_•_14_Teams-blue?style=for-the-badge)](.)
 [![Activation](https://img.shields.io/badge/Activation-Just--In--Time_(JIT)_Opt--In-indigo?style=for-the-badge)](.)
 [![Commands](https://img.shields.io/badge/Trigger-/team--ecosystem--ca--agent-teal?style=for-the-badge)](.)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE.md)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](../../LICENSE.md)
 
 **Engineering Lead:** Chandan Adhikary · **Release:** SDD-Vibe 2.0.0 Universal
 
@@ -181,3 +181,16 @@ Use this quick decision table anytime during development:
 | **"Ready for pitch deck, docs, SEO/GEO, or cloud deploy."** | **Teams 11, 13, 9** | `"activate Team 11 and Team 9 for release packaging and deploy"` |
 | **"App crashed or a production bug was reported."** | **Team 10 → Team 4** | `/errorlogs-ca-agent` *(Team 10 triages, Team 4 fixes via TDD)* |
 | **"I'm lost—what should I do next?"** | **Team 14** | `"Team 14, what is my current step and next command?"` |
+
+---
+
+## 5. Multi-Developer Same-Repo & Solo ↔ Team Connection Seam
+
+The 14-team `agentic-team-ecosystem` and **SDD-Vibe** connect **Solo** and **Multi-Developer Team** workflows at **Step 4 (`APPROVED FEAT-###` in `docs/spec.md` → `TASK-###` in `docs/task.md`)**:
+
+- **Shared Upstream (Steps 0–3):** Team 14, Team 2, Team 12, Team 3, and Team 4 [UI only] establish one shared architecture and `:3000` sensory demo.
+- **Step 4 Seam (`Team 1` + `docs/task.md`):** Team 1 decomposes `APPROVED` `FEAT-###` specs into `TASK-###` items with `Mode` (`solo | team`), `Owner`, `Branch` (`feat/FEAT-###-TASK-###-short-slug`), `Depends on`, and **disjoint `Allowed files`**.
+- **Step 5 Parallel Build (`Team 4`):** Multiple developers + Team 4 specialists work on separate `TASK-###` branches in the same GitHub repository without conflicts, writing deltas only to their scoped `Related-Agent Memory Lanes` in `docs/memory.md`.
+- **Steps 6–9 & Handoffs:** Teams 5–8 gate every PR, **Team 11 + `/handoff-ca-agent`** syncs `docs/handoff.md` between owners (including Solo ↔ Team transitions), and Teams 9–10 deploy and monitor.
+
+> **Full Playbook:** See **[SDD-Vibe-Solo-Team-Guide.md](SDD-Vibe-Solo-Team-Guide.md)** for the complete GitHub branching/worktree strategy, 4-channel developer sync loop, and risk prevention matrix.

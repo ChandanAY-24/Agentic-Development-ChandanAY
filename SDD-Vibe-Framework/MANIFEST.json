@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 195,
+  "file_count_excluding_manifest": 204,
   "files": [
     {
       "path": ".agents/README.md",
@@ -32,7 +32,7 @@
     },
     {
       "path": ".agents/commands/handoff-ca-agent.md",
-      "sha256": "e70c73a1d189194dd214a53bf2f2e8406446a083ded6f3d58530c1a7df55b13f"
+      "sha256": "3297987baf5206b97aec277aaa3823033a6a645ce9d5a0fdd94d3a2ce979a03a"
     },
     {
       "path": ".agents/commands/implement-ca-agent.md",
@@ -64,7 +64,7 @@
     },
     {
       "path": ".agents/commands/task-ca-agent.md",
-      "sha256": "f841914c854d45b97185b7c2ca8f63a34073dfaace7114bdfcae91d32140ee44"
+      "sha256": "fd720c80328016c2f001f0ea7973db6321518d52082f0c66bd28e96abe16246c"
     },
     {
       "path": ".agents/commands/tdd-ca-agent.md",
@@ -120,7 +120,7 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/06-kanban-gsheet-and-token-ops.md",
-      "sha256": "0ae7c9f1ee17aa148c03686113a0eb76e3c63367b84244a5dcfb985ee5792317"
+      "sha256": "8a337efa2eb8cf033a9d5504ab75ab9e2d25fb7c6f636308e414f9c4e77f3001"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md",
@@ -364,7 +364,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "db4fe0ed46a08cc15e6156e4c988f8b072e1f820e918ca4d6c72a520ed7cdbe7"
+      "sha256": "264e5a0de1dfb5ef899b7edead7f11b22d672847ba4b33d7ca39f972194e94ad"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -408,7 +408,7 @@
     },
     {
       "path": "docs/agents.md",
-      "sha256": "519681aedd4d6534ec2a345dfe38b5f9fe4862510992e78466d9600a32272bc0"
+      "sha256": "a50a2f1a31d95b12ebe7bec736f5e33d56258ce5ff07945bec5680a885513cf6"
     },
     {
       "path": "docs/apis.md",
@@ -672,11 +672,47 @@
     },
     {
       "path": "docs/task.md",
-      "sha256": "18257859c9c632f9de82b0053011d5aa2c1f692bf426c420f6eefec2e33c0bf1"
+      "sha256": "05821871e4b71fcdce8a2a4297db7c40945cdb73c5512a05edc699c915947ca5"
     },
     {
       "path": "docs/tech-stacks.md",
       "sha256": "cd57eb0adbb29f0b9c0b80cae165f427637b5ee5c5e180a1bd9a9d4eb1d0245b"
+    },
+    {
+      "path": "guides/SDD-Vibe-Activation-Guide.md",
+      "sha256": "3d3770083fd6aa74c4ab49a4b28784c6469a8800fa7f6f972a9dce54b1577263"
+    },
+    {
+      "path": "guides/SDD-Vibe-Custom-Slash-Command-SMS.md",
+      "sha256": "507024b7b37eaa94a9fac1e1b7d1253fc4d82c45048afaf0247a969cd7a9ba3f"
+    },
+    {
+      "path": "guides/SDD-Vibe-Custom-Slash-Command-Universal.md",
+      "sha256": "ecfd29747f6b4cefd3d8afe9e4968f0de3817e8624bda3bb5554a00961b866b6"
+    },
+    {
+      "path": "guides/SDD-Vibe-External-Skills-Guide.md",
+      "sha256": "25315c1a3a0e5772e47d665aa5ac9e2214f5cf3348cc6157ca4ca75245c0f671"
+    },
+    {
+      "path": "guides/SDD-Vibe-Production-Guide-SMS.md",
+      "sha256": "a3026402f4a709074061eb6ac3e17ea1801dfb8eecdd88bc617e7f30879ccc45"
+    },
+    {
+      "path": "guides/SDD-Vibe-Production-Guide-Universal.md",
+      "sha256": "6d33bdd09b90a3b468bf320d473a4c59c8abe81399a3104fa218fe9ac1811271"
+    },
+    {
+      "path": "guides/SDD-Vibe-Solo-Team-Guide.md",
+      "sha256": "db1aa4e9c185a552a4ff4feb0c9137a532d72ac7717e3e7be52eff021d0dbb93"
+    },
+    {
+      "path": "guides/SDD-Vibe-Team-Based-Guide.md",
+      "sha256": "489ef98f83ca9774d840a0857bbdd8983a2ee7fd96a08551ebd5033d14661ba5"
+    },
+    {
+      "path": "guides/SDD-Vibe-Token-Optimization-Guide.md",
+      "sha256": "6c1a43c018f1cfab911822a2566fd4264e5b3ce500144bde41faf132cd4e2710"
     },
     {
       "path": "logs/.gitkeep",

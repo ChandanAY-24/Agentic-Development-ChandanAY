@@ -63,6 +63,12 @@ Multi-agent execution and delegation governance.
 
 - **MUST** — Merge outputs of parallel agents only after conflict review and a full test run on the combined result.
 
+### 12. Solo ↔ Team Scaling at the Task Seam
+
+- **MUST** — Keep Stage A discovery/demo and Stage B quality/release gates identical across Solo and Team workflows; connect both modes at the `APPROVED FEAT-###` → `TASK-###` seam (`docs/task.md`).
+- **MUST** — In **Solo mode**, execute `TASK-###` sequentially (`1 FEAT-###` at a time) under a single owner using `Global Verified State` in `docs/memory.md` (with optional JIT `/team-ecosystem-ca-agent` boosts).
+- **MUST** — In **Team mode** (multi-developer and/or 14-team `agentic-team-ecosystem`), work on the same GitHub repository using isolated `feat/FEAT-###-TASK-###-*` branches (or `git worktree`s) with disjoint `Allowed files`, lane-scoped `docs/memory.md` deltas, CI-enforced `check_docs.py` + `manifest.py --check`, and `/handoff-ca-agent` ownership transfers.
+
 ## Evidence and change control
 
 - **MUST** record owner, revision/date, relevant approval reference, and traceable evidence in the applicable project instantiation.

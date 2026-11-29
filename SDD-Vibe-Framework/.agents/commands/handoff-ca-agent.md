@@ -8,7 +8,7 @@ argument-hint: "[recipient and scope]"
 <!-- SDD-VIBE-3D-DIAGRAM -->
 ![SDD-Vibe 1-in-2 Single Workflow 3D Stack](../../docs/diagrams/3d-sdd-vibe-pipeline.svg)
 
-**Purpose:** Summarize verified state, docs, test evidence, blockers and next authorized tasks.
+**Purpose:** Summarize verified state, docs, test evidence, blockers and next authorized tasks, and serve as the canonical **Solo ↔ Team transition gate** at any `TASK-###` or `FEAT-###` boundary.
 
 ## When to run
 

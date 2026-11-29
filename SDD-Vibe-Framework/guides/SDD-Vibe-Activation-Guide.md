@@ -2,14 +2,14 @@
 ### Zero-Conflict Bootstrap for All 18 Custom Slash Commands, `agentic-team-ecosystem`, IDE Adapters, Hooks & `.py` Scripts
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-![Cross-IDE Portability Engine 3D Sync Hub](docs/diagrams/3d-cross-ide-portability.svg)
+![Cross-IDE Portability Engine 3D Sync Hub](../docs/diagrams/3d-cross-ide-portability.svg)
 
 <div align="center">
 
 [![Commands](https://img.shields.io/badge/Slash_Commands-18_*-ca--agent-blue?style=for-the-badge)](.)
 [![Skills](https://img.shields.io/badge/Skills-18_Including_14--Team_Ecosystem-indigo?style=for-the-badge)](.)
 [![IDEs](https://img.shields.io/badge/IDEs-6_Adapters_Synced-teal?style=for-the-badge)](.)
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE.md)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](../../LICENSE.md)
 
 **Engineering Lead:** Chandan Adhikary · **Release:** SDD-Vibe 2.0.0 Universal
 
@@ -19,7 +19,7 @@
 
 ## 1. Why `"activate ca agents"`? (Zero-Conflict Design)
 
-When you copy and rename `SDD-Vibe-Framework/` to your new project name (e.g., `citycare-hms/` or `my-saas-app/`), bare one-word commands often collide with built-in OS, shell, or Python tools:
+When you copy and rename `SDD-Vibe-Framework/` to your new project name (any casing style is your choice — e.g., `MySaaSApp/`, `citycare-hms/`, `MY_APP/`, or `myApp/`), bare one-word commands often collide with built-in OS, shell, or Python tools:
 - `activate` collides with Python virtual environments (`venv\Scripts\activate` / `source venv/bin/activate`).
 - `start` collides with Windows PowerShell's built-in `Start-Process` alias.
 - `run` / `/run` / `/plan` collide with built-in IDE slash commands.
@@ -39,7 +39,7 @@ or use the `/` autocomplete slash command:
 ```text
 /activate-ca-agent
 ```
-The AI agent automatically reads [`.agents/commands/activate-ca-agent.md`](SDD-Vibe-Framework/.agents/commands/activate-ca-agent.md) and runs the full idempotent bootstrap, `logs/` check, `check_docs.py`, and `manifest.py --check`.
+The AI agent automatically reads [`.agents/commands/activate-ca-agent.md`](../.agents/commands/activate-ca-agent.md) and runs the full idempotent bootstrap, `logs/` check, `check_docs.py`, and `manifest.py --check`.
 
 ---
 

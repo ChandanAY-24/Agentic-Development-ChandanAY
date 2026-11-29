@@ -1,7 +1,7 @@
 # Complete Layman-Friendly Guide: Role-Based Hospital Management System (HMS) Using SDLC & SDD-Vibe
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-![SDD-Vibe 1-in-2 Single Workflow 3D Stack](docs/diagrams/3d-sdd-vibe-pipeline.svg)
+![SDD-Vibe 1-in-2 Single Workflow 3D Stack](../docs/diagrams/3d-sdd-vibe-pipeline.svg)
 
 **Framework:** SDD-Vibe (1-in-2 Single Workflow: Visual Prototype + Spec-Driven Development & TDD)  
 **Reference Project:** CityCare Role-Based Hospital Management System (HMS)  
@@ -63,7 +63,7 @@ flowchart TB
 ```
 
 ### Curated GitHub & Official Skills / Plugins Used Per Step (Optional, Developer Choice)
-All external skills follow the **5-Point Security Vetting Checklist** in [`07-curated-external-skills-registry.md`](SDD-Vibe-Framework/.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md). Never load them randomly — use **Rank #1** per need at its exact gate:
+All external skills follow the **5-Point Security Vetting Checklist** in [`07-curated-external-skills-registry.md`](../.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md). Never load them randomly — use **Rank #1** per need at its exact gate:
 
 | SDLC Stage | SDD-Vibe Slash Command | Core Repo Skill | External GitHub / Official Skill or Plugin (Rank #1) | Why This Skill Is Used Here |
 | :--- | :--- | :--- | :--- | :--- |
