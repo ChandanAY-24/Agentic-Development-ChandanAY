@@ -101,18 +101,4 @@ All custom slash commands carry the `-ca-agent` namespace to guarantee zero coll
 | `/handoff-ca-agent` | `.agents/commands/handoff-ca-agent.md` | Verifiable engineering handoff report generation for team transfers. |
 | `/errorlogs-ca-agent` | `.agents/commands/errorlogs-ca-agent.md` | Structured runtime error and diagnostic log analysis. |
 | `/gitlogs-ca-agent` | `.agents/commands/gitlogs-ca-agent.md` | Commit history and git traceability validation against authorized task IDs. |
-| `/dashboard-ca-agent` | `.agents/commands/dashboard-ca-agent.md` | Launches the local-only, portable In-IDE Project-Manager-Dashboard (responsive across all monitor sizes, running task & HEAD commit on top). |
 | `/team-ecosystem-ca-agent` | `.agents/commands/team-ecosystem-ca-agent.md` | Orchestrates the optional 14-team `agentic-team-ecosystem` skill step by step across SaaS, E-commerce, Brand, Software, App, ML/DL/DS, CV, and OS builds. |
-
----
-
-## 4. In-IDE Project-Manager-Dashboard
-
-Both tracks feature the zero-dependency, Apple/Linear & Shadcn UI-inspired Bento Grid Mission Control:
-- **100% Fluid & Portable:** Responsive across all resolutions (mobile to 4K Ultrawide).
-- **Shadcn UI Aesthetic:** Built with Shadcn UI Zinc dark design tokens, Radix-style Sheet dialogs, precision status pills, and subtle micro-spring physics.
-- **Current Running Task Always on Top:** Actively running task (`Task 1`, `Task 2`, `IN_PROGRESS`, `RED_TEST_FAIL`, `RUNNING`) floats to index 0 with glowing `⚡ CURRENT RUNNING TASK` badge.
-- **HEAD Git Commit Always on Top:** Latest commit pinned at top with `[HEAD / CURRENT COMMIT]` indicator and exact `📅 DD-MM-YYYY` timestamp.
-- **Ubiquitous Dates in DD-MM-YYYY:** Live real-time header clock, Task Start/Stop date chips (`🟢 Start: DD-MM-YYYY`, `⏹️ Stop: DD-MM-YYYY`), Kanban date spans, and Phase milestones strictly formatted in `DD-MM-YYYY`.
-- **Working AC Contract Engine:** Acceptance Criteria (AC-*) with Given/When/Then scenario inspection, test traceability mapping, automatic task correlation, and live interactive status cycling (`GREEN` / `RED` / `PENDING`).
-- **Port:** `http://127.0.0.1:4200` (SDD-Vibe Mission Control).

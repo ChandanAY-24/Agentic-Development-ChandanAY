@@ -59,18 +59,7 @@ Before creating or altering codebase files:
 
 ---
 
-## 3. In-IDE Project-Manager-Dashboard
-
-- Launch via `/dashboard-ca-agent` (Port `4200`).
-- Styled with Shadcn UI Zinc dark theme design tokens, Radix-style Sheet dialogs, and subtle spring physics.
-- The dashboard is 100% fluid across all monitor resolutions.
-- Current running task (`Task 1`, `Task 2`, `IN_PROGRESS`) and latest HEAD git commit are pinned to the top.
-- Dates strictly formatted in `DD-MM-YYYY` across live header clock, Task Start/Stop date chips, and git commits.
-- Interactive AC Contract engine: Given/When/Then scenario inspection, test traceability, and live status cycling.
-
----
-
-## 4. Documentation Conformance & Quality Checks
+## 3. Documentation Conformance & Quality Checks
 
 Run the verification suite before any commit:
 ```bash

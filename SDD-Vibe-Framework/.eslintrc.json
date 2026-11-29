@@ -21,8 +21,6 @@
   },
   "ignorePatterns": [
     "node_modules/",
-    "Project-Manager-Dashboard/assets/anime.min.js",
-    "Project-Manager-Dashboard/assets/motion.min.js",
     "coverage/"
   ]
 }

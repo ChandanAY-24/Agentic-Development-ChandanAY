@@ -59,7 +59,6 @@ stateDiagram-v2
 
     state SupportTools {
         TeamEcosystem: 🤖 /team-ecosystem-ca-agent (14-Team Orchestrator)
-        Dashboard: 🖥️ /dashboard-ca-agent (Port 4200)
         ErrorTriage: 🐛 /errorlogs-ca-agent (RCA Analysis)
         GitAudit: 🗄️ /gitlogs-ca-agent (Traceability)
         HandoffDossier: 📑 /handoff-ca-agent (Engineering Dossier)
@@ -95,7 +94,7 @@ Standardized Report to Chat & UI`"]):::report
 
 ---
 
-## 📋 Command Catalog (18)
+## 📋 Command Catalog (17)
 
 | Command | Category | Purpose | Required Evidence |
 | :--- | :--- | :--- | :--- |
@@ -113,7 +112,6 @@ Standardized Report to Chat & UI`"]):::report
 | **`/verify-ca-agent`** | Quality | Objective quality-gate validation against specs. | AC scorecard, test pass percentages. |
 | **`/security-audit-ca-agent`** | Security | SAST, secret leak, and permission audit. | Dependency scan, zero secret leak verification. |
 | **`/release-check-ca-agent`** | Release | Production readiness and release-checklist gate. | Signed approval evidence, ship/no-ship verdict. |
-| **`/dashboard-ca-agent`** | Mission Control | Launches local In-IDE Project-Manager-Dashboard. | Confirmed local URL (`http://127.0.0.1:4200`). |
 | **`/errorlogs-ca-agent`** | Diagnostics | Structured runtime error and diagnostic log analysis. | Root cause triage, reproduction test case. |
 | **`/gitlogs-ca-agent`** | Diagnostics | Git history, commit traceability, and branch state check. | Commit hash audit, DD-MM-YYYY dates verified. |
 | **`/handoff-ca-agent`** | Handoff | Verifiable engineering handoff report generation. | Complete handoff dossier for engineering team. |

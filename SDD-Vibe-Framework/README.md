@@ -7,12 +7,13 @@
 <div align="center">
 
 [![Framework](https://img.shields.io/badge/Framework-1--in--2_Single_Workflow-blue?style=for-the-badge&logo=shield)](.)
+[![Release](https://img.shields.io/badge/Version-2.1.0-indigo?style=for-the-badge)](../CHANGELOG.md)
 [![Methodology](https://img.shields.io/badge/Methodology-Vibe_UI_+_SDD_TDD-indigo?style=for-the-badge)](.)
 [![Governance](https://img.shields.io/badge/Governance-Zero_Speculative_Backend-red?style=for-the-badge)](.)
 [![In-IDE Dashboard](https://img.shields.io/badge/Dashboard-Port_4200-teal?style=for-the-badge)](.)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](../LICENSE.md)
 
-**Framework Lead:** Chandan Adhikary · **Standard:** Production-Grade Universal Release 2.0.0  
+**Framework Lead:** Chandan Adhikary · **Release:** `v2.1.0` (Production-Grade Universal)  
 **Target Domains:** SaaS MVPs · Enterprise Core · FinTech · HealthTech · Modern Web Apps · Regulated Systems
 
 [🌟 Framework Overview](#-framework-overview) • [🏛️ Hybrid Pipeline](#️-1-in-2-hybrid-staged-pipeline) • [🤖 Agentic Skill Workflow](#-agentic-team-ecosystem-workflow-first-choice) • [🔄 Traceability Flow](#-spec-to-code-traceability-contract) • [⚡ Quick-Start](#-quick-start-guide) • [🛡️ Slash Commands](#️-collision-free-agent-slash-commands--ca-agent) • [📁 Structure](#-repository-structure--component-map) • [📋 Governance](#-governance-rules--policies)
@@ -203,13 +204,7 @@ After renaming `SDD-Vibe-Framework/` to `my-production-app/` (see `SDD-Vibe-Acti
    # Direct Python method (always supported)
    python scripts/init_project.py --ides all
    ```
-3. Focus your AI agent chat and type `/`. Confirm all `18` `*-ca-agent` commands appear with descriptions.
-
-### Step 3: Launch In-IDE Project-Manager-Dashboard
-Launch the dedicated telemetry dashboard on port `4200`:
-- **Slash Command:** Type `/dashboard-ca-agent` in agent chat.
-- **Terminal:** Run `Project-Manager-Dashboard/open-in-ide.bat` (Windows) or `bash Project-Manager-Dashboard/open-in-ide.sh` (macOS/Linux).
-- **Dock in IDE:** Open `Simple Browser: Show`, navigate to `http://127.0.0.1:4200`, and dock in Editor Group 2.
+3. Focus your AI agent chat and type `/`. Confirm all `17` `*-ca-agent` commands appear with descriptions.
 
 ---
 
@@ -231,7 +226,6 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 | `/verify-ca-agent` | Quality | Objective scorecard validation against specification contracts. |
 | `/security-audit-ca-agent` | Security | SAST, secret leak, and dependency audit across codebase. |
 | `/release-check-ca-agent` | Release | Production readiness gate and ship/no-ship decision. |
-| `/dashboard-ca-agent` | Dashboard | Launches local In-IDE Project-Manager-Dashboard on port 4200. |
 | `/errorlogs-ca-agent` | Diagnostics | Structured runtime error triage and stack trace analysis. |
 | `/gitlogs-ca-agent` | Diagnostics | Commit history and git traceability validation against task IDs. |
 | `/handoff-ca-agent` | Handoff | Generates verifiable engineering handoff report for team transfer. |
@@ -255,11 +249,9 @@ flowchart LR
         AGENTS["`**🤖 Agent Master Directives**
 AGENTS.md • GEMINI.md • CLAUDE.md`"]:::agent
         AgentsDir["`**🛠️ .agents/ Canonical Asset Store**
-17 Commands • 18 Skills • Hooks`"]:::agent
+18 Commands • 18 Skills • Hooks`"]:::agent
         DocsDir["`**📑 docs/ Living Specs & Architecture**
 Plan • Prompts • Spec • ADRs • Approvals`"]:::doc
-        DashboardDir["`**🖥️ Project-Manager-Dashboard**
-In-IDE Mission Control • Port 4200`"]:::dash
         TestsDir["`**🧪 tests/ Automated Test Harness**
 Unit, Integration & E2E Suites`"]:::test
         LogsDir["`**🪵 logs/ Audit Directory**
@@ -273,7 +265,7 @@ Structured Runtime Logs • Redacted PII`"]:::log
 
 ## 📋 Governance Rules & Policies
 
-- **Guideline Baseline:** Fixed baseline `2.0.0`; modifications require explicit justification and logging in `docs/guideline-CHANGELOG.md`.
+- **Release & Guideline Baseline:** Framework release **`v2.1.0`** ([`CHANGELOG.md`](../CHANGELOG.md)); controlled guideline baseline `1.0.0` (modifications require explicit justification and logging in `docs/guideline-CHANGELOG.md`).
 - **Feature Lifecycle:** `PROTOTYPE` (Frontend Sensory Demo) → `DRAFT` → `IN REVIEW` → `APPROVED` (Formal Lock for Backend/Auth/Persistence) → `SUPERSEDED` / `DEPRECATED`.
 - **Dual Format Policy:**
   - **Flat Format (`docs/features/NNN-name.md`):** Tier 1 (Easy) and Tier 2 (Intermediate) features.

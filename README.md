@@ -7,7 +7,7 @@
 <div align="center">
 
 [![Framework](https://img.shields.io/badge/Framework-1--in--2_Single_Workflow-blue?style=for-the-badge&logo=codewars)](.)
-[![Release](https://img.shields.io/badge/Version-2.0.0_Universal-indigo?style=for-the-badge)](.)
+[![Release](https://img.shields.io/badge/Version-2.1.0_Universal-indigo?style=for-the-badge)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE.md)
 [![Security](https://img.shields.io/badge/Security-Enforced-red?style=for-the-badge)](.github/SECURITY.md)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero_External-teal?style=for-the-badge)](.)
@@ -59,7 +59,7 @@ Review • Verify • SAST • Release Gate`"]:::sdd
     subgraph SharedCore ["🏛️ UNIFIED GOVERNANCE & MISSION CONTROL"]
         direction LR
         AgentEngine["`**🤖 .agents/ Asset Repository**
-17 Commands & 18 Deterministic Skills`"]:::core
+18 Commands & 18 Deterministic Skills`"]:::core
         DashboardEngine["`**🖥️ In-IDE Mission Control**
 Zero-Dependency Daemon (Port 4200)`"]:::core
         DocGovernance["`**📑 docs/ Governance Engine**
@@ -311,13 +311,7 @@ Click **Use this template → Create a new repository** on GitHub *(enabled via 
 After renaming `SDD-Vibe-Framework/` to your project folder:
 1. **In AI Chat (Zero-Friction):** Type **`activate ca agents`** (or `/activate-ca-agent`) — runs `python scripts/init_project.py --ides all`, verifies `logs/`, `check_docs.py`, and `manifest.py --check`. *(Avoids bare `activate`, `start`, or `run` which conflict with Python `venv`, PowerShell `Start-Process`, and IDE built-ins.)*
 2. **In Terminal (Wrapper or `.py`):** Run `.\activate-ca-agents.bat` (Windows), `./activate-ca-agents` (macOS/Linux), or `python scripts/init_project.py --ides all`.
-3. **Chat Dropdown:** Focus your AI assistant chat box and type `/`. Verify all `18` `*-ca-agent` commands appear with descriptions.
-
-### Step 3: Launch Local Mission Control
-Start the zero-dependency telemetry dashboard:
-- **Slash Command:** Type `/dashboard-ca-agent` in chat.
-- **Direct Terminal:** Run `Project-Manager-Dashboard/open-in-ide.bat` (Windows) or `bash Project-Manager-Dashboard/open-in-ide.sh` (macOS/Linux).
-- **IDE Docking:** Open `Simple Browser: Show` and navigate to `http://127.0.0.1:4200`. Dock the tab to Editor Group 2.
+3. **Chat Dropdown:** Focus your AI assistant chat box and type `/`. Verify all `17` `*-ca-agent` commands appear with descriptions.
 
 ---
 
@@ -327,25 +321,12 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 
 | Category | Slash Commands Available | Operational Scope |
 | :--- | :--- | :--- |
-| **Planning & Specs** | `/plan-ca-agent` · `/task-ca-agent` · `/spec-check-ca-agent` · `/change-request-ca-agent` | Discovery research, task harness initialization, spec validation, change impact assessment |
+| **Workspace Activation** | `/activate-ca-agent` | Initializes multi-IDE adapters (`--ides all`), verifies `logs/`, and checks docs & manifest |
+| **Planning & Specs** | `/plan-ca-agent` · `/task-ca-agent` · `/spec-check-ca-agent` · `/change-request-ca-agent` | Discovery research, post-planning `docs/*.md` handoff, task harness initialization, spec validation, change impact assessment |
 | **Execution & TDD** | `/testing-ca-agent` · `/tdd-ca-agent` · `/implement-ca-agent` · `/run-ca-agent` | Failing test execution, Red-Green-Refactor, bounded implementation, Phase 2 sensory demo & dev server startup |
 | **Quality & Security** | `/review-ca-agent` · `/verify-ca-agent` · `/security-audit-ca-agent` · `/release-check-ca-agent` | Git diff review, criteria verification scorecard, SAST security scan, production release gate |
 | **Diagnostics & Handoff** | `/errorlogs-ca-agent` · `/gitlogs-ca-agent` · `/handoff-ca-agent` | Stack trace root-cause triage, git commit audit trails, engineering handoff dossiers |
-| **Visual Mission Control** | `/dashboard-ca-agent` | Launches portable, fluid In-IDE Bento Grid dashboard on port `4200` |
 | **Agentic Team Ecosystem** | `/team-ecosystem-ca-agent` | **First-choice** 14-team orchestrator (`agentic-team-ecosystem`) across SaaS, E-commerce, Brand, Software, App, ML/DL/DS, CV & OS builds |
-
----
-
-## 🖥️ In-IDE Project-Manager-Dashboard
-
-The in-built **Project-Manager-Dashboard** is a zero-dependency, Apple/Linear and Shadcn UI-inspired telemetry dashboard running directly inside your editor at `http://127.0.0.1:4200`:
-
-- **100% Fluid & Responsive:** Scales gracefully from split editor panes to 4K ultrawide monitors.
-- **Current Running Task Always on Top:** Actively running task (`Task 1`, `IN_PROGRESS`, `RED_TEST_FAIL`) dynamically floats to Index 0 with a highlighted `⚡ CURRENT RUNNING TASK` badge.
-- **HEAD Git Commit Pinned on Top:** Latest commit pinned at top with `[HEAD / CURRENT COMMIT]` indicator and exact `📅 DD-MM-YYYY` timestamp.
-- **Working AC Contract Engine:** Acceptance Criteria (`AC-*`) with Given/When/Then scenario inspection and live status cycling (`PENDING` → `RED` → `GREEN`).
-- **AI Token Telemetry:** Real-time token consumption, cache hit rate, and session cost savings tracking.
-- **14-Team Agentic Ecosystem & Google Sheet Kanban Export:** Dedicated `#ecosystem` view showing all 4 Groups / 14 Teams and one-click `Export GSheet CSV` (`/api/kanban-export`) after the Frontend Design phase.
 
 ---
 
@@ -355,7 +336,6 @@ The in-built **Project-Manager-Dashboard** is a zero-dependency, Apple/Linear an
 - **[SDD-Vibe-Activation-Guide.md](SDD-Vibe-Activation-Guide.md)** — Complete guide to collision-free **`activate ca agents`** / `/activate-ca-agent`, terminal wrappers, `.py` scripts, and `agentic-team-ecosystem` registration.
 - **[SDD-Vibe-Team-Based-Guide.md](SDD-Vibe-Team-Based-Guide.md)** — Detailed **"When & What to Use"** playbook for all **4 Groups & 14 Teams** (`agentic-team-ecosystem`), domain maps, model tiers, and situation-based triggers.
 - **[SDD-Vibe-External-Skills-Guide.md](SDD-Vibe-External-Skills-Guide.md)** — Complete tabular external skills reference with **all parameters viewed** (`Rank #1` critical criteria, Trust Tier, Multiple-Times Use, Developer's Choice & Suggest-to-User mode, Working Details, and Team 1–14 ownership).
-- **[PROJECT-MANAGER-DASHBOARD-GUIDE.md](PROJECT-MANAGER-DASHBOARD-GUIDE.md)** — In-IDE Project-Manager-Dashboard step-by-step launch, docking, AC engine, and token telemetry guide.
 - **[SDD-Vibe-Token-Optimization-Guide.md](SDD-Vibe-Token-Optimization-Guide.md)** — Dual-Budget Token Strategy: burn 50–80% fewer tokens on routine work while unleashing Full-Potential models on planning, research, complex computations, and security.
 - **[SDD-Vibe-Production-Guide-Universal.md](SDD-Vibe-Production-Guide-Universal.md)** — Universal 1-in-2 production guide with variable mapping for any SaaS, web app, or enterprise platform.
 - **[SDD-Vibe-Custom-Slash-Command-Universal.md](SDD-Vibe-Custom-Slash-Command-Universal.md)** — Tabular operational reference for all 17 commands across the 4-phase hybrid pipeline.
@@ -366,6 +346,7 @@ The in-built **Project-Manager-Dashboard** is a zero-dependency, Apple/Linear an
 
 ---
 
-## 🛡️ License & Governance
+## 🛡️ License, Releases & Governance
 
-This framework and its template are distributed under the [MIT License](LICENSE.md). All projects instantiated from `SDD-Vibe-Framework/` maintain complete sovereignty to choose their own application licenses and tech stacks.
+- **Current Release:** **`v2.1.0`** — see [CHANGELOG.md](CHANGELOG.md) for full release history and versioned changes.
+- **License:** This framework and its template are distributed under the [MIT License](LICENSE.md). All projects instantiated from `SDD-Vibe-Framework/` maintain complete sovereignty to choose their own application licenses and tech stacks.

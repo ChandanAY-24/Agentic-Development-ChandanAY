@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 217,
+  "file_count_excluding_manifest": 195,
   "files": [
     {
       "path": ".agents/README.md",
@@ -12,7 +12,7 @@
     },
     {
       "path": ".agents/commands/README.md",
-      "sha256": "b1dd1190f25518b70c48892a260751387de7f25a2a6478bb11c88cc6a84d1123"
+      "sha256": "8e04640cdf749ca8d14790b09dfa8ac3f80c1d8c6b89ce2e1e8fc31786386432"
     },
     {
       "path": ".agents/commands/activate-ca-agent.md",
@@ -21,10 +21,6 @@
     {
       "path": ".agents/commands/change-request-ca-agent.md",
       "sha256": "fb1984b798c0bedf2e9ca267c49dc4fd182333adbae9a0439e83dea3529d0c2a"
-    },
-    {
-      "path": ".agents/commands/dashboard-ca-agent.md",
-      "sha256": "889d07918b7ed41a977fe104cc0716d211a118308ac033b710e05864b9e7967a"
     },
     {
       "path": ".agents/commands/errorlogs-ca-agent.md",
@@ -215,10 +211,6 @@
       "sha256": "fb1984b798c0bedf2e9ca267c49dc4fd182333adbae9a0439e83dea3529d0c2a"
     },
     {
-      "path": ".agents/workflows/dashboard-ca-agent.md",
-      "sha256": "889d07918b7ed41a977fe104cc0716d211a118308ac033b710e05864b9e7967a"
-    },
-    {
       "path": ".agents/workflows/errorlogs-ca-agent.md",
       "sha256": "e168f41510bc70c921c720274d41ba7e7b51e11f2b90303c60f764174eec9440"
     },
@@ -288,7 +280,7 @@
     },
     {
       "path": ".eslintrc.json",
-      "sha256": "0cb185f6912f660bebdc38dafeb2329608eed4b30f1e57479f504f4edef087d4"
+      "sha256": "9693723f23b7226abcef5504138f5d41fc2b8f56ac1970f7d4cce17d209d0c51"
     },
     {
       "path": ".gitattributes",
@@ -348,7 +340,7 @@
     },
     {
       "path": ".prettierignore",
-      "sha256": "18110f6dafefc54609c9a41225ec79ef3bd1856035dc8d2d9f99e4b6ed0f274f"
+      "sha256": "44e598e8568b9ccf76bd6baed36da8fa08a63dd2dfb6d7cc1f88baeebda25a77"
     },
     {
       "path": ".prettierrc",
@@ -356,7 +348,7 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "e2ad7e91a93e162c7afc3d6c100b624e7fd116059007d0444890757cdb458d0d"
+      "sha256": "6a60f0051fe33c66581f1407a20855b4e5e345f8bb9c7170d846868875a04459"
     },
     {
       "path": "CLAUDE.md",
@@ -364,55 +356,15 @@
     },
     {
       "path": "GEMINI.md",
-      "sha256": "b6a7ce826a332a5e1cb611882b7d43aa1244335dd279c2e4bceab02f26163476"
+      "sha256": "5f4003df060c10068ed86a4cbcf681e57f1c1ecbce3572577e5e56fab8b97fff"
     },
     {
       "path": "LICENSE-DECISION.md",
       "sha256": "f4819fe416b589e5aceea0e0506921e8214d92d6dd1e7484cf1d2486d7795444"
     },
     {
-      "path": "Project-Manager-Dashboard/README.md",
-      "sha256": "8afa16751dcadc6cbd7d4d4d9b891739b7653a323a0b9ef397850f5f8f2dd6d6"
-    },
-    {
-      "path": "Project-Manager-Dashboard/assets/anime.min.js",
-      "sha256": "5cbda29ea5096ac9404c59c77493a2f467d0eb4a27f16c750b61fc0d888dd716"
-    },
-    {
-      "path": "Project-Manager-Dashboard/assets/dashboard.css",
-      "sha256": "438474ce31550eaf82c12662894ab4137914e8bbd85b0113116e2ae1e101214e"
-    },
-    {
-      "path": "Project-Manager-Dashboard/assets/dashboard.js",
-      "sha256": "10209c349ae7aed54f1a5896557c661377c7f57054ffc98a6918076612c6ee20"
-    },
-    {
-      "path": "Project-Manager-Dashboard/assets/motion.min.js",
-      "sha256": "b39d6cdb97506ae8c00da5221ad23bb3799845b64bf58b8e19c297d81211a916"
-    },
-    {
-      "path": "Project-Manager-Dashboard/index.html",
-      "sha256": "c6809c65d2448df115cdbd04559b7f97958b6c4170aa2c60ed0e4b2499217a7e"
-    },
-    {
-      "path": "Project-Manager-Dashboard/open-in-ide.bat",
-      "sha256": "aaa1db0274ae838ee6f89b76b06a2310cb9e0bf70b74db332db524763690a37c"
-    },
-    {
-      "path": "Project-Manager-Dashboard/open-in-ide.sh",
-      "sha256": "f05806c9f1155199ee934589ed912d2fd7ed3ec44c300ee8e2d6a7bb3b377db9"
-    },
-    {
-      "path": "Project-Manager-Dashboard/parser.js",
-      "sha256": "7a55f47767d9f0026e4fa56ee663cf4e96ffd55db07bf32bb48afb3a34dba79c"
-    },
-    {
-      "path": "Project-Manager-Dashboard/server.js",
-      "sha256": "6f6a10e35802a0a1cfd303872dc7e36ecac8a2e90990f99ca68dc09b74c7afc7"
-    },
-    {
       "path": "README.md",
-      "sha256": "7016857d8f36d196720ec7f16a1296b1439ed385fa869dc6aee056eca94d26c3"
+      "sha256": "db4fe0ed46a08cc15e6156e4c988f8b072e1f820e918ca4d6c72a520ed7cdbe7"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -432,7 +384,7 @@
     },
     {
       "path": "docs/INDEX.md",
-      "sha256": "2f85d3a04016e413897df18fb10b9a683e54d26620f9e17fe9f997b903a595fa"
+      "sha256": "66d11d27794403bddef1d9b874918ae6b5b6f0200be5a46fd21163469e8fd14d"
     },
     {
       "path": "docs/acceptance-criteria.md",
@@ -732,7 +684,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "53b429528abc3cf4563bafac68b81be77b2f686b53cfc38453d865c1a60d54b3"
+      "sha256": "2ac4affc99f8a7abf8ab8ab52f29aec213dca51ef00537de02433564cc129e5f"
     },
     {
       "path": "playbooks/01-Setup-Project.txt",
@@ -833,46 +785,6 @@
     {
       "path": "tests/fixtures/docs/task.md",
       "sha256": "d349686dd5f0c1474984ba124c82872a5b98da425584c11121ad2402881af7af"
-    },
-    {
-      "path": "tests/test_ac_contracts.js",
-      "sha256": "63a042f958914683c97b0893ac7362b7a985e4946a60479f6d11febe49ce3a87"
-    },
-    {
-      "path": "tests/test_agent_ecosystem.js",
-      "sha256": "38c1822976c752bc7d0d80452156f3923d03445ad5075c8474875dbf717a0b72"
-    },
-    {
-      "path": "tests/test_architecture_feature.js",
-      "sha256": "4bea35a3e704f3a1d47d54ec54f6623228252e5b4235ea4897641de23d1fc9b9"
-    },
-    {
-      "path": "tests/test_dashboard_design_system.js",
-      "sha256": "f311fe2bacfe2f3c90c880d4ec24ae56ffc5f3d4a5fc31ff18563091ef6e47c4"
-    },
-    {
-      "path": "tests/test_dashboard_theme.js",
-      "sha256": "c8deef90cbaafe7a54c56a200aebc8bc76174d9952b2adb3497b8822431cd8b3"
-    },
-    {
-      "path": "tests/test_error_tracker.js",
-      "sha256": "c6ccb2cf90ac4a1e20885c543e8ee3ffd1b6db31d2167ec8bc7dbb03c9aee7df"
-    },
-    {
-      "path": "tests/test_logs_feature.js",
-      "sha256": "c9437602403226e90dc7824d14d14ff85ba5da316959e6c6f740ee0ddae8ce0a"
-    },
-    {
-      "path": "tests/test_parser_behavioral.js",
-      "sha256": "4bea1c0a6ccf85e9563c0eae37cf3595b70cec6e3114f881fd5adbb102d98ea0"
-    },
-    {
-      "path": "tests/test_sse_stream.js",
-      "sha256": "4636f57e462d88fda5fe09598437c32381a17e00cee3569a436f4cc9ff8c871e"
-    },
-    {
-      "path": "tests/test_token_telemetry.js",
-      "sha256": "9c8bac7fcae665bf24b21f4d76dd3c84a05546c12218986d481e746cc888ffbb"
     }
   ]
 }

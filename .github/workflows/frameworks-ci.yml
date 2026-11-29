@@ -37,18 +37,13 @@ jobs:
       - name: MANIFEST.json is current
         run: python "SDD-Vibe-Framework/scripts/manifest.py" --check
 
-  dashboard-and-tests:
+  tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Dashboard syntax
-        run: |
-          node --check "SDD-Vibe-Framework/Project-Manager-Dashboard/server.js"
-          node --check "SDD-Vibe-Framework/Project-Manager-Dashboard/parser.js"
-          node --check "SDD-Vibe-Framework/Project-Manager-Dashboard/assets/dashboard.js"
       - name: Run all framework test suites
         working-directory: SDD-Vibe-Framework
         run: node scripts/run-tests.js
