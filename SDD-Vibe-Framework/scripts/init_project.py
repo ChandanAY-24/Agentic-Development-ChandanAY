@@ -92,6 +92,28 @@ def install_git_hooks(git_root: Path | None, dry_run: bool) -> None:
     print(f"installed pre-commit hook: {hook}")
 
 
+def ensure_universal_runtime(dry_run: bool) -> None:
+    logs_dir = ROOT / "logs"
+    gitkeep = logs_dir / ".gitkeep"
+    if not gitkeep.exists():
+        if dry_run:
+            print("[dry-run] create logs/.gitkeep")
+        else:
+            logs_dir.mkdir(parents=True, exist_ok=True)
+            gitkeep.write_text("", encoding="utf-8")
+            print("created logs/.gitkeep")
+
+    backend_dir = ROOT / "project-dashboard" / "backend"
+    env_example = backend_dir / ".env.example"
+    env_file = backend_dir / ".env"
+    if env_example.exists() and not env_file.exists():
+        if dry_run:
+            print("[dry-run] create project-dashboard/backend/.env from .env.example")
+        else:
+            shutil.copyfile(env_example, env_file)
+            print("created project-dashboard/backend/.env from .env.example")
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description="Initialize framework in a target project.")
     parser.add_argument("--ides", default="antigravity", help="Comma-separated IDEs for sync_ide_adapters.py")
@@ -112,6 +134,8 @@ def main(argv: list[str]) -> int:
     if args.dry_run:
         sync_cmd.append("--dry-run")
     subprocess.run(sync_cmd, cwd=ROOT, check=True)
+
+    ensure_universal_runtime(args.dry_run)
 
     if args.clean_samples:
         clean_samples(args.dry_run)

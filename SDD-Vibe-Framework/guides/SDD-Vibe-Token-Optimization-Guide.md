@@ -8,7 +8,7 @@
 
 [![Framework](https://img.shields.io/badge/Framework-SDD--Vibe_(1--in--2)-blue?style=for-the-badge)](.)
 [![Strategy](https://img.shields.io/badge/Strategy-Smart_Token_Budgeting-indigo?style=for-the-badge)](.)
-[![Telemetry](https://img.shields.io/badge/Telemetry-Dashboard_Port_4200-teal?style=for-the-badge)](../../PROJECT-MANAGER-DASHBOARD-GUIDE.md)
+[![Telemetry](https://img.shields.io/badge/Telemetry-Dashboard_Charts-teal?style=for-the-badge)](../project-dashboard/RUN_GUIDE.md)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](../../LICENSE.md)
 
 **Engineering Lead:** Chandan Adhikary · **Standard:** Production-Grade Universal Release 2.0.0

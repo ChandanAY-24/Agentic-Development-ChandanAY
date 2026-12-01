@@ -13,7 +13,8 @@
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero_External-teal?style=for-the-badge)](.)
 
 **Engineering Lead:** Chandan Adhikary · **Standard:** Production-Grade Universal Release  
-**Supported Platforms:** Claude Code · Cursor · Windsurf · Antigravity · OpenCode · Codex · Trae · VS Code
+**Supported Platforms:** Claude Code · Cursor · Windsurf · Antigravity · OpenCode · Codex · Trae · VS Code  
+**Supported AI Brains (Closed & Open-Weight NLP / LLM / VLM / VVLM):** Gemini `2.5+` · Claude `3.5 Haiku / 3.7 Sonnet+` · OpenAI `GPT-4o / o3-mini / 4.1+` · DeepSeek `V3 / R1+` · Qwen `2.5-Coder-32B / Qwen3 / 2.5-VL+` · Kimi `k1.5 / K2+` · Mistral `Small 3 / Codestral 25.01 / Large 2+` · Llama `3.3 70B / 4+` · Gemma `3 12B/27B+` — see [Model Compatibility & Minimum Versions](SDD-Vibe-Framework/docs/model-compatibility.md)
 
 [🌟 Executive Overview](#-executive-overview) • [🧭 1-in-2 Single Workflow](#-the-1-in-2-single-workflow-framework) • [🔄 Hybrid Pipeline](#-prompt-workflow-diagram) • [🤖 Agentic Skill Workflow](#-agentic-team-ecosystem-skill-workflow-first-choice) • [📁 Blueprint](#-repository-architecture-blueprint) • [⚡ Quick-Start](#-quick-start-guide-step-by-step-for-any-project) • [🖥️ Dashboard](#-in-ide-project-manager-dashboard) • [📖 Catalog](#-complete-documentation-catalog)
 

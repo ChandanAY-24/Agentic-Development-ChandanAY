@@ -126,6 +126,33 @@ describe('project-dashboard API (universal workspace sync)', () => {
     const body = res.json();
     assert.equal(body.tier, 'lean');
     assert.ok(body.costUsd > 0);
+
+    const autoPlan = await app.inject({
+      method: 'POST',
+      url: '/api/v1/telemetry/events',
+      payload: {
+        model: 'deepseek-r1',
+        command: '/plan-ca-agent',
+        inputTokens: 5000,
+        outputTokens: 1000,
+      },
+    });
+    assert.equal(autoPlan.statusCode, 201);
+    assert.equal(autoPlan.json().tier, 'full');
+
+    const autoDash = await app.inject({
+      method: 'POST',
+      url: '/api/v1/telemetry/events',
+      payload: {
+        model: 'qwen2.5-coder-32b',
+        tier: 'auto',
+        command: '/dashboard-ca-agent',
+        inputTokens: 2000,
+        outputTokens: 500,
+      },
+    });
+    assert.equal(autoDash.statusCode, 201);
+    assert.equal(autoDash.json().tier, 'lean');
   });
 
   it('PATCH /api/v1/projects/:id updates project status and progress', async () => {

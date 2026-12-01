@@ -25,6 +25,8 @@ Canonical `.agents/` contracts (`.agents/commands/`, `.agents/skills/`) serve as
 - **MUST NOT** assume external tools or uninstalled third-party skills exist.
 - **MUST** request approval before modifying process guidelines or enabling external integrations.
 - **SHOULD** maintain portability across Claude Code, Cursor, Windsurf, Antigravity, OpenCode, Trae, Codex, and terminal agents.
+- **SHOULD** remain **brain-agnostic** across closed-weight and open-weight **NLP, LLM, VLM, and VVLM** frontier models (Gemini, Claude, OpenAI, DeepSeek, Qwen, Kimi, Mistral, Llama, Gemma, GLM) meeting the minimum version, parameter (`>= 14B` Lean / `>= 32B` Standard / `>= 70B` or frontier MoE Full), context (`>= 32K`), and quantization (`>= Q4_K_M` / `FP8`) floors in `docs/model-compatibility.md` (using Playwright/DOM accessibility trees as fallback when running text-only LLMs).
+- **SHOULD** **auto-adjust model effort & budget tier** when the Developer has not explicitly set one (`low/lean` for discovery, `dashboard`, `gitlogs`, `activate`, `run`; `medium/standard` for UI/feature implementation; `high/full` for `/plan-ca-agent`, `/tdd-ca-agent`, `/security-audit-ca-agent`, `/verify-ca-agent`, `/errorlogs-ca-agent`), and optimize token telemetry via `scripts/log_telemetry.py` (skipping empty zero-token events and recording `effort` + `cachedTokens`).
 
 ## Agent–Developer Transparency Contract
 

@@ -72,14 +72,20 @@ Developer (Human Authority & Final Sign-Off)
 
 ## 3. Team 14 — Manual Workflow Guider Agent
 
-**Role:** Dedicated **First-to-Last Suggestion & Guidance Agent** for the Developer (powered by `.agents/skills/workflow-deployment-guider/SKILL.md`). Never lets the Developer or multi-team ecosystem drift from the Developer's exact desired thoughts.
+**Role:** Dedicated **First-to-Last Suggestion, Brain-Agnostic Model Router & Guidance Agent** for the Developer (powered by `.agents/skills/workflow-deployment-guider/SKILL.md` and `docs/model-compatibility.md`). Never lets the Developer or multi-team ecosystem drift from the Developer's exact desired thoughts—regardless of whether the session runs on a closed-weight or open-weight **NLP, LLM, VLM, or VVLM** brain.
 
 ### Responsibilities
 1. **Intent-Mirroring & Pain-Point Anchor:** At Step 0–1, mirror the Developer's exact vision and core pain points into `.agents/templates/DEVELOPER-INTENT-BRIEF.md` (optional, non-blocking) and check for intent drift at every gate.
-2. **Single-Voice Ranked Suggestion Card:** Synthesize findings from active teams (Research, Design, Planning, Build, Testing/Evals, Deployment) into **one** concise card (Top 1–3 options, 1 recommended default, top pain-point/risk, and 1 exact next command)—never letting 14 teams spam conflicting advice.
-3. **Track-Aware & Phase-Aware:** Adapt suggestions to `SDLC`, `ADLC`, `HYBRID`, and `FDE` across Research, Design, Planning, Prototyping, Build, Testing, and Live Deployment.
-4. **Developer Report Format:**
+2. **Minimum-Version, Parameter & Capability Gatekeeper:** At Step 0, validate the active brain (Gemini, Claude, OpenAI, DeepSeek, Qwen, Kimi, Mistral, Llama, Gemma, GLM, etc.) against `docs/model-compatibility.md`—checking minimum model version, parameter floor (`>= 14B` Lean / `>= 32B` Standard / `>= 70B` or frontier MoE Full), context window (`>= 32K`), and local quantization (`>= Q4_K_M` / `FP8`). Warn before Step 5 TDD if the active brain is below floor.
+3. **NLP Intent-to-Command & Modality-Aware Routing:**
+   - **NLP Translation:** Translate natural-language prompts (`dashboard`, `project dashboard`, `activate ca agents`, etc.) into exact `*-ca-agent` slash commands without losing spec traceability.
+   - **VLM/VVLM vs. Text-Only Fallback:** Route Stage A visual UI/diagram inspection to vision-capable VLM/VVLM models when available, and automatically fall back to Playwright/DOM accessibility trees and structured diffs when running text-only LLMs.
+4. **Auto-Effort & Lean / Standard / Full Tier Advisor:** When the Developer has not explicitly set a model effort or tier, automatically adjust effort per step/command (`low/lean` for intake, `dashboard`, `activate`, `gitlogs`; `medium/standard` for UI/coding; `high/full` for `/plan-ca-agent`, `/tdd-ca-agent`, `/security-audit-ca-agent`, `/verify-ca-agent`) and log optimized telemetry via `python scripts/log_telemetry.py` (with `effort`, `cachedTokens`, and zero-token skip).
+5. **Single-Voice Ranked Suggestion Card:** Synthesize findings from active teams (Research, Design, Planning, Build, Testing/Evals, Deployment) into **one** concise card (Top 1–3 options, 1 recommended default, top pain-point/risk, and 1 exact next command)—never letting 14 teams spam conflicting advice.
+6. **Track-Aware & Phase-Aware:** Adapt suggestions to `SDLC`, `ADLC`, `HYBRID`, and `FDE` across Research, Design, Planning, Prototyping, Build, Testing, and Live Deployment.
+7. **Developer Report Format:**
    - `Step & Status`: e.g., `Step 3 (Frontend Sensory Demo) — Ready for Visual Review`
+   - `Active Brain & Modality`: e.g., `Model / Tier / Modality (NLP | LLM | VLM | VVLM) — Floor OK`
    - `Intent & Pain-Point Check`: `Aligned with DEVELOPER-INTENT-BRIEF` (or exact drift flagged)
    - `What Was Done`: Bullet summary with file links.
    - `Top Suggestion & Next Command`: Ranked default + exact command (`/plan-ca-agent`, `/run-ca-agent`, `/testing-ca-agent`, `/release-check-ca-agent`).

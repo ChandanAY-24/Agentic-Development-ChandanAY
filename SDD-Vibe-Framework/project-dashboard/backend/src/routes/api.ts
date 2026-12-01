@@ -738,6 +738,36 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
     const projectId = body.projectId ? String(body.projectId) : await resolveDefaultProjectId(db);
     const memberId = body.memberId ? String(body.memberId) : await resolveDefaultMemberId(db);
 
+    const command = String(body.command ?? '/implement-ca-agent');
+    const rawTier = typeof body.tier === 'string' ? body.tier.trim().toLowerCase() : '';
+    const cmdKey = command.trim().split(/\s+/)[0].toLowerCase();
+    const fullCmds = new Set([
+      '/plan-ca-agent',
+      '/tdd-ca-agent',
+      '/security-audit-ca-agent',
+      '/verify-ca-agent',
+      '/release-check-ca-agent',
+      '/errorlogs-ca-agent',
+      '/review-ca-agent',
+      '/change-request-ca-agent',
+    ]);
+    const leanCmds = new Set([
+      '/activate-ca-agent',
+      '/dashboard-ca-agent',
+      '/run-ca-agent',
+      '/gitlogs-ca-agent',
+      '/spec-check-ca-agent',
+      '/handoff-ca-agent',
+    ]);
+    const tier =
+      rawTier === 'lean' || rawTier === 'standard' || rawTier === 'full'
+        ? rawTier
+        : fullCmds.has(cmdKey)
+          ? 'full'
+          : leanCmds.has(cmdKey)
+            ? 'lean'
+            : 'standard';
+
     const settings = await getSettings(db);
     const pricingList = Array.isArray(settings.modelPricing) ? (settings.modelPricing as ModelPricingRule[]) : [];
     const rule = pricingList.find((m) => m.model === model);
@@ -752,8 +782,8 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
         body.taskId ? String(body.taskId) : null,
         memberId,
         model,
-        String(body.tier ?? 'standard'),
-        String(body.command ?? '/implement-ca-agent'),
+        tier,
+        command,
         inputTokens,
         outputTokens,
         cachedTokens,
@@ -761,9 +791,9 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
         createdAt,
       ]
     );
-    writeLog('server.log', `Telemetry event ${id} (${model}) cost=$${costUsd}`);
+    writeLog('server.log', `Telemetry event ${id} (${model}, ${tier}) cost=$${costUsd}`);
     broadcast('workspace-updated', { reason: 'telemetry-event', timestamp: createdAt });
-    return reply.code(201).send({ id, projectId, memberId, ...body, costUsd, createdAt });
+    return reply.code(201).send({ id, projectId, memberId, ...body, tier, command, costUsd, createdAt });
   });
 
   app.put('/api/v1/settings', async (req, reply) => {

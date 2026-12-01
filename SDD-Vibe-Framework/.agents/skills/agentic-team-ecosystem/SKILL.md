@@ -50,7 +50,7 @@ description: "Optional default-installed 14-team Agentic AI Development Ecosyste
 
 1. **Developer (Human Authority)** — Sets vision, answers discovery/grill questions, approves gates & specs.
 2. **Main Agent (Ecosystem Orchestrator)** — Classifies domain, enforces step-by-step gates, switches models/context windows, reports to Developer.
-3. **Team 14: Manual Workflow Guider Agent** — Runs alongside the Main Agent to give the Developer clear step-by-step "what to do next" guidance.
+3. **Team 14: Manual Workflow Guider Agent** — Runs alongside the Main Agent as the **Brain-Agnostic Model Router, NLP Intent Translator, and Step-by-Step Coach** (`docs/model-compatibility.md`), enforcing minimum model/parameter/quantization floors, VLM/VVLM vs. text-only fallback, and clear "what to do next" guidance.
 4. **4 Group-Wise Main Agents** — Coordinate **14 Specialized Teams** (see [references/01-hierarchy-and-auto-triggers.md](references/01-hierarchy-and-auto-triggers.md)).
 
 ---

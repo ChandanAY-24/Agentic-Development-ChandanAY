@@ -36,6 +36,7 @@
 - [`code-review.md`](code-review.md) — PR and design review acceptance standard.
 - [`error-tracker.md`](error-tracker.md) — Recurring defect prevention and failure history.
 - [`agents.md`](agents.md) — Multi-agent execution and delegation governance.
+- [`model-compatibility.md`](model-compatibility.md) — Universal closed-weight & open-weight NLP/LLM/VLM/VVLM compatibility matrix, parameter & quantization floors, and minimum model versions.
 - [`adlc.md`](adlc.md) — Agent Development Lifecycle (ADLC) standard for probabilistic/agentic AI systems (`SDLC | ADLC | HYBRID`).
 - [`forward-deployed-engineering.md`](forward-deployed-engineering.md) — Optional Forward Deployed Engineering (FDE) Field-to-Core overlay for customer-embedded builds.
 - [`memory.md`](memory.md) — Verified project-state recap, never source of new requirements.

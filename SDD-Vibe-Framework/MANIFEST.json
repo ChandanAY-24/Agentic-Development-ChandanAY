@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 282,
+  "file_count_excluding_manifest": 283,
   "files": [
     {
       "path": ".agents/README.md",
@@ -104,11 +104,11 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/SKILL.md",
-      "sha256": "6535767b0792366511e974e3718d883a9b8d59ccbab3a09604071e1389bb06be"
+      "sha256": "0981ccba3b8232faaa2a11b20667b1609ffd47901e238a9bb46d7c08e4b7db6f"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/01-hierarchy-and-auto-triggers.md",
-      "sha256": "683e7fb397057f68ba53a018583c2c7359eac8f46e5b5bcd0393ccbf3cfc7cac"
+      "sha256": "2b3951b3a1f9c5ab681e3d9c5c2aea35725d875afed9b29519aec32bf774e753"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
@@ -380,7 +380,7 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "d48b115df6312223972f164c60681078193b4658cfaaad08acc40d0bd50c3e12"
+      "sha256": "3757e3a76cc3799415ed2849febdb354806c3138d1cdfd5ddba9dc83f8128723"
     },
     {
       "path": "CLAUDE.md",
@@ -396,7 +396,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "fb74533b525c69920791de8c88a8fd34db607e3ca4ddcde2b6a62efdcbdc5a4c"
+      "sha256": "c3b927485e7e81371e185ae1f55becbf798293a14cd2a0334c5b2a00fd4c27c2"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -416,7 +416,7 @@
     },
     {
       "path": "docs/INDEX.md",
-      "sha256": "a1c86c49578f697e577e6a7b76d7583d72ff7f8035f3174fd0e5d36d00776424"
+      "sha256": "ee1fdd50ba005f33a8e085bb1fa5f2041b3f1fc56255bc618ecdb826d780f244"
     },
     {
       "path": "docs/acceptance-criteria.md",
@@ -647,6 +647,10 @@
       "sha256": "7f0e55a3cb7a35a1380e6ca741e24d558750a6f03d2690a8797c2086ad29d5fb"
     },
     {
+      "path": "docs/model-compatibility.md",
+      "sha256": "fbbff18fd4219f2566fda4badf7c1da3c1d6cf3d6ef19d0fcfd5ae3d1ddc4baf"
+    },
+    {
       "path": "docs/observability.md",
       "sha256": "4e41d70c3b033459410eae7adccdb03eaae8052eaeb56e8653f68147377c27a7"
     },
@@ -764,7 +768,7 @@
     },
     {
       "path": "guides/SDD-Vibe-Token-Optimization-Guide.md",
-      "sha256": "b77211f1a4325672731fdfddd97c58feeb226a8d14db924b3a9de5e1756768ab"
+      "sha256": "3a3ebf513e709d73a6a1ef28174b393b1c43959de9b5e4456dc8ecc0911fcd24"
     },
     {
       "path": "logs/.gitkeep",
@@ -872,7 +876,7 @@
     },
     {
       "path": "project-dashboard/backend/src/db/seed.ts",
-      "sha256": "b6a2abd52e7634167bae8874569b29b5b7d9f7d50ef99e9e4398e218718ed50f"
+      "sha256": "c6094a62d1c4b1a7a0f2c658a8ee798a991c5d0ce652a7dd2ff947b564e15932"
     },
     {
       "path": "project-dashboard/backend/src/db/sqliteAdapter.ts",
@@ -880,7 +884,7 @@
     },
     {
       "path": "project-dashboard/backend/src/routes/api.ts",
-      "sha256": "a0c2ac7f71e7519e79ae1646beb4b036ceb3b688e8dde664c7176f550811a941"
+      "sha256": "d0af21c19b1913875454500b038464ad5da9737ba0c80c4678da3dbe02e9806b"
     },
     {
       "path": "project-dashboard/backend/src/server.ts",
@@ -908,7 +912,7 @@
     },
     {
       "path": "project-dashboard/backend/tests/api.test.ts",
-      "sha256": "32038cd24ea76a0be101bda1291e4d50cd117e37dad29a4a6a81eaa0f0f53b65"
+      "sha256": "cdd3f8c7c502f653b7533062840faf7166f268ab18e14b514189b75d1ca1618c"
     },
     {
       "path": "project-dashboard/backend/tests/telemetry.test.ts",
@@ -1092,11 +1096,11 @@
     },
     {
       "path": "scripts/init_project.py",
-      "sha256": "d5e65e97ff893a54728467c600f645338151eb0b01437ab370fcb8d401e970a5"
+      "sha256": "cf6c39e5d818919b93b9ae91182b391c455be53db30a3caa51cb704eb7ad2d3e"
     },
     {
       "path": "scripts/log_telemetry.py",
-      "sha256": "918e9c5661b7087eddd8b7e24ec93dd85cbfd20a19bccfc7fce661bd9dbde82b"
+      "sha256": "657ea95a5135718f0bf34f8060b0b848d03bf70bac0879c57708d44e87b9db64"
     },
     {
       "path": "scripts/manifest.py",
@@ -1132,7 +1136,7 @@
     },
     {
       "path": "tests/test_framework_scripts.js",
-      "sha256": "e2752fa9f3a3e7bea08212004f811fd225963956ec3c203a6b84d7d8893a36ba"
+      "sha256": "da65d18a8fa6f5f1995034d8ad7d8ebdcb15e07e632a85933343b9c821f055ef"
     }
   ]
 }

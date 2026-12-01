@@ -90,4 +90,34 @@ const PYTHON = resolvePython();
   assert.equal(cmds.length, 18, `Expected 18 *-ca-agent.md commands, found ${cmds.length}`);
 }
 
+// 7. log_telemetry.py auto-adjusts effort/tier by command and skips empty events
+{
+  const planOut = execFileSync(
+    PYTHON,
+    [path.join(ROOT, 'scripts', 'log_telemetry.py'), '--command', '/plan-ca-agent', '--input', '100', '--dry-run'],
+    { cwd: ROOT, encoding: 'utf8' }
+  );
+  const planJson = JSON.parse(planOut);
+  assert.equal(planJson.effort, 'high');
+  assert.equal(planJson.tier, 'full');
+  assert.equal(planJson.autoAdjusted, true);
+
+  const dashOut = execFileSync(
+    PYTHON,
+    [path.join(ROOT, 'scripts', 'log_telemetry.py'), '--command', '/dashboard-ca-agent', '--input', '100', '--dry-run'],
+    { cwd: ROOT, encoding: 'utf8' }
+  );
+  const dashJson = JSON.parse(dashOut);
+  assert.equal(dashJson.effort, 'low');
+  assert.equal(dashJson.tier, 'lean');
+  assert.equal(dashJson.autoAdjusted, true);
+
+  const skipOut = execFileSync(
+    PYTHON,
+    [path.join(ROOT, 'scripts', 'log_telemetry.py'), '--command', '/implement-ca-agent'],
+    { cwd: ROOT, encoding: 'utf8' }
+  );
+  assert.match(skipOut, /Skipped empty telemetry event/);
+}
+
 console.log('test_framework_scripts: all assertions passed');
