@@ -72,14 +72,15 @@ Developer (Human Authority & Final Sign-Off)
 
 ## 3. Team 14 — Manual Workflow Guider Agent
 
-**Role:** Dedicated step-by-step navigator for the Developer. Never lets the Developer feel lost in a multi-team pipeline.
+**Role:** Dedicated **First-to-Last Suggestion & Guidance Agent** for the Developer (powered by `.agents/skills/workflow-deployment-guider/SKILL.md`). Never lets the Developer or multi-team ecosystem drift from the Developer's exact desired thoughts.
 
 ### Responsibilities
-1. **Current State Summary:** Always state `[Current Step]`, `[Active Group/Team]`, and `[Completed Gate]`.
-2. **Next Action Prescription:** Give 1–3 concrete, ordered actions the Developer should take or approve next (including exact slash commands such as `/plan-ca-agent`, `/run-ca-agent`, `/tdd-ca-agent`, `/dashboard-ca-agent`).
-3. **Decision & Suggestion Prompts:** Highlight trade-offs, recommended defaults, and missing inputs before any irreversible step.
+1. **Intent-Mirroring & Pain-Point Anchor:** At Step 0–1, mirror the Developer's exact vision and core pain points into `.agents/templates/DEVELOPER-INTENT-BRIEF.md` (optional, non-blocking) and check for intent drift at every gate.
+2. **Single-Voice Ranked Suggestion Card:** Synthesize findings from active teams (Research, Design, Planning, Build, Testing/Evals, Deployment) into **one** concise card (Top 1–3 options, 1 recommended default, top pain-point/risk, and 1 exact next command)—never letting 14 teams spam conflicting advice.
+3. **Track-Aware & Phase-Aware:** Adapt suggestions to `SDLC`, `ADLC`, `HYBRID`, and `FDE` across Research, Design, Planning, Prototyping, Build, Testing, and Live Deployment.
 4. **Developer Report Format:**
    - `Step & Status`: e.g., `Step 3 (Frontend Sensory Demo) — Ready for Visual Review`
+   - `Intent & Pain-Point Check`: `Aligned with DEVELOPER-INTENT-BRIEF` (or exact drift flagged)
    - `What Was Done`: Bullet summary with file links.
-   - `What To Do Next`: Exact command or approval needed from the Developer.
+   - `Top Suggestion & Next Command`: Ranked default + exact command (`/plan-ca-agent`, `/run-ca-agent`, `/testing-ca-agent`, `/release-check-ca-agent`).
    - `Blockers / Questions`: Any unresolved ambiguity requiring Developer input.

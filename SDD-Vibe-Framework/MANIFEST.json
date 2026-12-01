@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 267,
+  "file_count_excluding_manifest": 277,
   "files": [
     {
       "path": ".agents/README.md",
@@ -32,7 +32,7 @@
     },
     {
       "path": ".agents/commands/handoff-ca-agent.md",
-      "sha256": "3297987baf5206b97aec277aaa3823033a6a645ce9d5a0fdd94d3a2ce979a03a"
+      "sha256": "bf32d378e81a62d9f382e7deeeb48204f14283940f1efccc7cca1b29726f3b34"
     },
     {
       "path": ".agents/commands/implement-ca-agent.md",
@@ -40,11 +40,11 @@
     },
     {
       "path": ".agents/commands/plan-ca-agent.md",
-      "sha256": "89997cc95012922de235285a86532c1e83eb8d6a1d208c2be5e10a233c0d6dc5"
+      "sha256": "b10536fce3e9c58bba68183c6597a71f0fdb7957e0f65638d0960c9c0060b946"
     },
     {
       "path": ".agents/commands/release-check-ca-agent.md",
-      "sha256": "08a54ebf84a505ffd4ab4c3ad09582732b15c6d8bba3e7916cd5152c6df3a183"
+      "sha256": "38aebafd0d86114124d8acce379327b8258b955d1c4c3dfbba64695386ad2e2f"
     },
     {
       "path": ".agents/commands/review-ca-agent.md",
@@ -76,11 +76,11 @@
     },
     {
       "path": ".agents/commands/testing-ca-agent.md",
-      "sha256": "25120b3c842b34ec867d56e27364a896f7c4203cc6b4bf0908b7908415bd4937"
+      "sha256": "21f133104910a9c951148be228964eb6482b00a4a9a00da0abc6b97641074193"
     },
     {
       "path": ".agents/commands/verify-ca-agent.md",
-      "sha256": "d6226b85fa83840fabbb493c42bfb4cec343a68a4f6e6bc0e47f1a498f9bb8f9"
+      "sha256": "0c44a9dd4b52bcb2d24d11d954123ca10cd45db7bcd038d11e195a0509debc3f"
     },
     {
       "path": ".agents/hooks.json",
@@ -95,12 +95,16 @@
       "sha256": "d0087dc4f901fface5a661e7a772806ac0c60ac7d9176bb07d40fc9c30c533ef"
     },
     {
+      "path": ".agents/skills/adlc-evals/SKILL.md",
+      "sha256": "2041ccd05e85340fe8ea51c3b8361c68a16bad6b8fc6d37e1a4e45678254526a"
+    },
+    {
       "path": ".agents/skills/agentic-team-ecosystem/SKILL.md",
       "sha256": "6535767b0792366511e974e3718d883a9b8d59ccbab3a09604071e1389bb06be"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/01-hierarchy-and-auto-triggers.md",
-      "sha256": "4f68b3127ad798cbffc67f139949b5283dd5f52306582b5bf1b1668012892b04"
+      "sha256": "683e7fb397057f68ba53a018583c2c7359eac8f46e5b5bcd0393ccbf3cfc7cac"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
@@ -108,7 +112,7 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
-      "sha256": "2f1fd6d35200e5ed386a5916c283ecd3bd4bb6770a62eb67ae1cf0201227ed24"
+      "sha256": "6947b6721c363a2140c491b88e9e3e99fb2e0b381df0fff0fb2f401f8da4e59d"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/04-docs-business-marketing-teams.md",
@@ -124,7 +128,7 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md",
-      "sha256": "44c0199a64af970cfa0842ed18cdc6d3dc45ce8042d3ec5f8d59f4e007184257"
+      "sha256": "765da9af5803915bdbe9d353b7743d9fad620d2dddac3f0072d040163f17a098"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/08-production-security-geo-checklist.md",
@@ -153,6 +157,10 @@
     {
       "path": ".agents/skills/documentation-sync/SKILL.md",
       "sha256": "9a2bfff82815db8c7a0578255b9a1ae171cb38a2f9492f2ee1a484829e560cd3"
+    },
+    {
+      "path": ".agents/skills/fde-engagement/SKILL.md",
+      "sha256": "d92c70da490d5e41e66dc9164152adaacdd7225ddbd86ac85916e97f462e0d3f"
     },
     {
       "path": ".agents/skills/ml-evaluation/SKILL.md",
@@ -195,12 +203,28 @@
       "sha256": "b6e1ac8ae3017a79ba5010c20d6fa959d138d5414c16512d0f13ab7ef2de5283"
     },
     {
+      "path": ".agents/skills/workflow-deployment-guider/SKILL.md",
+      "sha256": "38336704f6c5439b184894a8810847e9a4189485e5a00fcc2fb9710525135420"
+    },
+    {
       "path": ".agents/templates/AGENT-COMPLETION-REPORT.md",
       "sha256": "72fa09beef5edce2514eee2c14fee18e06a82675ebb354c8274f6d781c9d18bb"
     },
     {
+      "path": ".agents/templates/AGENT-SPEC-TEMPLATE.md",
+      "sha256": "762891c5d0753b6b8d15a9f99079dab81287af10365116570d7f60ac44ede566"
+    },
+    {
       "path": ".agents/templates/AGENT-TASK-CONTRACT.md",
       "sha256": "810dd3439d15bcf3b04d28c024c80d3df7fa1a5a0ecc2c968d36909e99da8b34"
+    },
+    {
+      "path": ".agents/templates/DEVELOPER-INTENT-BRIEF.md",
+      "sha256": "8bcd8e9d13a945b02ef12c6f6076bc11b4b000d3054d4d1ae20f404aea5991a3"
+    },
+    {
+      "path": ".agents/templates/FDE-ENGAGEMENT-TEMPLATE.md",
+      "sha256": "5d42a2b0013174d21469ac551756f5d63315651a49c497b4afb5cebd36808d9e"
     },
     {
       "path": ".agents/workflows/activate-ca-agent.md",
@@ -364,7 +388,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "6ea70e2b68444792f6f53dbe0903c92253601478979e9ffa1ce3c33b1bc098ce"
+      "sha256": "fb74533b525c69920791de8c88a8fd34db607e3ca4ddcde2b6a62efdcbdc5a4c"
     },
     {
       "path": "SOURCE-NOTES.md",
@@ -384,7 +408,7 @@
     },
     {
       "path": "docs/INDEX.md",
-      "sha256": "9b04e4e9ac7a547082e327ee700db23159fe68badff0f81700f78ae3c932d1e8"
+      "sha256": "a1c86c49578f697e577e6a7b76d7583d72ff7f8035f3174fd0e5d36d00776424"
     },
     {
       "path": "docs/acceptance-criteria.md",
@@ -393,6 +417,10 @@
     {
       "path": "docs/accessibility.md",
       "sha256": "90ee64efd2bc390d8cfbe019e97a49b1b05d6d26b08400fb4eb6073d15c9d703"
+    },
+    {
+      "path": "docs/adlc.md",
+      "sha256": "814c73bb55d4581a1f850f9dd218707183481f692bcb6c6b31b2d0c4aabb712d"
     },
     {
       "path": "docs/adrs/ADR-0001-adopt-guideline-baseline.md",
@@ -436,7 +464,7 @@
     },
     {
       "path": "docs/code-testing.md",
-      "sha256": "3c40054a193f9b9fa330be151458bf7395d87cad6199e3cd27c76f831acad6c0"
+      "sha256": "d2d905b9c9e7e3d828947f9ed454e8aa69b9fa59b88810b4a80c4d131ab8384b"
     },
     {
       "path": "docs/connectors.md",
@@ -464,7 +492,7 @@
     },
     {
       "path": "docs/deployment.md",
-      "sha256": "cb218b6a838a88edf1f39af1eb15f227e15743abac306a8862de9757cbff3eda"
+      "sha256": "bd0cd098dc9b706813b7591583de985c256fa1f9abcddc68ef6ab8dcc3797325"
     },
     {
       "path": "docs/design.md",
@@ -587,6 +615,10 @@
       "sha256": "8cc9dc4d5365e8da97db41f7ca92690a40a0934ecf5b580cf941254df2c95392"
     },
     {
+      "path": "docs/forward-deployed-engineering.md",
+      "sha256": "21d1f63d7874353a2e991880d80afd750bf51852900db55c3f1a77e86106e5d3"
+    },
+    {
       "path": "docs/granular-feature-workflow.md",
       "sha256": "53093ac97b9f69bbc916479af7b4261f6a4f41bb310dd5e63e24bb9d1eb08238"
     },
@@ -608,7 +640,7 @@
     },
     {
       "path": "docs/observability.md",
-      "sha256": "ba1febcfb10e8cf21e4228aa7ef316a3a85673c611d931ec15d074f470eb9849"
+      "sha256": "4e41d70c3b033459410eae7adccdb03eaae8052eaeb56e8653f68147377c27a7"
     },
     {
       "path": "docs/performance.md",
@@ -616,7 +648,7 @@
     },
     {
       "path": "docs/phases.md",
-      "sha256": "7e3a3c0138387c0f060d2022f822a9598d4c5d341243518dbd2db27b753bac7e"
+      "sha256": "e5a26bc6fa9bf566444a3f05546c6bd09d566feb18f07eea15bc3ad152192901"
     },
     {
       "path": "docs/plan.md",
@@ -664,7 +696,7 @@
     },
     {
       "path": "docs/skills.md",
-      "sha256": "0cb79fdf3b0b0425f589ba381e2471202d6554a2ff2b62dc7a08d427f4833dfa"
+      "sha256": "0564fe163ce8dd6f756b55abc1b17623d3330e5068a2f18fd237c27bcbd333d3"
     },
     {
       "path": "docs/spec.md",
@@ -683,6 +715,10 @@
       "sha256": "cd57eb0adbb29f0b9c0b80cae165f427637b5ee5c5e180a1bd9a9d4eb1d0245b"
     },
     {
+      "path": "guides/SDD-Vibe-ADLC-vs-SDLC-and-FDE-Guide.md",
+      "sha256": "fc51e176ea9b26c55a2fcf339c1519e80c35a7c9c7937233960900bf67b5b47e"
+    },
+    {
       "path": "guides/SDD-Vibe-Activation-Guide.md",
       "sha256": "3d3770083fd6aa74c4ab49a4b28784c6469a8800fa7f6f972a9dce54b1577263"
     },
@@ -696,7 +732,7 @@
     },
     {
       "path": "guides/SDD-Vibe-External-Skills-Guide.md",
-      "sha256": "c65bdc5edcbc78840eefa24a17fe43ec8fa82afd941faaa3b05b03fe94d5ff24"
+      "sha256": "8891a5c1aa0766acf6beb771e66bc3707bd531d4dd7879183e5f8efcb56b2dcb"
     },
     {
       "path": "guides/SDD-Vibe-Production-Guide-SMS.md",
@@ -709,6 +745,10 @@
     {
       "path": "guides/SDD-Vibe-Solo-Team-Guide.md",
       "sha256": "db1aa4e9c185a552a4ff4feb0c9137a532d72ac7717e3e7be52eff021d0dbb93"
+    },
+    {
+      "path": "guides/SDD-Vibe-Suggestion-Agent-and-Deployment-Guide.md",
+      "sha256": "8b8e688a5180628ef1830e693486e14c56d7969eab8a52d3bc6430c794b9dcfc"
     },
     {
       "path": "guides/SDD-Vibe-Team-Based-Guide.md",

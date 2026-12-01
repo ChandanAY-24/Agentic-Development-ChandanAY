@@ -36,6 +36,8 @@
 - [`code-review.md`](code-review.md) — PR and design review acceptance standard.
 - [`error-tracker.md`](error-tracker.md) — Recurring defect prevention and failure history.
 - [`agents.md`](agents.md) — Multi-agent execution and delegation governance.
+- [`adlc.md`](adlc.md) — Agent Development Lifecycle (ADLC) standard for probabilistic/agentic AI systems (`SDLC | ADLC | HYBRID`).
+- [`forward-deployed-engineering.md`](forward-deployed-engineering.md) — Optional Forward Deployed Engineering (FDE) Field-to-Core overlay for customer-embedded builds.
 - [`memory.md`](memory.md) — Verified project-state recap, never source of new requirements.
 - [`skills.md`](skills.md) — Registry of portable reusable agent skills.
 - [`hooks.md`](hooks.md) — Event-driven agent and Git automation controls.
@@ -67,7 +69,7 @@
 - `docs/changes/`, `docs/approvals/`: change requests (`CR-###`) and approval records (`APR-###`); dashboard drafts `approval-phase-*.md` are gitignored until a human completes them.
 - `docs/domains/`: optional controlled domain extensions.
 - `playbooks/`: 11 operational workflow instructions.
-- `.agents/`: portable skills (`18` playbooks including `agentic-team-ecosystem`), `17` collision-free `-ca-agent` commands (including `/activate-ca-agent`), lifecycle hooks and reporting templates.
+- `.agents/`: portable skills (`21` playbooks including `workflow-deployment-guider`, `adlc-evals`, `fde-engagement`, and `agentic-team-ecosystem`), `17` collision-free `-ca-agent` commands (including `/activate-ca-agent`), lifecycle hooks and reporting templates (`AGENT-SPEC-TEMPLATE.md`, `FDE-ENGAGEMENT-TEMPLATE.md`, `DEVELOPER-INTENT-BRIEF.md`).
 - `scripts/`: `check_docs.py` (documentation/spec conformance) and `manifest.py` (MANIFEST generation and verification), run in CI and pre-commit.
 
 ## Read matrix

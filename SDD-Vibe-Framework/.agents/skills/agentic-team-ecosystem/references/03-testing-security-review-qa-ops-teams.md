@@ -51,10 +51,15 @@
 
 ## Team 9 — Deployment Operations Team
 
-**Scope:** Reliable, scalable, observable production launches.
+**Scope:** Reliable, scalable, observable production launches—coordinated with **Team 14** (`workflow-deployment-guider`) for step-by-step interactive deployment guidance.
 
-- **Architecture & Hosting:** Monolith vs. Microservices, Git & GitHub CI/CD, AWS, VPS, Docker, Nginx, Redis, Vercel, Render, GPU/inference servers (for ML/CV), or binary/ISO release pipelines (for Software/OS).
+- **Architecture & Hosting:** Monolith vs. Microservices, Git & GitHub CI/CD, AWS, VPS, Docker, Nginx, Redis, Vercel, Render, GPU/inference servers (for ML/CV/ADLC), or binary/ISO release pipelines (for Software/OS).
 - **Scale & Reliability:** Throughput tuning, Uptime/Downtime SLOs, Horizontal scaling, Database sharding & replication, Rate limiting, CDN/caching, zero-downtime rollouts & rollback runbooks.
+- **4-Stage Interactive Deployment Sequence:**
+  1. **Pre-Flight Audit:** Verify env vars, redacted secrets, CORS/DNS/TLS, resource/cost caps, and passing `SDLC` TDD / `ADLC` Eval gates.
+  2. **Safe Migration & Cutover:** Confirm DB backup/snapshot, migration dry-run, and staged/canary/blue-green rollout order.
+  3. **Post-Deploy Smoke & Watch:** Verify health endpoints, `logs/` & telemetry, and AgentOps drift/latency/HITL queues (if `ADLC`).
+  4. **Rollback Readiness:** Pre-stage and verify the exact one-command rollback trigger before cutover begins.
 
 ---
 

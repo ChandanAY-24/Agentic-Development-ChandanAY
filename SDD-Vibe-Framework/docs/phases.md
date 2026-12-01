@@ -56,9 +56,11 @@ Copy into the project instantiation (below this section or into a dedicated file
 | Field | Value |
 |---|---|
 | Goal | [Outcome this phase delivers] |
-| Features in scope | FEAT-### (version), FEAT-### (version) |
+| Lifecycle track | [SDLC \| ADLC \| HYBRID] |
+| FDE overlay | [No \| Yes (FDE-###)] |
+| Features in scope | FEAT-### (version), AGENT-### (version if ADLC/HYBRID) |
 | Entry criteria | [e.g. features APPROVED, environments ready] |
-| Exit gate | [e.g. all ACs verified, release checklist passed] |
+| Exit gate | [e.g. all ACs verified, ADLC evals passed if applicable, release checklist passed] |
 | Exit approval | [APR-### / DEC-###] |
 | Target window | [YYYY-MM-DD → YYYY-MM-DD] (requires approval) |
 ```

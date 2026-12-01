@@ -28,6 +28,11 @@ Use this single table to know **with 0 confusion** which skill (Core, **Antigrav
 | **SAST, Secrets & Dependency CVEs** | Phase 4 / Step 6 (`/security-audit-ca-agent`) | `security-auditor` | `gitleaks` (secrets) + `semgrep` (SAST) + `trivy` (CVEs) *(Tier 1)* | **Mode 2** (Suggest per audit type) | `SecLists` unless developer instructs |
 | **Cross-Session Memory & Symbol Search** | Any Phase (Large Repo) | `docs/memory.md` (Memory Lanes) | `serena` *(Tier 2)* / `claude-mem` *(Tier 3, cross-harness)* | **Mode 2** (Suggest only on large multi-session repos) | Unscoped global memory dumps |
 | **Reverse Engineering / WhatsApp / Bot / Social** | Domain-Specific | — | `REA`, `OpenWA`, `OpenBot`, `postiz-app`, `claude-seo`, `ppt-master` | **Mode 3** (**Developer-Instructed Only**, except `ppt-master` at Step 7) | Unapproved external sends |
+| **AST Code Intelligence** | Any Phase (Large Repo) | `serena` / `docs/system-architecture.md` | `treesitter-mcp` (`pwno-io/treesitter-mcp` / `wrale/mcp-server-tree-sitter`, Tier 2) | **Mode 2** (Suggest if AST/call-graph needed) | `serena` + `treesitter-mcp` together |
+| **Learning & Deep Mastery** | Any Phase (Onboarding / Study) | — | `learnharness` (`amosblomqvist/learnharness`, Tier 3) | **Mode 3** (**Developer-Instructed Only**) | Mixing with build-only loops |
+| **Programmatic / Agentic Video** | Phase 4 / Step 7 (Media) | — | `hyperframes` (`heygen-com/hyperframes`, Tier 2) / `openmontage` (`OpenMontageInc/OpenMontage`, Tier 3) | **Mode 3** (**Developer-Instructed Only**) | `hyperframes` + `openmontage` together |
+| **GEO, Open SEO & Search Console** | Phase 4 / Steps 7 & 9 | — | `geo-optimizer` (`Auriti-Labs/geo-optimizer-skill`), `open-seo` (`every-app/open-seo`), `search-console-mcp` (`saurabhsharma2u/search-console-mcp`) *(Tier 3)* | **Mode 2** (`geo-optimizer`) / **Mode 3** (`open-seo`, `search-console-mcp`) | `open-seo` + `claude-seo` together |
+| **Copy Humanization & Marketing** | Phase 4 / Step 7 (GTM) | `documentation-sync` | `humanizer` (`skills/humanizer/SKILL.md`, Tier 3) / `marketing-skills` *(Tier 3)* | **Mode 2** (`humanizer`) / **Mode 3** (`marketing-skills`) | Unverified marketing claims |
 
 ---
 
@@ -62,7 +67,13 @@ Use this single table to know **with 0 confusion** which skill (Core, **Antigrav
 | **Baseline Workflow** | **#2** | `superpowers` | Tier 2 | Every-Project Core | Structured brainstorming, planning, and TDD discipline |
 | **Baseline Workflow** | **#3** | `andrej-karpathy` skill | Tier 2 | Domain-Intuition | Minimal-complexity coding & verification discipline |
 | **Grilling & Scoping** | **#1** | `grill-me` | Tier 3 | Phase-Gate (Step 1) | **Team 2 + Team 14:** Relentless requirement & design-decision grilling before coding |
-| **Grilling & Scoping** | **#2** | `ai-weekend-build` / `gstack` | Tier 3 | Domain-Intuition | Rapid MVP scoping & founder-mode execution sprints |
+| **Grilling & Scoping** | **#2** | `ai-weekend-build` / `gstack` (`garrytan/gstack`) | Tier 3 | Domain-Intuition | Rapid MVP scoping, `/office-hours` grilling, `/review`, `/qa`, and founder-mode sprints (Never mix with `get-shit-done`, `BMAD-METHOD`, or `agency-agents`) |
+| **Composable Engineering** | **#2** | `mattpocock/skills` (`mattpocock/skills`) | Tier 2 | Phase-Gate (Steps 1–5) | **Team 2, 4, 5:** Lightweight composable skills (`/grill-me`, `/to-spec`, `/to-tickets`, `/tdd`); never mix with heavy meta-frameworks |
+| **Agency Persona Suite** | **#3** | `agency-agents` (`msitarzewski/agency-agents`) | Tier 3 | Domain-Intuition | **Teams 1–14:** Role-based AI agency personas with specialized deliverables (Never mix with `BMAD-METHOD`, `gstack`, or `get-shit-done`) |
+| **Context-Isolated SDD** | **#3** | `get-shit-done` (`gsd-build/get-shit-done`) | Tier 2/3 | Domain-Intuition | **Teams 1, 2, 4:** Fresh-context sub-agent task execution to prevent context rot (Never mix with `BMAD-METHOD`, `gstack`, or `agency-agents`) |
+| **Agile AI Workflow** | **#3** | `BMAD-METHOD` (`bmad-code-org/BMAD-METHOD` / `bmad-labs/skills`) | Tier 2 | Domain-Intuition | **Teams 1, 2, 4, 5:** Structured agile ideation-to-testing orchestrator & domain modules (Never mix with `get-shit-done`, `gstack`, or `agency-agents`) |
+| **Multi-Agent Workspace** | **#2** | `multica` (`multica-ai/multica` / `multica-cli`) | Tier 2 | Domain-Intuition | **Teams 1 & 14:** Self-hostable shared human+agent task board & `SKILL.md` workspace (Never mix with `paperclip`) |
+| **Multi-Repo Skill Sync** | **#3** | `equipe` (`equipez/agent_skills_z`) | Tier 3 | Domain-Intuition | **Teams 1, 2, 14:** Syncs shared agent instructions and skills across multi-repo workspaces |
 | **Skill Discovery** | **#1** | `find-skill` / `vercel-labs/skills` (`skills.sh`) | Tier 1/3 | Phase-Gate (Step 2) | **Team 2:** Discover & install official Agent Skills (`npx skills find` / `npx skills add`) on demand |
 | **Claude Code Setup** | **#1** | `claude-code-setup` (`anthropics/claude-plugins-official`) | Tier 1 | Phase-Gate (Step 0) | **Team 2 & Team 14:** Analyzes codebase to recommend Claude Code hooks, skills, and MCP servers |
 | **Skill Discovery** | **#2** | `awesome-skills` / `skillopt` | Tier 3 | Domain-Intuition | Skill discovery & prompt/token optimization auditing |
@@ -92,6 +103,13 @@ Use this single table to know **with 0 confusion** which skill (Core, **Antigrav
 | **#2** | `OpenBot` (`CopilotKit/OpenBot` / `nightly-labs/openbot`) | Tier 2/3 | Domain-Intuition | **Team 4 (AI Stack & Agent Workspaces):** Self-hostable MCP agent workspace with human-in-the-loop governance (`CopilotKit/OpenBot`) or local-first persistent task-agent runner (`nightly-labs/openbot`) |
 | **#3** | `Mirofish` | Tier 3 | Domain-Intuition | Multi-agent simulation & scenario modeling |
 | **#3** | `Agent-Reach` (`Panniantong/Agent-Reach`) | Tier 3 | Domain-Intuition | **Team 2 & Team 13:** Zero-API-key multi-platform web & social search/scrape skill + MCP (Twitter/X, Reddit, YouTube, GitHub, LinkedIn, RSS, Jina/Exa); never bypass auth/CAPTCHAs |
+| **#2** | `treesitter-mcp` (`pwno-io/treesitter-mcp` / `wrale/mcp-server-tree-sitter`) | Tier 2 | Domain-Intuition | **Team 2 & Team 4:** Incremental AST & call-graph code intelligence via Tree-sitter MCP (Never mix with `serena`) |
+| **#3** | `learnharness` (`amosblomqvist/learnharness`) | Tier 3 | Domain-Intuition | **Team 2 & Team 14:** Structured agent harness for learning difficult technical subjects |
+| **#3** | `understand-anything` | Tier 3 | Domain-Intuition | **Team 2 & Team 11:** Deep codebase exploration & comprehension (Never mix with `graphify`) |
+| **#3** | `craft-anything` | Tier 3 | Domain-Intuition | **Team 2 (REA) & Team 4:** Deep inspection & clean-room software recreation (Never mix with `REA`) |
+| **#3** | `AI-Research-SKILLs` (`Orchestra-Research/AI-Research-SKILLs`) | Tier 2/3 | Domain-Intuition | **Team 2:** 98+ research skills for literature surveys, hypothesis brainstorming, and experiment design |
+| **#3** | `last30days` (`mvanhorn/last30days-skill`) | Tier 3 | Domain-Intuition | **Team 2 & Team 13:** Parallel 30-day engagement-ranked research across Reddit, X, YouTube, HN & GitHub (Never mix with `Agent-Reach`) |
+| **#3** | `career-ops` (`santifer/career-ops`) | Tier 3 | Domain-Intuition | **Personal / Opt-in:** Local AI job-search scoring, tailored ATS resume & interview prep agent |
 
 ---
 
@@ -103,6 +121,10 @@ Use this single table to know **with 0 confusion** which skill (Core, **Antigrav
 | **#2** | `ui-ux-pro-max` / `impeccable` | Tier 3 | Domain-Intuition | High-craft UI/UX design system & polish rules |
 | **#3** | `emilkowalski` skill / `awesome-design-skill` | Tier 3 | Domain-Intuition | Micro-interactions, tactile UI feel, and curated design patterns |
 | **#3** | `unslop` (`heydamir/unslop`) | Tier 3 | Domain-Intuition | Redline UI & copy review that scrubs generic "AI slop" (purple gradients, boilerplate tags) from vibecoded interfaces |
+| **#3** | `taste-skill` (`Leonxlnx/taste-skill`) | Tier 3 | Domain-Intuition | **Team 3:** Injects modern aesthetic taste, visual hierarchy, and anti-generic UI guardrails (Never mix with `unslop`) |
+| **#2** | `archify` (`tt-a1i/archify`) | Tier 3 | Phase-Gate (Steps 2 & 7) | **Team 2 & Team 11:** Schema-validated interactive HTML architecture diagrams & PR walkthroughs (Never mix with `diagram-design`) |
+| **#2** | `hyperframes` (`heygen-com/hyperframes`) | Tier 2 | Domain-Intuition (Step 7) | **Team 3, 11, 13:** Programmatic HTML/CSS-to-MP4 frame-accurate video rendering via Chrome + FFmpeg (Never mix with `openmontage`) |
+| **#3** | `openmontage` (`OpenMontageInc/OpenMontage`) | Tier 3 | Domain-Intuition (Step 7) | **Team 11 & 13:** Agentic video studio for scripting, stock asset retrieval & timeline editing (Never mix with `hyperframes`) |
 | **#3** | `ai-design-skills` (`elayadesign/ai-design-skills`) | Tier 3 | Domain-Intuition | Structured `landing-page-design` skill (offer/CTA intake, page architecture, typography, spacing, and accessibility rules) |
 | **#1** | `21st` (`21st-dev/magic-mcp` / `21st.dev`) / `mantine` | Tier 2/3 | Domain-Intuition | Production component library & unified **21st MCP** (`@21st-dev/magic` for marketing/UI blocks; `mantine` for full app suite) |
 | **#2** | `glass-ui` (`AndreyBegma/glass-ui` / `alexburlis/glassyui`) | Tier 3 | Domain-Intuition | Glassmorphism / Liquid Glass React + Tailwind UI primitives (use only when frosted/glass surfaces fit the brand; never mix with flat/brutalist kits) |
@@ -150,8 +172,13 @@ Use this single table to know **with 0 confusion** which skill (Core, **Antigrav
 
 | Rank | Tool / Skill | Tier | Frequency | Trigger Intuition |
 |---|---|---|---|---|
-| **#1** | `ppt-master` | Tier 3 | Phase-Gate (Step 7) | **Team 11:** Client pitch decks, architecture slides, and executive PPTs (pair with `diagram-design` for editorial architecture visuals) |
+| **#1** | `ppt-master` / `ppt-maker` | Tier 3 | Phase-Gate (Step 7) | **Team 11:** Client pitch decks, architecture slides, and executive PPTs (pair with `diagram-design` for editorial architecture visuals; pick 1 PPT skill) |
 | **#2** | `github-profile-readme-maker` | Tier 3 | Domain-Intuition | Polished repository/org `README.md` presentation |
-| **#1** | `claude-seo` | Tier 3 | Domain-Intuition | **Team 13:** Technical SEO, AEO, and GEO audits for SaaS/E-commerce |
+| **#1** | `claude-seo` | Tier 3 | Domain-Intuition | **Team 13:** Technical SEO, AEO, and GEO audits for SaaS/E-commerce (Never mix with `open-seo`) |
+| **#2** | `open-seo` (`every-app/open-seo` / `Ryze-AI-Adgent/open-seo-mcp-skills`) | Tier 3 | Domain-Intuition | **Team 13:** Open-source SEO MCP & GEO skills for keyword research, rank tracking, and audits (Never mix with `claude-seo`) |
+| **#1** | `geo-optimizer` (`Auriti-Labs/geo-optimizer-skill`) | Tier 3 | Phase-Gate (Steps 7 & 9) | **Team 13:** Generative Engine Optimization (GEO) 0–100 AI-answer readiness audit CLI & MCP |
+| **#2** | `search-console-mcp` (`saurabhsharma2u/search-console-mcp` / `FlorianBruniaux/google-search-console-mcp`) | Tier 3 | Domain-Intuition (Step 9) | **Team 13 & Team 12:** Google Search Console, Bing, GA4 & CrUX diagnostics via MCP |
+| **#2** | `humanizer` (`skills/humanizer/SKILL.md`) | Tier 3 | Phase-Gate (Step 7) | **Team 11 & Team 13:** Strips AI writing clichés and enforces authentic human voice profiles |
+| **#3** | `marketing-skills` | Tier 3 | Domain-Intuition (Steps 7 & 9) | **Team 13:** Modular `SKILL.md` toolkit for copywriting, positioning, and GTM campaigns |
 | **#1** | `OpenWA` (`rmyndharis/OpenWA` / `open-wa/wa-automate-nodejs`) | Tier 2/3 | Domain-Intuition (Steps 5, 7, 9) | **Team 13 & Team 4:** Self-hosted WhatsApp REST/webhook gateway & automation toolkit (**human-approved sends only**; strict Team 6 session/credential isolation) |
 | **#2** | `postiz-app` | Tier 3 | Domain-Intuition | **Team 13:** Scheduled social distribution (LinkedIn/IG/FB) after human approval |

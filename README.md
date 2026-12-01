@@ -59,7 +59,7 @@ Review • Verify • SAST • Release Gate`"]:::sdd
     subgraph SharedCore ["🏛️ UNIFIED GOVERNANCE & MISSION CONTROL"]
         direction LR
         AgentEngine["`**🤖 .agents/ Asset Repository**
-18 Commands & 18 Deterministic Skills`"]:::core
+18 Commands & 21 Deterministic Skills`"]:::core
         DashboardEngine["`**🖥️ In-IDE Mission Control**
 Zero-Dependency Daemon (Port 4200)`"]:::core
         DocGovernance["`**📑 docs/ Governance Engine**
@@ -371,6 +371,8 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 - **[SDD-Vibe-External-Skills-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-External-Skills-Guide.md)** — Complete tabular external skills reference with **all parameters viewed** (`Rank #1` critical criteria, Trust Tier, Multiple-Times Use, Developer's Choice & Suggest-to-User mode, Working Details, and Team 1–14 ownership).
 - **[SDD-Vibe-Token-Optimization-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Token-Optimization-Guide.md)** — Dual-Budget Token Strategy: burn 50–80% fewer tokens on routine work while unleashing Full-Potential models on planning, research, complex computations, and security.
 - **[SDD-Vibe-Production-Guide-Universal.md](SDD-Vibe-Framework/guides/SDD-Vibe-Production-Guide-Universal.md)** — Universal 1-in-2 production guide with variable mapping for any SaaS, web app, or enterprise platform.
+- **[SDD-Vibe-ADLC-vs-SDLC-and-FDE-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-ADLC-vs-SDLC-and-FDE-Guide.md)** — Dual-Track guide for **ADLC vs. SDLC vs. Hybrid** (Agent Behavioral Specs, Golden/Trajectory/Rubric Evals, AgentOps) and **Forward Deployed Engineering (FDE)** (Field-to-Core customer immersion, hardening & handoff).
+- **[SDD-Vibe-Suggestion-Agent-and-Deployment-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Suggestion-Agent-and-Deployment-Guide.md)** — First-to-Last **Suggestion & Deployment Guidance Agent** guide across Research, Pain-Point Solving, Design, Planning, Build, Testing/Evals, and Live Deployment for Solo & Teams.
 - **[SDD-Vibe-Custom-Slash-Command-Universal.md](SDD-Vibe-Framework/guides/SDD-Vibe-Custom-Slash-Command-Universal.md)** — Tabular operational reference for all 17 commands across the 4-phase hybrid pipeline.
 
 ### 2. Concrete Reference Implementations (Hospital & School Management System Guides)

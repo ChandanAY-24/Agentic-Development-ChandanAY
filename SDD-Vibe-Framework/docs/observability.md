@@ -38,9 +38,11 @@ Production metrics, logs, tracing and alerting.
 
 - **MUST** — Exercise key telemetry and alerts in staging or safe conditions.
 
-### 6. LLM/ML
+### 6. LLM, ML & AgentOps
 
 - **MUST** — Where relevant track evaluation drift, error rates, input/output risk and model/token cost.
+- **MUST** — For `ADLC` / `HYBRID` agents, log span-level trace metadata (prompt version, model ID, tool/MCP calls, token usage, p95 latency, and HITL escalation triggers) with all secrets and PII redacted.
+- **SHOULD** — Sample production trajectories for online evals and feed recurring failure modes back into the golden eval dataset.
 
 ### 7. Development logging
 

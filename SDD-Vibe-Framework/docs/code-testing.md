@@ -58,6 +58,14 @@ Project test pyramid and TDD release gate.
 
 - **MUST** — For ML define dataset leakage checks, reproducibility, offline metrics, robustness, monitoring and regression thresholds.
 
+### 10a. Agent Evals (ADLC)
+
+- **MUST** — For `ADLC` or `HYBRID` tracks, pair deterministic tests with **Golden Dataset, Trajectory, Rubric & Red-Team Evals** (see `docs/adlc.md` and `.agents/skills/adlc-evals/SKILL.md`):
+  - **Golden Datasets:** Curate held-out eval cases separate from few-shot/prompt examples.
+  - **Trajectory & Tool-Call Evals:** Verify correct tool selection, valid arguments, step budgets, and loop prevention.
+  - **Rubric & Groundedness Scoring:** Use calibrated thresholds (`pass@k`, faithfulness, variance bands) rather than brittle exact-string assertions.
+  - **Adversarial Red-Teaming:** Test prompt injection, data exfiltration, and unauthorized tool-call resistance before production approval.
+
 ### 11. Failures
 
 - **MUST** — Investigate and fix failed blocking tests; no fabricated success or blanket skip.

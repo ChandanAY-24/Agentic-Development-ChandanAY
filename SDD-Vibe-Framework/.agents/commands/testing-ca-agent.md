@@ -24,6 +24,8 @@ argument-hint: "[test path, suite or AC ID]"
 1. **MUST** read `AGENTS.md` and the relevant `docs/` source of truth.
 2. **MUST** inspect existing artifacts and identify missing approvals or conflicts.
 3. **MUST** perform only the approved operation: Choose relevant test suite, seek approval for disruptive runs, execute and report real results.
+   - For `SDLC` / `HYBRID`: run deterministic unit, integration, contract, and E2E suites.
+   - For `ADLC` / `HYBRID`: invoke `adlc-evals` (`.agents/skills/adlc-evals/SKILL.md`) to run golden dataset, trajectory/tool-call, rubric, and adversarial red-team evals, logging real metrics and variance to `logs/test.log`.
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.
 

@@ -263,7 +263,7 @@ flowchart LR
         AGENTS["`**🤖 Agent Master Directives**
 AGENTS.md • GEMINI.md • CLAUDE.md`"]:::agent
         AgentsDir["`**🛠️ .agents/ Canonical Asset Store**
-18 Commands • 18 Skills • Hooks`"]:::agent
+18 Commands • 21 Skills • Hooks`"]:::agent
         DocsDir["`**📑 docs/ Living Specs & Architecture**
 Plan • Prompts • Spec • ADRs • Approvals`"]:::doc
         TestsDir["`**🧪 tests/ Automated Test Harness**
@@ -288,3 +288,4 @@ Structured Runtime Logs • Redacted PII`"]:::log
 - **Development Logging:** All command runs and background test suites must write sanitized output to `logs/*.log`.
 - **Execution Playbooks (`playbooks/`):** Operational `.txt` runbooks (`01-Setup-Project.txt` through `11-Checklist.txt`) govern setup, implementation, feature specs, auth, MCP, integrations, QA, debugging, validation, error handling, and release checklists.
 - **Granular Feature Workflow & External Skills:** Follow [`docs/granular-feature-workflow.md`](docs/granular-feature-workflow.md) for Tier 1–3 feature pacing, and [`07-curated-external-skills-registry.md`](.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md) for verified GitHub/official external skills and plugins.
+- **Dual-Track ADLC vs. SDLC & Forward Deployed Engineering (FDE):** Supports deterministic `SDLC`, probabilistic `ADLC` ([`docs/adlc.md`](docs/adlc.md)), `HYBRID` builds, and an optional `FDE` Field-to-Core overlay ([`docs/forward-deployed-engineering.md`](docs/forward-deployed-engineering.md))—see [`guides/SDD-Vibe-ADLC-vs-SDLC-and-FDE-Guide.md`](guides/SDD-Vibe-ADLC-vs-SDLC-and-FDE-Guide.md).

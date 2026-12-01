@@ -50,6 +50,10 @@ Release execution and recovery contract.
 
 - **SHOULD** — Use feature flags, canary or staged rollout for risky changes and respect approved change-freeze windows.
 
+### 9. Interactive deployment guidance
+
+- **SHOULD** — Use `.agents/skills/workflow-deployment-guider/SKILL.md` (and **Team 14 + Team 9** in multi-team mode) for step-by-step Pre-Flight, Migration/Secrets, Staged Cutover, Post-Deploy Smoke/AgentOps, and Rollback guidance—always verifying read-only readiness before any mutating deploy action.
+
 ## Evidence and change control
 
 - **MUST** record owner, revision/date, relevant approval reference, and traceable evidence in the applicable project instantiation.
