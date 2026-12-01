@@ -16,7 +16,8 @@ argument-hint: "[FEAT-### version and task summary]"
 
 ## Inputs
 
-- **MUST** capture task ID, goal, guideline baseline, applicable approved spec/version, acceptance IDs and allowed files.
+- **MUST** capture task ID, goal, guideline baseline, applicable approved spec/version, acceptance IDs, `Mode` (`solo | team`), `Owner`, `Branch`, `Depends on`, and `Allowed files`.
+- **MUST** enforce non-overlapping `Allowed files` across parallel `READY` tasks when `Mode` is `team` (and serialize shared migrations/configs via `Depends on`).
 - **MUST** identify required tools and human approval for destructive, external or production effects.
 
 ## Procedure

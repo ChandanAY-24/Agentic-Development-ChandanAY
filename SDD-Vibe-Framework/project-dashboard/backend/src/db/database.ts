@@ -28,6 +28,18 @@ export async function createDatabase(options?: {
   const schemaFile = provider === 'postgres' ? 'schema.pg.sql' : 'schema.sql';
   const schemaSql = fs.readFileSync(path.join(__dirname, schemaFile), 'utf8');
   await adapter.execScript(schemaSql);
+
+  if (provider === 'sqlite') {
+    const cols = await adapter.query<{ name: string }>('PRAGMA table_info(meetings)');
+    if (!cols.some((c) => c.name === 'completed_action_items')) {
+      await adapter.execute("ALTER TABLE meetings ADD COLUMN completed_action_items TEXT NOT NULL DEFAULT '[]'");
+    }
+  } else {
+    await adapter.execute(
+      "ALTER TABLE meetings ADD COLUMN IF NOT EXISTS completed_action_items TEXT NOT NULL DEFAULT '[]'"
+    );
+  }
+
   await seedDatabase(adapter);
   return adapter;
 }

@@ -43,10 +43,25 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
       - name: Run all framework test suites
         working-directory: SDD-Vibe-Framework
         run: node scripts/run-tests.js
+      - name: Build and test project-dashboard backend
+        working-directory: SDD-Vibe-Framework/project-dashboard/backend
+        run: |
+          npm ci
+          npm run build
+          npm test
+      - name: Build and test project-dashboard frontend
+        working-directory: SDD-Vibe-Framework/project-dashboard/frontend
+        run: |
+          npm ci
+          npm test
+          npm run build
 
   secret-scan:
     runs-on: ubuntu-latest

@@ -12,7 +12,20 @@ function makeInitials(name: string): string {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
+let inFlightSync: Promise<WorkspaceScanResult> | null = null;
+
 export async function syncWorkspaceToDb(
+  db: DbAdapter,
+  explicitRoot?: string
+): Promise<WorkspaceScanResult> {
+  if (inFlightSync) return inFlightSync;
+  inFlightSync = runSyncWorkspaceToDb(db, explicitRoot).finally(() => {
+    inFlightSync = null;
+  });
+  return inFlightSync;
+}
+
+async function runSyncWorkspaceToDb(
   db: DbAdapter,
   explicitRoot?: string
 ): Promise<WorkspaceScanResult> {

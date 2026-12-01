@@ -89,7 +89,7 @@ export const SignInPage: React.FC = () => {
             <Sparkles className="w-3.5 h-3.5 text-[var(--accent-strong)]" />
             Local-first SQLite / Postgres
           </span>
-          <span>12-person sample studio</span>
+          <span>Universal SDD-Vibe Live Sync</span>
         </div>
       </div>
     </div>

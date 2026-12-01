@@ -3,7 +3,25 @@ import { DbAdapter } from './adapter.js';
 
 function toPgPlaceholders(sql: string): string {
   let idx = 0;
-  return sql.replace(/\?/g, () => `$${++idx}`);
+  let inSingleQuote = false;
+  let out = '';
+  for (let i = 0; i < sql.length; i++) {
+    const ch = sql[i];
+    if (ch === "'" && sql[i - 1] !== '\\') {
+      if (inSingleQuote && sql[i + 1] === "'") {
+        out += "''";
+        i++;
+        continue;
+      }
+      inSingleQuote = !inSingleQuote;
+      out += ch;
+    } else if (ch === '?' && !inSingleQuote) {
+      out += `$${++idx}`;
+    } else {
+      out += ch;
+    }
+  }
+  return out;
 }
 
 export class PostgresAdapter implements DbAdapter {

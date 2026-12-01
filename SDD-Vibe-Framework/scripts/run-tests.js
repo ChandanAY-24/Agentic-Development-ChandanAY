@@ -24,6 +24,11 @@ console.log('══════════════════════�
 console.log(`  Suites found: ${files.length}${filter ? ` (filter: "${filter}")` : ''}`);
 console.log(`  Timestamp:    ${new Date().toISOString()}\n`);
 
+if (files.length === 0) {
+  console.error('  ❌ No test suites found in tests/ (expected test_*.js).');
+  process.exit(1);
+}
+
 let passed = 0;
 let failed = 0;
 const failures = [];

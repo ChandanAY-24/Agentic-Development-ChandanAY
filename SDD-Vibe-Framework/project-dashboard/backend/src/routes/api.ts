@@ -1,4 +1,5 @@
 import { execFile } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
@@ -27,6 +28,19 @@ function parseJson<T>(raw: unknown, fallback: T): T {
   } catch {
     return fallback;
   }
+}
+
+function newId(prefix: string): string {
+  return `${prefix}-${crypto.randomUUID().slice(0, 12)}`;
+}
+
+function finiteNumber(value: unknown, fallback = 0): number {
+  const num = Number(value ?? fallback);
+  return Number.isFinite(num) ? num : fallback;
+}
+
+function asBody(raw: unknown): Record<string, unknown> {
+  return raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
 }
 
 async function getSettings(db: DbAdapter) {
@@ -104,6 +118,7 @@ async function buildBootstrapPayload(db: DbAdapter, scan?: WorkspaceScanResult) 
       attendeeIds: parseJson<string[]>(m.attendee_ids, []),
       sessionTokens: Number(m.session_tokens),
       actionItems: parseJson<string[]>(m.action_items, []),
+      completedActionItems: parseJson<number[]>(m.completed_action_items, []),
     })),
     members: members.map((m) => ({
       id: m.id,
@@ -199,17 +214,21 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
   });
 
   app.get('/api/v1/workspace/events', async (req, reply) => {
-    reply.raw.writeHead(200, {
+    reply.hijack();
+    const headers: Record<string, string> = {
       'Content-Type': 'text/event-stream',
       'Cache-Control': 'no-cache',
       Connection: 'keep-alive',
-    });
+    };
+    if (req.headers.origin) {
+      headers['Access-Control-Allow-Origin'] = req.headers.origin;
+    }
+    reply.raw.writeHead(200, headers);
     reply.raw.write(`event: connected\ndata: ${JSON.stringify({ timestamp: new Date().toISOString() })}\n\n`);
     sseClients.add(reply);
     req.raw.on('close', () => {
       sseClients.delete(reply);
     });
-    return reply;
   });
 
   app.get('/api/v1/bootstrap', async () => {
@@ -318,8 +337,8 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
   });
 
   app.post('/api/v1/projects', async (req, reply) => {
-    const body = req.body as Record<string, unknown>;
-    const id = `proj-${Date.now()}`;
+    const body = asBody(req.body);
+    const id = newId('proj');
     const updatedAt = new Date().toISOString();
     await db.execute(
       `INSERT INTO projects (id, name, description, repo_path, branch, tech_stack, spec_status, status, progress, updated_at)
@@ -333,7 +352,7 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
         JSON.stringify(Array.isArray(body.techStack) ? body.techStack : []),
         String(body.specStatus ?? 'PROTOTYPE'),
         String(body.status ?? 'active'),
-        Number(body.progress ?? 0),
+        finiteNumber(body.progress, 0),
         updatedAt,
       ]
     );
@@ -343,13 +362,13 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
 
   app.patch('/api/v1/projects/:id', async (req, reply) => {
     const { id } = req.params as { id: string };
-    const body = req.body as { status?: string; progress?: number; branch?: string; specStatus?: string };
+    const body = asBody(req.body) as { status?: string; progress?: number; branch?: string; specStatus?: string };
     const sets: string[] = [];
     const params: unknown[] = [];
-    if (body.status !== undefined) { sets.push('status = ?'); params.push(body.status); }
-    if (body.progress !== undefined) { sets.push('progress = ?'); params.push(Number(body.progress)); }
-    if (body.branch !== undefined) { sets.push('branch = ?'); params.push(body.branch); }
-    if (body.specStatus !== undefined) { sets.push('spec_status = ?'); params.push(body.specStatus); }
+    if (body.status !== undefined) { sets.push('status = ?'); params.push(String(body.status)); }
+    if (body.progress !== undefined) { sets.push('progress = ?'); params.push(finiteNumber(body.progress, 0)); }
+    if (body.branch !== undefined) { sets.push('branch = ?'); params.push(String(body.branch)); }
+    if (body.specStatus !== undefined) { sets.push('spec_status = ?'); params.push(String(body.specStatus)); }
     if (sets.length === 0) return reply.code(400).send({ error: 'No fields to update' });
     sets.push('updated_at = ?');
     params.push(new Date().toISOString(), id);
@@ -373,16 +392,19 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
 
   app.post('/api/v1/projects/:id/updates', async (req, reply) => {
     const { id: projectId } = req.params as { id: string };
-    const body = req.body as Record<string, unknown>;
-    const id = `upd-${Date.now()}`;
+    const existing = await db.query<{ id: string }>('SELECT id FROM projects WHERE id = ?', [projectId]);
+    if (!existing[0]) return reply.code(404).send({ error: 'Project not found' });
+    const body = asBody(req.body);
+    const id = newId('upd');
     const createdAt = new Date().toISOString();
+    const authorId = body.authorId ? String(body.authorId) : await resolveDefaultMemberId(db);
     await db.execute(
       `INSERT INTO project_updates (id, project_id, author_id, update_type, summary, commit_ref, created_at)
        VALUES (?, ?, ?, ?, ?, ?, ?)`,
       [
         id,
         projectId,
-        String(body.authorId ?? 'mem-1'),
+        authorId,
         String(body.updateType ?? 'commit'),
         String(body.summary ?? ''),
         body.commitRef ? String(body.commitRef) : null,
@@ -391,12 +413,12 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
     );
     await db.execute('UPDATE projects SET updated_at = ? WHERE id = ?', [createdAt, projectId]);
     writeLog('server.log', `Project update ${id} on ${projectId}`);
-    return reply.code(201).send({ id, projectId, ...body, createdAt });
+    return reply.code(201).send({ id, projectId, authorId, ...body, createdAt });
   });
 
   app.post('/api/v1/tasks', async (req, reply) => {
-    const body = req.body as Record<string, unknown>;
-    const id = `task-${Date.now()}`;
+    const body = asBody(req.body);
+    const id = newId('task');
     const projectId = body.projectId ? String(body.projectId) : await resolveDefaultProjectId(db);
     const assigneeId = body.assigneeId ? String(body.assigneeId) : await resolveDefaultMemberId(db);
     await db.execute(
@@ -410,7 +432,7 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
         String(body.status ?? 'backlog'),
         String(body.priority ?? 'medium'),
         String(body.dueDate ?? new Date().toISOString().slice(0, 10)),
-        Number(body.estimatedTokens ?? 0),
+        finiteNumber(body.estimatedTokens, 0),
         String(body.tier ?? 'standard'),
       ]
     );
@@ -468,34 +490,42 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
   });
 
   app.post('/api/v1/meetings', async (req, reply) => {
-    const body = req.body as Record<string, unknown>;
-    const id = `meet-${Date.now()}`;
+    const body = asBody(req.body);
+    const id = newId('meet');
+    const projectId = body.projectId ? String(body.projectId) : await resolveDefaultProjectId(db);
     await db.execute(
       `INSERT INTO meetings (id, project_id, title, scheduled_at, duration_min, status, agenda, attendee_ids, session_tokens, action_items)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         id,
-        String(body.projectId ?? 'proj-1'),
+        projectId,
         String(body.title ?? ''),
         String(body.scheduledAt ?? new Date().toISOString()),
-        Number(body.durationMin ?? 30),
+        finiteNumber(body.durationMin, 30),
         String(body.status ?? 'upcoming'),
         String(body.agenda ?? ''),
         JSON.stringify(Array.isArray(body.attendeeIds) ? body.attendeeIds : []),
-        Number(body.sessionTokens ?? 0),
+        finiteNumber(body.sessionTokens, 0),
         JSON.stringify(Array.isArray(body.actionItems) ? body.actionItems : []),
       ]
     );
-    return reply.code(201).send({ id, ...body });
+    return reply.code(201).send({ id, projectId, ...body });
   });
 
   app.patch('/api/v1/meetings/:id', async (req, reply) => {
     const { id } = req.params as { id: string };
-    const body = req.body as { status?: string; actionItems?: string[] };
+    const body = asBody(req.body) as { status?: string; actionItems?: string[]; completedActionItems?: number[] };
     const sets: string[] = [];
     const params: unknown[] = [];
-    if (body.status !== undefined) { sets.push('status = ?'); params.push(body.status); }
+    if (body.status !== undefined) { sets.push('status = ?'); params.push(String(body.status)); }
     if (body.actionItems !== undefined) { sets.push('action_items = ?'); params.push(JSON.stringify(body.actionItems)); }
+    if (body.completedActionItems !== undefined) {
+      const clean = Array.isArray(body.completedActionItems)
+        ? body.completedActionItems.map((n) => Number(n)).filter((n) => Number.isInteger(n) && n >= 0)
+        : [];
+      sets.push('completed_action_items = ?');
+      params.push(JSON.stringify(clean));
+    }
     if (sets.length === 0) return reply.code(400).send({ error: 'No meeting fields provided' });
     params.push(id);
     await db.execute(`UPDATE meetings SET ${sets.join(', ')} WHERE id = ?`, params);
@@ -513,6 +543,7 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
       attendeeIds: parseJson<string[]>(m.attendee_ids, []),
       sessionTokens: Number(m.session_tokens),
       actionItems: parseJson<string[]>(m.action_items, []),
+      completedActionItems: parseJson<number[]>(m.completed_action_items, []),
     };
   });
 
@@ -529,13 +560,13 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
   });
 
   app.post('/api/v1/chat', async (req, reply) => {
-    const body = req.body as Record<string, unknown>;
-    const id = `chat-${Date.now()}`;
+    const body = asBody(req.body);
+    const id = newId('chat');
     const createdAt = new Date().toISOString();
     const senderId = body.senderId ? String(body.senderId) : await resolveDefaultMemberId(db);
     const content = String(body.content ?? '').trim();
     const kind = String(body.kind ?? 'text');
-    const durationSec = Number(body.durationSec ?? 0);
+    const durationSec = finiteNumber(body.durationSec, 0);
 
     await db.execute(
       `INSERT INTO chat_messages (id, sender_id, content, kind, duration_sec, created_at) VALUES (?, ?, ?, ?, ?, ?)`,
@@ -581,7 +612,7 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
         replyText = `Synced ${scan.projectName} (${scan.features.length} specs, ${scan.recentCommits.length} commits).`;
       } else if (cmd === '/task' && argText) {
         const projectId = await resolveDefaultProjectId(db);
-        const taskId = `task-${Date.now()}`;
+        const taskId = newId('task');
         await db.execute(
           `INSERT INTO tasks (id, project_id, assignee_id, title, status, priority, due_date, estimated_tokens, tier)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -604,8 +635,8 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
         replyText = 'Commands: /status, /specs, /tasks, /git, /commands, /sync, /task <title>, /develop <instruction>';
       }
 
-      const replyId = `chat-agent-${Date.now() + 1}`;
-      const replyCreatedAt = new Date(Date.now() + 1).toISOString();
+      const replyId = newId('chat-agent');
+      const replyCreatedAt = new Date().toISOString();
       await db.execute(
         `INSERT INTO chat_messages (id, sender_id, content, kind, duration_sec, created_at) VALUES (?, ?, ?, ?, ?, ?)`,
         [replyId, 'mem-agent-sdd', replyText, 'text', 0, replyCreatedAt]
@@ -650,11 +681,11 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
   });
 
   app.post('/api/v1/boards', async (req, reply) => {
-    const body = req.body as Record<string, unknown>;
-    const id = `board-${Date.now()}`;
+    const body = asBody(req.body);
+    const id = newId('board');
     const name = String(body.name ?? 'New Board');
     const subtitle = String(body.subtitle ?? 'Team members');
-    const memberIds = Array.isArray(body.memberIds) ? body.memberIds : ['mem-1'];
+    const memberIds = Array.isArray(body.memberIds) ? body.memberIds : [await resolveDefaultMemberId(db)];
     const accentStyle = String(body.accentStyle ?? 'lime');
     await db.execute(
       `INSERT INTO team_boards (id, name, subtitle, member_ids, accent_style) VALUES (?, ?, ?, ?, ?)`,
@@ -664,18 +695,19 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
   });
 
   app.post('/api/v1/members', async (req, reply) => {
-    const body = req.body as Record<string, unknown>;
-    const id = `mem-${Date.now()}`;
+    const body = asBody(req.body);
+    const id = newId('mem');
     const name = String(body.name ?? 'New Member');
     const role = String(body.role ?? 'Product Engineer');
     const kind = body.kind === 'agent' ? 'agent' : 'human';
     const status = String(body.status ?? 'online');
     const initials = name
       .split(' ')
+      .filter(Boolean)
       .map((p) => p[0])
       .join('')
       .slice(0, 2)
-      .toUpperCase();
+      .toUpperCase() || 'NM';
     const accentColor = String(body.accentColor ?? '#a3e635');
     const defaultTier = body.defaultTier ? String(body.defaultTier) : null;
     await db.execute(
@@ -696,18 +728,19 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
   });
 
   app.post('/api/v1/telemetry/events', async (req, reply) => {
-    const body = req.body as Record<string, unknown>;
-    const id = `tok-${Date.now()}`;
+    const body = asBody(req.body);
+    const id = newId('tok');
     const createdAt = new Date().toISOString();
-    const inputTokens = Number(body.inputTokens ?? 0);
-    const outputTokens = Number(body.outputTokens ?? 0);
-    const cachedTokens = Number(body.cachedTokens ?? 0);
+    const inputTokens = Math.max(0, finiteNumber(body.inputTokens, 0));
+    const outputTokens = Math.max(0, finiteNumber(body.outputTokens, 0));
+    const cachedTokens = Math.max(0, finiteNumber(body.cachedTokens, 0));
     const model = String(body.model ?? 'gemini-3.0-flash');
     const projectId = body.projectId ? String(body.projectId) : await resolveDefaultProjectId(db);
     const memberId = body.memberId ? String(body.memberId) : await resolveDefaultMemberId(db);
 
     const settings = await getSettings(db);
-    const rule = (settings.modelPricing as ModelPricingRule[]).find((m) => m.model === model);
+    const pricingList = Array.isArray(settings.modelPricing) ? (settings.modelPricing as ModelPricingRule[]) : [];
+    const rule = pricingList.find((m) => m.model === model);
     const costUsd = calculateTokenCostUsd(inputTokens, outputTokens, cachedTokens, rule);
 
     await db.execute(
@@ -733,21 +766,46 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
     return reply.code(201).send({ id, projectId, memberId, ...body, costUsd, createdAt });
   });
 
-  app.put('/api/v1/settings', async (req) => {
-    const payload = req.body as Record<string, unknown>;
-    await db.execute('UPDATE settings SET payload = ? WHERE id = ?', [JSON.stringify(payload), 'default']);
-    const root = resolveWorkspaceRoot(typeof payload.workspaceRoot === 'string' ? payload.workspaceRoot : undefined);
+  app.put('/api/v1/settings', async (req, reply) => {
+    const incoming = asBody(req.body);
+    const current = await getSettings(db);
+    const merged = {
+      ...DEFAULT_SETTINGS,
+      ...current,
+      ...incoming,
+      modelPricing: Array.isArray(incoming.modelPricing)
+        ? incoming.modelPricing
+        : Array.isArray(current.modelPricing)
+          ? current.modelPricing
+          : DEFAULT_SETTINGS.modelPricing,
+    };
+    if (typeof incoming.workspaceRoot === 'string' && incoming.workspaceRoot.trim()) {
+      const candidate = path.resolve(incoming.workspaceRoot.trim());
+      if (!fs.existsSync(candidate) || !fs.statSync(candidate).isDirectory()) {
+        return reply.code(400).send({ error: 'workspaceRoot must be an existing directory' });
+      }
+      merged.workspaceRoot = candidate;
+    }
+    await db.execute('UPDATE settings SET payload = ? WHERE id = ?', [JSON.stringify(merged), 'default']);
+    const root = resolveWorkspaceRoot(typeof merged.workspaceRoot === 'string' ? merged.workspaceRoot : undefined);
     await syncWorkspaceToDb(db, root);
     await attachWatcher();
     broadcast('workspace-updated', { reason: 'settings-updated', timestamp: new Date().toISOString() });
     writeLog('server.log', 'Workspace settings updated');
-    return payload;
+    return merged;
   });
 
-  app.post('/api/v1/settings/test-db', async (req) => {
-    const body = req.body as { dbProvider?: DbProvider; databaseUrl?: string };
+  app.post('/api/v1/settings/test-db', async (req, reply) => {
+    const body = asBody(req.body) as { dbProvider?: DbProvider; databaseUrl?: string };
     const provider: DbProvider = body.dbProvider === 'postgres' ? 'postgres' : 'sqlite';
-    const url = body.databaseUrl ?? ':memory:';
+    const url = typeof body.databaseUrl === 'string' ? body.databaseUrl.trim() : ':memory:';
+
+    if (provider === 'postgres' && url && !/^postgres(ql)?:\/\//i.test(url)) {
+      return reply.code(400).send({ ok: false, provider, latencyMs: 0, message: 'Invalid PostgreSQL connection URL' });
+    }
+    if (provider === 'sqlite' && url && url !== ':memory:' && url.includes('..')) {
+      return reply.code(400).send({ ok: false, provider, latencyMs: 0, message: 'Invalid SQLite database path' });
+    }
 
     if (provider === db.provider && !body.databaseUrl) {
       const ping = await db.ping();

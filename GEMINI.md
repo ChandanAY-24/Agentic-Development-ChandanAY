@@ -46,7 +46,7 @@ When an agent session begins, defer to the canonical framework instructions:
 ### Directive 2: Mandatory Step 0 Slash Command Activation
 Before creating any application code or directories:
 - **Chat Dropdown:** Verify that all 17 `*-ca-agent` custom slash commands appear in the autocomplete palette when typing `/` (including `/team-ecosystem-ca-agent` as the first-choice orchestrator for `agentic-team-ecosystem`).
-- **Terminal CLI:** Verify command contracts exist via `ls .agents/commands/*-ca-agent.md`.
+- **Terminal CLI:** Verify command contracts exist via `ls SDD-Vibe-Framework/.agents/commands/*-ca-agent.md` (or `ls .agents/commands/*-ca-agent.md` inside an instantiated project).
 
 ### Directive 3: Canonical Agent Authority
 - `.agents/` is the sole cross-IDE source of truth for custom slash commands and skills.
@@ -86,6 +86,7 @@ All custom slash commands carry the `-ca-agent` namespace to guarantee zero coll
 
 | Slash Command | File Location | Operational Scope |
 |---|---|---|
+| `/activate-ca-agent` | `.agents/commands/activate-ca-agent.md` | Activates and syncs all 17 `*-ca-agent` slash commands, skills, and hooks for the current IDE. |
 | `/plan-ca-agent` | `.agents/commands/plan-ca-agent.md` | Pre-development research, architecture proposal, and plan artifact generation in read-only mode. |
 | `/run-ca-agent` | `.agents/commands/run-ca-agent.md` | Documented local startup and runtime verification; reports observed URLs. |
 | `/tdd-ca-agent` | `.agents/commands/tdd-ca-agent.md` | Red-Green-Refactor test-driven implementation cycle; requires approved spec version and failing tests. |

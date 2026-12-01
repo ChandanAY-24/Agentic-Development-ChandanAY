@@ -23,4 +23,4 @@ echo "[activate-ca-agents] Bootstrapping SDD-Vibe IDE adapters and verifying wor
 echo ""
 echo "[activate-ca-agents] READY!"
 echo "  - Chat: type \"activate ca agents\" or \"/team-ecosystem-ca-agent\" or \"/plan-ca-agent\""
-echo "  - Dashboard: type \"/dashboard-ca-agent\" or run bash Project-Manager-Dashboard/open-in-ide.sh"
+echo "  - Dashboard: type \"/dashboard-ca-agent\", \"/dashboard\", or \"project dashboard\" in chat, or run \"npm run dashboard\""

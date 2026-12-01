@@ -66,6 +66,8 @@ export const AppShell: React.FC = () => {
     clearChat,
     undoToast,
     dismissUndo,
+    errorToast,
+    dismissError,
     signOut,
   } = useWorkspace();
   const { appearance, toggleTheme } = useAppearance();
@@ -479,6 +481,21 @@ export const AppShell: React.FC = () => {
           <Outlet />
         </main>
       </div>
+
+      {/* Floating Error Toast */}
+      {errorToast && (
+        <div className="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 px-4 py-2.5 rounded-full bg-rose-600 text-white shadow-2xl">
+          <span className="text-xs font-medium">{errorToast}</span>
+          <button
+            type="button"
+            onClick={dismissError}
+            className="text-xs opacity-80 hover:opacity-100"
+            aria-label="Dismiss error"
+          >
+            <X className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      )}
 
       {/* Floating Undo Toast */}
       {undoToast && (

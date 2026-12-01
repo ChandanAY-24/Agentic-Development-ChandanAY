@@ -38,6 +38,8 @@ interface WorkspaceContextValue {
   teamBoards: TeamBoard[];
   undoToast: UndoToastState | null;
   dismissUndo: () => void;
+  errorToast: string | null;
+  dismissError: () => void;
   isSignedIn: boolean;
   signIn: (email?: string) => void;
   signOut: () => void;
@@ -79,6 +81,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [typingMember] = useState<string | null>(null);
   const [teamBoards, setTeamBoards] = useState<TeamBoard[]>([]);
   const [undoToast, setUndoToast] = useState<UndoToastState | null>(null);
+  const [errorToast, setErrorToast] = useState<string | null>(null);
   const [isSignedIn, setIsSignedIn] = useState<boolean>(() => {
     try {
       return localStorage.getItem('tandeo.signed_in') !== 'false';
@@ -96,6 +99,15 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   }, []);
 
   const dismissUndo = useCallback(() => setUndoToast(null), []);
+  const dismissError = useCallback(() => setErrorToast(null), []);
+
+  const reportError = useCallback((err: unknown, fallback = 'Request failed') => {
+    const msg = err instanceof Error ? err.message : fallback;
+    setErrorToast(msg.slice(0, 140));
+    window.setTimeout(() => {
+      setErrorToast((cur) => (cur === msg.slice(0, 140) ? null : cur));
+    }, 5000);
+  }, []);
 
   const refresh = useCallback(async () => {
     try {
@@ -129,8 +141,12 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     try {
       es = new EventSource('/api/v1/workspace/events');
       es.addEventListener('workspace-updated', () => {
+        setBackendOnline(true);
         void refresh();
       });
+      es.onerror = () => {
+        setBackendOnline(false);
+      };
     } catch {
       // SSE unavailable
     }
@@ -178,11 +194,20 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     };
     setSnapshot((prev) => ({ ...prev, projects: [temp, ...prev.projects] }));
     if (backendOnline) {
-      const created = await api.createProject(payload);
-      setSnapshot((prev) => ({
-        ...prev,
-        projects: prev.projects.map((p) => (p.id === temp.id ? created : p)),
-      }));
+      try {
+        const created = await api.createProject(payload);
+        setSnapshot((prev) => ({
+          ...prev,
+          projects: prev.projects.map((p) => (p.id === temp.id ? created : p)),
+        }));
+      } catch (err) {
+        setSnapshot((prev) => ({
+          ...prev,
+          projects: prev.projects.filter((p) => p.id !== temp.id),
+        }));
+        reportError(err, 'Failed to create project');
+        throw err;
+      }
     }
   };
 
@@ -190,6 +215,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     projectId: string,
     patch: Partial<Pick<Project, 'status' | 'progress' | 'branch' | 'specStatus'>>
   ) => {
+    const previous = snapshot.projects.find((p) => p.id === projectId);
     setSnapshot((prev) => ({
       ...prev,
       projects: prev.projects.map((p) =>
@@ -197,7 +223,18 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       ),
     }));
     if (backendOnline) {
-      await api.updateProject(projectId, patch).catch(() => {});
+      try {
+        await api.updateProject(projectId, patch);
+      } catch (err) {
+        if (previous) {
+          setSnapshot((prev) => ({
+            ...prev,
+            projects: prev.projects.map((p) => (p.id === projectId ? previous : p)),
+          }));
+        }
+        reportError(err, 'Failed to update project');
+        throw err;
+      }
     }
   };
 
@@ -243,7 +280,16 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       tasks: prev.tasks.map((t) => (t.id === taskId ? { ...t, status } : t)),
     }));
     if (backendOnline) {
-      await api.updateTaskStatus(taskId, status).catch(() => {});
+      try {
+        await api.updateTaskStatus(taskId, status);
+      } catch (err) {
+        setSnapshot((prev) => ({
+          ...prev,
+          tasks: prev.tasks.map((t) => (t.id === taskId ? { ...t, status: prevStatus } : t)),
+        }));
+        reportError(err, 'Failed to update task status');
+        return;
+      }
     }
 
     showUndo(`${current.title} → ${STATUS_LABELS[status]}`, () => {
@@ -252,7 +298,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         tasks: prev.tasks.map((t) => (t.id === taskId ? { ...t, status: prevStatus } : t)),
       }));
       if (backendOnline) {
-        void api.updateTaskStatus(taskId, prevStatus).catch(() => {});
+        void api.updateTaskStatus(taskId, prevStatus).catch((err) => reportError(err, 'Failed to undo task status'));
       }
       setUndoToast(null);
     });
@@ -296,15 +342,31 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   };
 
   const toggleMeetingActionItem = (meetingId: string, index: number) => {
+    const meeting = snapshot.meetings.find((m) => m.id === meetingId);
+    if (!meeting) return;
+    const prevCompleted = meeting.completedActionItems ?? [];
+    const nextCompleted = prevCompleted.includes(index)
+      ? prevCompleted.filter((i) => i !== index)
+      : [...prevCompleted, index];
+
     setSnapshot((prev) => ({
       ...prev,
-      meetings: prev.meetings.map((m) => {
-        if (m.id !== meetingId) return m;
-        const current = m.completedActionItems ?? [];
-        const next = current.includes(index) ? current.filter((i) => i !== index) : [...current, index];
-        return { ...m, completedActionItems: next };
-      }),
+      meetings: prev.meetings.map((m) =>
+        m.id === meetingId ? { ...m, completedActionItems: nextCompleted } : m
+      ),
     }));
+
+    if (backendOnline) {
+      void api.updateMeeting(meetingId, { completedActionItems: nextCompleted }).catch((err) => {
+        setSnapshot((prev) => ({
+          ...prev,
+          meetings: prev.meetings.map((m) =>
+            m.id === meetingId ? { ...m, completedActionItems: prevCompleted } : m
+          ),
+        }));
+        reportError(err, 'Failed to save action item');
+      });
+    }
   };
 
   const logTokenEvent = async (payload: Omit<TokenEvent, 'id' | 'costUsd' | 'createdAt'>) => {
@@ -490,6 +552,8 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         teamBoards,
         undoToast,
         dismissUndo,
+        errorToast,
+        dismissError,
         isSignedIn,
         signIn,
         signOut,

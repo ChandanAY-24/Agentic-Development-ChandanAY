@@ -24,6 +24,8 @@ argument-hint: "[FEAT-### version or TASK-###]"
 1. **MUST** read `AGENTS.md` and the relevant `docs/` source of truth.
 2. **MUST** inspect existing artifacts and identify missing approvals or conflicts.
 3. **MUST** perform only the approved operation: Compare actual results to approved acceptance criteria and record deviations without claiming guaranteed 100% fidelity.
+   - For `ADLC` / `HYBRID`: verify probabilistic eval thresholds (`EVAL-AGENT###-##`, `pass@k`, groundedness, p95 latency, token cost) against the `APPROVED` `AGENT-###` contract.
+   - For `FDE` engagements: verify customer KPI targets (`KPI-FDE###-##`) and environment-hardening checklist items (`FDE-###`).
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.
 

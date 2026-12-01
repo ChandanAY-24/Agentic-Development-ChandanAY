@@ -17,9 +17,13 @@ import {
 const API_BASE = '/api/v1';
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const headers: Record<string, string> = {
+    ...(init?.body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+    ...((init?.headers as Record<string, string>) ?? {}),
+  };
   const res = await fetch(`${API_BASE}${path}`, {
-    headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) },
     ...init,
+    headers,
   });
   if (!res.ok) {
     const text = await res.text().catch(() => res.statusText);
@@ -60,8 +64,10 @@ export const api = {
     request<Task>(`/tasks/${taskId}`, { method: 'PATCH', body: JSON.stringify(payload) }),
   createMeeting: (payload: Omit<Meeting, 'id'>) =>
     request<Meeting>('/meetings', { method: 'POST', body: JSON.stringify(payload) }),
-  updateMeeting: (meetingId: string, payload: Partial<Pick<Meeting, 'status' | 'actionItems'>>) =>
-    request<Meeting>(`/meetings/${meetingId}`, { method: 'PATCH', body: JSON.stringify(payload) }),
+  updateMeeting: (
+    meetingId: string,
+    payload: Partial<Pick<Meeting, 'status' | 'actionItems' | 'completedActionItems'>>
+  ) => request<Meeting>(`/meetings/${meetingId}`, { method: 'PATCH', body: JSON.stringify(payload) }),
   postChatMessage: (payload: Omit<ChatMessage, 'id' | 'createdAt'>) =>
     request<ChatMessage & { reply?: ChatMessage | null }>('/chat', { method: 'POST', body: JSON.stringify(payload) }),
   clearChat: () => request<{ ok: boolean }>('/chat', { method: 'DELETE' }),

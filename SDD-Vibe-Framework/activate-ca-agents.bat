@@ -27,5 +27,5 @@ if errorlevel 1 exit /b %errorlevel%
 echo.
 echo [activate-ca-agents] READY!
 echo   - Chat: type "activate ca agents" or "/team-ecosystem-ca-agent" or "/plan-ca-agent"
-echo   - Dashboard: type "/dashboard-ca-agent" or run Project-Manager-Dashboard\open-in-ide.bat
+echo   - Dashboard: type "/dashboard-ca-agent", "/dashboard", or "project dashboard" in chat, or run "npm run dashboard"
 exit /b 0

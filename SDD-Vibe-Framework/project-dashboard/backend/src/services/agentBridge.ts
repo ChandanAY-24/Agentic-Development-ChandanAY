@@ -177,9 +177,13 @@ export function dispatchToLocalAgentCli(workspaceRoot: string, instruction: stri
   const cmdTemplate = process.env.AGENT_CLI_CMD?.trim();
   if (!cmdTemplate) return false;
   try {
-    const child = spawn(cmdTemplate, [instruction], {
+    const parts = cmdTemplate.match(/(?:[^\s"]+|"[^"]*")+/g)?.map((p) => p.replace(/^"|"$/g, '')) ?? [];
+    const bin = parts[0];
+    if (!bin) return false;
+    const args = [...parts.slice(1), instruction];
+    const child = spawn(bin, args, {
       cwd: workspaceRoot,
-      shell: true,
+      shell: false,
       detached: true,
       stdio: 'ignore',
     });

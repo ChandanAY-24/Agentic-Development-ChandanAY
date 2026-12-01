@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 277,
+  "file_count_excluding_manifest": 282,
   "files": [
     {
       "path": ".agents/README.md",
@@ -21,6 +21,10 @@
     {
       "path": ".agents/commands/change-request-ca-agent.md",
       "sha256": "fb1984b798c0bedf2e9ca267c49dc4fd182333adbae9a0439e83dea3529d0c2a"
+    },
+    {
+      "path": ".agents/commands/dashboard-ca-agent.md",
+      "sha256": "5c978ac938e208834e9fc17a45d85f27159a7a7c2a4477c63f9a179d8627ff96"
     },
     {
       "path": ".agents/commands/errorlogs-ca-agent.md",
@@ -235,8 +239,12 @@
       "sha256": "fb1984b798c0bedf2e9ca267c49dc4fd182333adbae9a0439e83dea3529d0c2a"
     },
     {
+      "path": ".agents/workflows/dashboard-ca-agent.md",
+      "sha256": "5c978ac938e208834e9fc17a45d85f27159a7a7c2a4477c63f9a179d8627ff96"
+    },
+    {
       "path": ".agents/workflows/errorlogs-ca-agent.md",
-      "sha256": "e168f41510bc70c921c720274d41ba7e7b51e11f2b90303c60f764174eec9440"
+      "sha256": "63bea1217797c85ab84200be2e1b975946b254a2e04d546465b2dec3d1e1b21a"
     },
     {
       "path": ".agents/workflows/gitlogs-ca-agent.md",
@@ -244,7 +252,7 @@
     },
     {
       "path": ".agents/workflows/handoff-ca-agent.md",
-      "sha256": "e70c73a1d189194dd214a53bf2f2e8406446a083ded6f3d58530c1a7df55b13f"
+      "sha256": "bf32d378e81a62d9f382e7deeeb48204f14283940f1efccc7cca1b29726f3b34"
     },
     {
       "path": ".agents/workflows/implement-ca-agent.md",
@@ -252,11 +260,11 @@
     },
     {
       "path": ".agents/workflows/plan-ca-agent.md",
-      "sha256": "b11c576aa9c3975270ffbdf440ceb1a4c5b7e7a90520bcc474b8dc47946adcd4"
+      "sha256": "b10536fce3e9c58bba68183c6597a71f0fdb7957e0f65638d0960c9c0060b946"
     },
     {
       "path": ".agents/workflows/release-check-ca-agent.md",
-      "sha256": "08a54ebf84a505ffd4ab4c3ad09582732b15c6d8bba3e7916cd5152c6df3a183"
+      "sha256": "38aebafd0d86114124d8acce379327b8258b955d1c4c3dfbba64695386ad2e2f"
     },
     {
       "path": ".agents/workflows/review-ca-agent.md",
@@ -276,7 +284,7 @@
     },
     {
       "path": ".agents/workflows/task-ca-agent.md",
-      "sha256": "f841914c854d45b97185b7c2ca8f63a34073dfaace7114bdfcae91d32140ee44"
+      "sha256": "fd720c80328016c2f001f0ea7973db6321518d52082f0c66bd28e96abe16246c"
     },
     {
       "path": ".agents/workflows/tdd-ca-agent.md",
@@ -288,11 +296,11 @@
     },
     {
       "path": ".agents/workflows/testing-ca-agent.md",
-      "sha256": "25120b3c842b34ec867d56e27364a896f7c4203cc6b4bf0908b7908415bd4937"
+      "sha256": "21f133104910a9c951148be228964eb6482b00a4a9a00da0abc6b97641074193"
     },
     {
       "path": ".agents/workflows/verify-ca-agent.md",
-      "sha256": "d6226b85fa83840fabbb493c42bfb4cec343a68a4f6e6bc0e47f1a498f9bb8f9"
+      "sha256": "0c44a9dd4b52bcb2d24d11d954123ca10cd45db7bcd038d11e195a0509debc3f"
     },
     {
       "path": ".editorconfig",
@@ -396,11 +404,11 @@
     },
     {
       "path": "activate-ca-agents",
-      "sha256": "d36790680840fbd2eec5a6c2b875fe19842ef1ce29f7aadb8f1bdf22adbdbabc"
+      "sha256": "85aed6efb1148f5780a152aa6b25a0c9d4b8b0a7369a6331a3101bf694ea79a6"
     },
     {
       "path": "activate-ca-agents.bat",
-      "sha256": "607c62155439af015c3418c569c37057d95905ca9338a14399978f52211e45fd"
+      "sha256": "91e57a6afbb2ab802532565994edb4d159d3472d73d6fca4e85cb2e8ac67261e"
     },
     {
       "path": "docs/CHANGELOG.md",
@@ -764,7 +772,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "305d92e1175d9c5a1e6e6e924c7c88b05a4be6a15d3feb3776f3b7b40098fb0f"
+      "sha256": "9812f6a35ae7f1115806e57656e348e68f269a1d041cd3606c4a14756444869b"
     },
     {
       "path": "playbooks/01-Setup-Project.txt",
@@ -828,7 +836,7 @@
     },
     {
       "path": "project-dashboard/RUN_GUIDE.md",
-      "sha256": "8c90091f3aa5a446fbbd2aa80097230f147462eaa5e15db9c642dcbf61159a09"
+      "sha256": "b9965345ad945fe12fb80bf8e68fd26a017f4b00970ef06bade9fa879231968a"
     },
     {
       "path": "project-dashboard/backend/.env.example",
@@ -840,7 +848,7 @@
     },
     {
       "path": "project-dashboard/backend/package.json",
-      "sha256": "ef36d34dd775651606903ecccc16a43657bdd9f8f7d347b71920a0dab71556d1"
+      "sha256": "0d5a5788bce7b7b7bfc965c57af1a8e1ab7d59879b3aa4347a3a29e16180c21d"
     },
     {
       "path": "project-dashboard/backend/src/db/adapter.ts",
@@ -848,19 +856,19 @@
     },
     {
       "path": "project-dashboard/backend/src/db/database.ts",
-      "sha256": "296db0f83cdf2658f5ce989fa9d7f11d8d7b286f4a1b5ab641abc9a6685965e6"
+      "sha256": "ee8758454812d598d9811d649453214e36cb7dc31b5f6909a7fa57c22c512695"
     },
     {
       "path": "project-dashboard/backend/src/db/postgresAdapter.ts",
-      "sha256": "37f7a67828219c1cdf8a2b938609c6ecc49998dc4124ad6a670446a4fb128043"
+      "sha256": "79a36f4a46c3d9ea7cb536858f886a570e917fd6177a2eda5fb11896b9aa9f49"
     },
     {
       "path": "project-dashboard/backend/src/db/schema.pg.sql",
-      "sha256": "0344f16b57f1473c62e45437efc93cdd4ce74bc78e0732b1f50662f7e1f5ab7a"
+      "sha256": "7b052b8d872688410a0afc8b5bd774eea8b4bf0f3f04e08d597f99d944597d37"
     },
     {
       "path": "project-dashboard/backend/src/db/schema.sql",
-      "sha256": "0344f16b57f1473c62e45437efc93cdd4ce74bc78e0732b1f50662f7e1f5ab7a"
+      "sha256": "a782fac7a9dd8468d787d1acbcd3e40b3623b731b4a5cbc3695aa979fa23e91d"
     },
     {
       "path": "project-dashboard/backend/src/db/seed.ts",
@@ -868,23 +876,23 @@
     },
     {
       "path": "project-dashboard/backend/src/db/sqliteAdapter.ts",
-      "sha256": "d377ebb29406afddb70b80f5bd6833d8940997ad9d760f2988a2f3e45453769e"
+      "sha256": "bbc861fa758545acd176ea80c268d192ea59c56417be7e7e558e6e45baa17964"
     },
     {
       "path": "project-dashboard/backend/src/routes/api.ts",
-      "sha256": "3cef2f395d1840e68ac75fee9dc0b6b6912e6a1d8ea708bfed741b3cebd7f41d"
+      "sha256": "a0c2ac7f71e7519e79ae1646beb4b036ceb3b688e8dde664c7176f550811a941"
     },
     {
       "path": "project-dashboard/backend/src/server.ts",
-      "sha256": "55a324c0ab55afee989de7687186b01ca0386a9993af4d92b3de86256a5bb730"
+      "sha256": "1c52a2dfaeee3b817ecdd91433fffd7c2ee2503540fa128894e64ebd169e081b"
     },
     {
       "path": "project-dashboard/backend/src/services/agentBridge.ts",
-      "sha256": "5ab4c3adcd461cc90e6e3086fc4abde2d9786884a73c8e6e6944596d32b74286"
+      "sha256": "67ccc5c6df7e3a8e33cf4d9dc90eb5598b9e66b7bb713ff81b9610b48745aacf"
     },
     {
       "path": "project-dashboard/backend/src/services/logger.ts",
-      "sha256": "17f6ae73bfadcbb89822806a23eb7e006310fa03c2e577e9fc87b9690398bc39"
+      "sha256": "0050fcbb972b09a693cd68998205b64a99a4472dce032d02c53793eb72faffca"
     },
     {
       "path": "project-dashboard/backend/src/services/telemetryService.ts",
@@ -896,11 +904,11 @@
     },
     {
       "path": "project-dashboard/backend/src/services/workspaceSync.ts",
-      "sha256": "9575878ccfeeaa9df1ce39d9c228163251cf1775971dc747b6d2a6cb938c78a8"
+      "sha256": "db0b438dc4380f93c23e0696b376856a69138c60e5efb70089c16b3462575e49"
     },
     {
       "path": "project-dashboard/backend/tests/api.test.ts",
-      "sha256": "be192bef5f02b8e06ec8b6e590fa669dbc88884664278ab69b351be3bb5fdb1e"
+      "sha256": "32038cd24ea76a0be101bda1291e4d50cd117e37dad29a4a6a81eaa0f0f53b65"
     },
     {
       "path": "project-dashboard/backend/tests/telemetry.test.ts",
@@ -952,7 +960,7 @@
     },
     {
       "path": "project-dashboard/frontend/package.json",
-      "sha256": "c5c9567eab98fa7346b9d28e038293c30989a2db8098407925299487b5f066cf"
+      "sha256": "9f9473672941a8a193c3d2fada59e5a81d04f347ab4de16309b998dc0a1a05ab"
     },
     {
       "path": "project-dashboard/frontend/postcss.config.js",
@@ -964,7 +972,7 @@
     },
     {
       "path": "project-dashboard/frontend/src/components/layout/AppShell.tsx",
-      "sha256": "b0de0a406a787090c8acd0e1d3187bdd5ef84af42b5c77df754a5e5e4ce1807e"
+      "sha256": "580b3ae053c8625e516c50073fbd68f735f0b056896bf11cb03599b4dc7db9d5"
     },
     {
       "path": "project-dashboard/frontend/src/components/modals/CommandFinderModal.tsx",
@@ -984,7 +992,7 @@
     },
     {
       "path": "project-dashboard/frontend/src/context/WorkspaceContext.tsx",
-      "sha256": "3c34f9e8e3f0feb3d1594f0da66781a9f87764b2cee4c1a9e9eae10bc08cb8be"
+      "sha256": "0d63665d9736d40627c0922eea996829698121acd7860baeea8f8d447e19807f"
     },
     {
       "path": "project-dashboard/frontend/src/data/seed.ts",
@@ -1020,7 +1028,7 @@
     },
     {
       "path": "project-dashboard/frontend/src/pages/SignInPage.tsx",
-      "sha256": "30ba44da49d6101245542db4a10d5ca1fff4bebcc2cd8b8fdf29ea385f928e13"
+      "sha256": "d737570caeaec5769c0c67220ba144805da2b847966e98a51dba60149ebb9da8"
     },
     {
       "path": "project-dashboard/frontend/src/pages/TeamPage.tsx",
@@ -1028,7 +1036,7 @@
     },
     {
       "path": "project-dashboard/frontend/src/services/api.ts",
-      "sha256": "e91758a6ee91a5d8d8f9e0b2f63ed9ac9f9cf1bfafffc026a0dcb6ba363da4da"
+      "sha256": "37f2852f2683bfd46e6eed22e4c240f758a9d67562f6e6df484a673fbe5e131b"
     },
     {
       "path": "project-dashboard/frontend/src/styles/tokens.css",
@@ -1041,6 +1049,10 @@
     {
       "path": "project-dashboard/frontend/tailwind.config.ts",
       "sha256": "80bc0bca04a4dcdff205a7cb43069cba0fc37f9b4fe0e295b73414a64778e3f2"
+    },
+    {
+      "path": "project-dashboard/frontend/tests/api.test.mjs",
+      "sha256": "4e0140ac3bc770ce597bdb1397fd91a8f29e64784eaf5aa984c0b7fb86993d23"
     },
     {
       "path": "project-dashboard/frontend/tsconfig.json",
@@ -1092,7 +1104,11 @@
     },
     {
       "path": "scripts/run-tests.js",
-      "sha256": "940cf28980fc31310ab152570c2726c06d823f16e795d719ee4fbdeb13cf59a5"
+      "sha256": "e58c4d84f044167aa0e23ee90184cfe414e076a0ba4fb49ae9c08466710b2a54"
+    },
+    {
+      "path": "scripts/run_dashboard.js",
+      "sha256": "5d035bbdec6f1e255739e3af8a16728d43e94533c52a48d1c31c2bb7f9876f85"
     },
     {
       "path": "scripts/sync_ide_adapters.py",
@@ -1113,6 +1129,10 @@
     {
       "path": "tests/fixtures/docs/task.md",
       "sha256": "d349686dd5f0c1474984ba124c82872a5b98da425584c11121ad2402881af7af"
+    },
+    {
+      "path": "tests/test_framework_scripts.js",
+      "sha256": "e2752fa9f3a3e7bea08212004f811fd225963956ec3c203a6b84d7d8893a36ba"
     }
   ]
 }

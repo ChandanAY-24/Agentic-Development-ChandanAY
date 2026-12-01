@@ -13,6 +13,9 @@
     "format:fix": "prettier --write .",
     "check:docs": "python scripts/check_docs.py",
     "check:manifest": "python scripts/manifest.py --check",
+    "dashboard": "node scripts/run_dashboard.js",
+    "project-dashboard": "node scripts/run_dashboard.js",
+    "dashboard:charts": "node scripts/run_dashboard.js --charts",
     "dashboard:test": "npm --prefix project-dashboard/backend test",
     "dashboard:build": "npm --prefix project-dashboard/backend run build && npm --prefix project-dashboard/frontend run build"
   },

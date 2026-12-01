@@ -73,7 +73,30 @@ DATABASE_URL=postgresql://postgres:postgres@localhost:5432/project_dashboard
 
 ## 4. Running the Dashboard
 
-### Option A: Two Terminals (Recommended for Development)
+### Option A: Single-Command Trigger (Recommended)
+
+From `SDD-Vibe-Framework/`:
+
+```bash
+# Start backend (:4000) + frontend (:3000) together
+npm run dashboard
+
+# Or alias:
+npm run project-dashboard
+
+# Open directly to Charts & Token Telemetry (/analytics):
+npm run dashboard:charts
+```
+
+Or run the launcher script directly (with optional `--charts`, `--open`, `--install`):
+
+```bash
+node scripts/run_dashboard.js --charts --open
+```
+
+**Chat / Agent Triggers:** In your IDE AI chat, type `/dashboard-ca-agent`, `/dashboard`, `dashboard`, `/project-dashboard`, or `project dashboard` (add `charts` or `analytics` to open the charts view).
+
+### Option B: Two Terminals (Manual Development)
 
 **Terminal 1 — Backend API (`http://localhost:4000`):**
 ```bash
@@ -87,9 +110,9 @@ cd SDD-Vibe-Framework/project-dashboard/frontend
 npm run dev
 ```
 
-Open **`http://localhost:3000`** in your browser.
+Open **`http://localhost:3000`** (or **`http://localhost:3000/analytics`** for charts) in your browser.
 
-### Option B: From `SDD-Vibe-Framework` Root
+### Option C: Tests & Production Build (`SDD-Vibe-Framework` Root)
 
 ```bash
 # Run backend tests

@@ -200,4 +200,76 @@ describe('project-dashboard API (universal workspace sync)', () => {
       fs.rmSync(tmpRoot, { recursive: true, force: true });
     }
   });
+
+  it('returns 404 for updates on unknown project, validates settings, and persists meeting completedActionItems', async () => {
+    const missingUpd = await app.inject({
+      method: 'POST',
+      url: '/api/v1/projects/proj-does-not-exist/updates',
+      payload: { summary: 'Orphan update' },
+    });
+    assert.equal(missingUpd.statusCode, 404);
+
+    const badSettings = await app.inject({
+      method: 'PUT',
+      url: '/api/v1/settings',
+      payload: { workspaceRoot: 'Z:\\path\\that\\does\\not\\exist\\anywhere' },
+    });
+    assert.equal(badSettings.statusCode, 400);
+
+    const okSettings = await app.inject({
+      method: 'PUT',
+      url: '/api/v1/settings',
+      payload: { dailyTokenBudget: 300000 },
+    });
+    assert.equal(okSettings.statusCode, 200);
+    assert.ok(Array.isArray(okSettings.json().modelPricing));
+    assert.ok(okSettings.json().modelPricing.length > 0);
+
+    const meetRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/meetings',
+      payload: {
+        title: 'Sprint Review',
+        actionItems: ['Verify spec', 'Run tests'],
+      },
+    });
+    assert.equal(meetRes.statusCode, 201);
+    const meetId = meetRes.json().id;
+
+    const patchMeet = await app.inject({
+      method: 'PATCH',
+      url: `/api/v1/meetings/${meetId}`,
+      payload: { completedActionItems: [0, 1] },
+    });
+    assert.equal(patchMeet.statusCode, 200);
+    assert.deepEqual(patchMeet.json().completedActionItems, [0, 1]);
+
+    const boot = await app.inject({ method: 'GET', url: '/api/v1/bootstrap' });
+    const found = boot.json().meetings.find((m: { id: string }) => m.id === meetId);
+    assert.deepEqual(found?.completedActionItems, [0, 1]);
+  });
+
+  it('enforces DASHBOARD_API_TOKEN when configured', async () => {
+    const prev = process.env.DASHBOARD_API_TOKEN;
+    process.env.DASHBOARD_API_TOKEN = 'secret-test-token';
+    const authedApp = await buildServer(db);
+    try {
+      const unauth = await authedApp.inject({ method: 'GET', url: '/api/v1/bootstrap' });
+      assert.equal(unauth.statusCode, 401);
+
+      const health = await authedApp.inject({ method: 'GET', url: '/api/v1/health' });
+      assert.equal(health.statusCode, 200);
+
+      const authed = await authedApp.inject({
+        method: 'GET',
+        url: '/api/v1/bootstrap',
+        headers: { authorization: 'Bearer secret-test-token' },
+      });
+      assert.equal(authed.statusCode, 200);
+    } finally {
+      if (prev === undefined) delete process.env.DASHBOARD_API_TOKEN;
+      else process.env.DASHBOARD_API_TOKEN = prev;
+      await authedApp.close();
+    }
+  });
 });
