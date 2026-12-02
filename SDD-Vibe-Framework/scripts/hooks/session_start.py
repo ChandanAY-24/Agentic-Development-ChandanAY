@@ -33,7 +33,16 @@ def main() -> int:
         "adapters_synced": adapters_synced,
         "memory_file": "docs/memory.md" if (ROOT / "docs" / "memory.md").exists() else None,
         "missing": missing,
+        "skill_resolver": "python scripts/resolve_skills.py --phase phase-0-intake --track SDLC",
     }
+    registry_file = ROOT / ".agents" / "skills" / "skill-triggers.json"
+    if registry_file.exists():
+        scripts_dir = str(ROOT / "scripts")
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        from resolve_skills import resolve_skills
+
+        status["phase_0_skills"] = [s["name"] for s in resolve_skills(phase="phase-0-intake")["active"]]
     if not adapters_synced:
         status["activation_hint"] = (
             "Type 'activate ca agents' (or /activate-ca-agent) in chat, "

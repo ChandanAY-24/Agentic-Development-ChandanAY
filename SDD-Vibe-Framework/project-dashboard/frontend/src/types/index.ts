@@ -164,6 +164,7 @@ export interface WorkspaceCommand {
   command: string;
   fileName: string;
   description: string;
+  category?: 'workflow' | 'team';
 }
 
 export interface WorkspaceDecision {
@@ -202,15 +203,46 @@ export interface WorkspaceContextInfo {
   decisions: WorkspaceDecision[];
   logs: WorkspaceLogSummary[];
   inbox?: DashboardInboxItem[];
+  skillTriggersAvailable?: boolean;
+  aeoReady?: boolean;
   lastSyncedAt: string;
 }
 
 export interface WorkspaceCheckResult {
   docsOk: boolean;
   manifestOk: boolean;
+  aeoOk?: boolean;
   docsOutput: string;
   manifestOutput: string;
+  aeoOutput?: string;
   checkedAt: string;
+}
+
+export interface SkillResolutionResult {
+  context?: {
+    phase?: string | null;
+    command?: string | null;
+    team?: string | null;
+    track: string;
+    fde?: boolean;
+  };
+  active: Array<{
+    name: string;
+    skill_path?: string;
+    mode: string;
+    priority: number;
+    matched_by?: string;
+    why_now?: string;
+  }>;
+  team_context?: {
+    team_id?: string;
+    name?: string;
+    command?: string;
+    step?: string;
+    teams?: string[];
+    best_git_ref?: { repo: string; url: string; tier?: string; reason?: string };
+  } | null;
+  best_git_refs?: Array<{ repo: string; url: string; tier?: string; reason?: string }>;
 }
 
 export interface WorkspaceSnapshot {

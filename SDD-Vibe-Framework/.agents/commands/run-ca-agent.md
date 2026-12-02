@@ -24,8 +24,13 @@ argument-hint: "[service or entry point]"
 1. **MUST** read `AGENTS.md` and the relevant `docs/` source of truth.
 2. **MUST** inspect existing artifacts and identify missing approvals or conflicts.
 3. **MUST** perform only the approved operation: Execute documented local startup; report observed URL only if actually provided by runtime output.
+   - **Skill Trigger:** For Stage A frontend sensory demos, invoke `ui-fidelity-review` (`.agents/skills/ui-fidelity-review/SKILL.md`), `accessibility-auditor` (`.agents/skills/accessibility-auditor/SKILL.md`), and `workflow-deployment-guider` (`.agents/skills/workflow-deployment-guider/SKILL.md`). On runtime errors, invoke `debugging-analyst` (`.agents/skills/debugging-analyst/SKILL.md`).
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.
+
+## Ecosystem Team Mapping (Optional JIT)
+- **Step & Teams:** `Step 3` → **Team 3** (`/team-3-ca-agent`) + **Team 4 [UI]** (`/team-4-ca-agent`) | **Playbook:** `.agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md`
+- **Best Git Reference (Rank #1):** [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills) (`Tier 1`)
 
 ## Stop conditions
 

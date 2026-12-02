@@ -271,6 +271,8 @@ def check_agents() -> None:
         except json.JSONDecodeError as exc:
             err(f".agents/hooks.json: invalid JSON ({exc})")
     for d in sorted((ROOT / ".agents" / "skills").iterdir()):
+        if not d.is_dir():
+            continue
         skill = d / "SKILL.md"
         if not skill.exists():
             err(f"{rel(d)}: missing SKILL.md")
@@ -278,6 +280,72 @@ def check_agents() -> None:
         fm = frontmatter(read(skill))
         if not fm or fm.get("name") != d.name or not fm.get("description"):
             err(f"{rel(skill)}: frontmatter must contain name: {d.name} and a description")
+
+
+# 9. Skill trigger registry & command-to-skill references -------------------------------------
+def check_skill_triggers() -> None:
+    registry_path = ROOT / ".agents" / "skills" / "skill-triggers.json"
+    if not registry_path.exists():
+        err(".agents/skills/skill-triggers.json: missing canonical skill trigger registry")
+        return
+    try:
+        data = json.loads(read(registry_path))
+    except json.JSONDecodeError as exc:
+        err(f".agents/skills/skill-triggers.json: invalid JSON ({exc})")
+        return
+
+    skills_cfg = data.get("skills")
+    if not isinstance(skills_cfg, dict):
+        err(".agents/skills/skill-triggers.json: 'skills' must be an object")
+        return
+
+    skill_dirs = {d.name for d in (ROOT / ".agents" / "skills").iterdir() if d.is_dir()}
+    for dname in sorted(skill_dirs - set(skills_cfg.keys())):
+        err(f".agents/skills/{dname}: skill is not registered in skill-triggers.json")
+
+    cmd_dir = ROOT / ".agents" / "commands"
+    for sname, cfg in sorted(skills_cfg.items()):
+        if not (ROOT / ".agents" / "skills" / sname / "SKILL.md").exists():
+            err(f".agents/skills/skill-triggers.json: skill '{sname}' has no SKILL.md")
+        for cmd in cfg.get("commands", []):
+            cmd_name = cmd.lstrip("/")
+            if not (cmd_dir / f"{cmd_name}.md").exists():
+                err(f".agents/skills/skill-triggers.json: command '{cmd}' for '{sname}' does not exist")
+
+    for cmd_file in sorted(cmd_dir.glob("*-ca-agent.md")):
+        content = read(cmd_file)
+        for ref_skill in re.findall(r"\.agents/skills/([a-z0-9-]+)(?:/SKILL\.md)?", content):
+            if not (ROOT / ".agents" / "skills" / ref_skill / "SKILL.md").exists():
+                err(f"{rel(cmd_file)}: referenced skill '{ref_skill}' does not exist")
+
+    team_map = data.get("team_mapping", {})
+    for tid in [f"team-{i}" for i in range(1, 15)]:
+        if tid not in team_map:
+            err(f".agents/skills/skill-triggers.json: missing '{tid}' in team_mapping")
+            continue
+        tcfg = team_map[tid]
+        tcmd = tcfg.get("command", "").lstrip("/")
+        if not (cmd_dir / f"{tcmd}.md").exists():
+            err(f".agents/skills/skill-triggers.json: team '{tid}' command '{tcfg.get('command')}' missing")
+        for pcmd in tcfg.get("paired_commands", []):
+            if not (cmd_dir / f"{pcmd.lstrip('/')}.md").exists():
+                err(f".agents/skills/skill-triggers.json: team '{tid}' paired command '{pcmd}' missing")
+        pb = tcfg.get("playbook", "")
+        if not pb or not (ROOT / pb).exists():
+            err(f".agents/skills/skill-triggers.json: team '{tid}' playbook '{pb}' missing")
+        gref = tcfg.get("best_git_ref", {})
+        if not str(gref.get("url", "")).startswith("https://github.com/"):
+            err(f".agents/skills/skill-triggers.json: team '{tid}' best_git_ref.url must be a https://github.com/ URL")
+
+    for cmd, ccfg in data.get("command_team_map", {}).items():
+        if not (cmd_dir / f"{cmd.lstrip('/')}.md").exists():
+            err(f".agents/skills/skill-triggers.json: command_team_map '{cmd}' does not exist")
+        pb = ccfg.get("playbook", "")
+        if not pb or not (ROOT / pb).exists():
+            err(f".agents/skills/skill-triggers.json: command_team_map '{cmd}' playbook '{pb}' missing")
+        gref = ccfg.get("best_git_ref", {})
+        if not str(gref.get("url", "")).startswith("https://github.com/"):
+            err(f".agents/skills/skill-triggers.json: command_team_map '{cmd}' best_git_ref.url must be a https://github.com/ URL")
 
 
 def main() -> int:
@@ -290,6 +358,7 @@ def main() -> int:
     check_spec_index(ids)
     check_control_chars(files)
     check_agents()
+    check_skill_triggers()
     for w in warnings:
         print(f"WARN  {w}")
     for e in errors:

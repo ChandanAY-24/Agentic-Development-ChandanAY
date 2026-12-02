@@ -21,6 +21,8 @@
 
 </div>
 
+> **🤖 Agent Instructions (`llms.txt`):** Read [`../llms.txt`](../llms.txt) or [`../llms-full.txt`](../llms-full.txt) for concise machine-readable discovery. For projects instantiated from this blueprint, use the starter AEO templates in [`.agents/templates/aeo/`](.agents/templates/aeo/) and validate with `python scripts/check_aeo.py --check`.
+
 ---
 
 ## 🌟 Framework Overview
@@ -290,3 +292,4 @@ Structured Runtime Logs • Redacted PII`"]:::log
 - **Execution Playbooks (`playbooks/`):** Operational `.txt` runbooks (`01-Setup-Project.txt` through `11-Checklist.txt`) govern setup, implementation, feature specs, auth, MCP, integrations, QA, debugging, validation, error handling, and release checklists.
 - **Granular Feature Workflow & External Skills:** Follow [`docs/granular-feature-workflow.md`](docs/granular-feature-workflow.md) for Tier 1–3 feature pacing, and [`07-curated-external-skills-registry.md`](.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md) for verified GitHub/official external skills and plugins.
 - **Dual-Track ADLC vs. SDLC & Forward Deployed Engineering (FDE):** Supports deterministic `SDLC`, probabilistic `ADLC` ([`docs/adlc.md`](docs/adlc.md)), `HYBRID` builds, and an optional `FDE` Field-to-Core overlay ([`docs/forward-deployed-engineering.md`](docs/forward-deployed-engineering.md))—see [`guides/SDD-Vibe-ADLC-vs-SDLC-and-FDE-Guide.md`](guides/SDD-Vibe-ADLC-vs-SDLC-and-FDE-Guide.md).
+- **AEO & AI-Agent Discoverability:** Reusable `llms.txt`, `robots.txt`, `sitemap.xml`, and `Schema.org` JSON-LD starter templates live in [`.agents/templates/aeo/`](.agents/templates/aeo/), validated by `python scripts/check_aeo.py --check`.

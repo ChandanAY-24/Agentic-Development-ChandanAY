@@ -171,6 +171,8 @@ async function buildBootstrapPayload(db: DbAdapter, scan?: WorkspaceScanResult) 
       decisions: activeScan.decisions,
       logs: activeScan.logs,
       inbox: activeScan.inbox,
+      skillTriggersAvailable: activeScan.skillTriggersAvailable,
+      aeoReady: activeScan.aeoReady,
       lastSyncedAt: activeScan.lastSyncedAt,
     },
   };
@@ -306,17 +308,50 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
       return { ok: false, output: 'Python runtime not found on PATH' };
     };
 
-    const [docs, manifest] = await Promise.all([
+    const [docs, manifest, aeo] = await Promise.all([
       runScript('scripts/check_docs.py'),
       runScript('scripts/manifest.py', ['--check']),
+      fs.existsSync(path.join(root, 'scripts', 'check_aeo.py'))
+        ? runScript('scripts/check_aeo.py', ['--check'])
+        : Promise.resolve({ ok: true, output: 'check_aeo.py not present (skipped)' }),
     ]);
     return {
       docsOk: docs.ok,
       manifestOk: manifest.ok,
+      aeoOk: aeo.ok,
       docsOutput: docs.output,
       manifestOutput: manifest.output,
+      aeoOutput: aeo.output,
       checkedAt: new Date().toISOString(),
     };
+  });
+
+  app.get('/api/v1/workspace/skills', async (req, reply) => {
+    const execFileAsync = promisify(execFile);
+    const q = (req.query ?? {}) as { command?: string; team?: string; track?: string; fde?: string };
+    const settings = await getSettings(db);
+    const root = resolveWorkspaceRoot(settings.workspaceRoot);
+    const resolverPath = path.join(root, 'scripts', 'resolve_skills.py');
+    if (!fs.existsSync(resolverPath)) {
+      return reply.code(404).send({ error: 'scripts/resolve_skills.py not found in workspace' });
+    }
+    const args = [resolverPath, '--json'];
+    if (q.command?.trim()) args.push('--command', q.command.trim());
+    if (q.team?.trim()) args.push('--team', q.team.trim());
+    if (q.track?.trim()) args.push('--track', q.track.trim().toUpperCase());
+    if (q.fde === '1' || q.fde === 'true') args.push('--fde');
+
+    for (const py of ['python', 'python3']) {
+      try {
+        const { stdout } = await execFileAsync(py, args, { cwd: root, timeout: 10000 });
+        return JSON.parse(stdout);
+      } catch (err: unknown) {
+        const e = err as { code?: string | number; stderr?: string; message?: string };
+        if (e.code === 'ENOENT') continue;
+        return reply.code(500).send({ error: e.stderr || e.message || 'Skill resolution failed' });
+      }
+    }
+    return reply.code(500).send({ error: 'Python runtime not found on PATH' });
   });
 
   app.post('/api/v1/workspace/reset', async () => {
@@ -603,10 +638,12 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
             ? `Modified (${scan.gitDirtyCount}): ${scan.gitDirtyFiles.slice(0, 6).join(', ')}`
             : `Branch ${scan.gitBranch} is clean.`;
       } else if (cmd === '/commands') {
+        const wfCount = scan.commands.filter((c) => c.category === 'workflow').length;
+        const tmCount = scan.commands.filter((c) => c.category === 'team').length;
         replyText =
           scan.commands.length > 0
-            ? `Available SDD-Vibe commands (${scan.commands.length}): ${scan.commands.slice(0, 8).map((c) => c.command).join(', ')}`
-            : 'No .agents/commands/*.md found.';
+            ? `Available SDD-Vibe commands (${scan.commands.length}: ${wfCount} workflow + ${tmCount} team): ${scan.commands.slice(0, 10).map((c) => c.command).join(', ')}`
+            : 'No .agents/commands/*-ca-agent.md found.';
       } else if (cmd === '/sync') {
         await syncWorkspaceToDb(db, settings.workspaceRoot);
         replyText = `Synced ${scan.projectName} (${scan.features.length} specs, ${scan.recentCommits.length} commits).`;

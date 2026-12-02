@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SDD-Vibe — 1-in-2 Single Workflow Framework &amp; Blueprint Collections</title>
+    <meta
+      name="description"
+      content="SDD-Vibe is a zero-dependency, MIT-licensed 1-in-2 Single Workflow framework combining Vibe-Coding frontend-first sensory demos with Spec-Driven Development (SDD) and Red-Green-Refactor TDD for AI coding agents."
+    />
+    <link rel="canonical" href="https://chandanay-24.github.io/Agentic-Development-ChandanAY/" />
+    <link rel="alternate" type="text/markdown" title="llms.txt" href="llms.txt" />
+    <link rel="alternate" type="text/markdown" title="llms-full.txt" href="llms-full.txt" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="SDD-Vibe — 1-in-2 Single Workflow Framework" />
+    <meta
+      property="og:description"
+      content="Zero-dependency engineering framework unifying Vibe-Coding UI demos with SDD + TDD, 18+ collision-free slash commands, and a 14-team agentic ecosystem."
+    />
+    <meta property="og:url" content="https://chandanay-24.github.io/Agentic-Development-ChandanAY/" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "SDD-Vibe Framework",
+            "alternateName": "1-in-2 Single Workflow Framework",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Windows, macOS, Linux",
+            "softwareVersion": "2.1.0",
+            "license": "https://opensource.org/licenses/MIT",
+            "url": "https://chandanay-24.github.io/Agentic-Development-ChandanAY/",
+            "codeRepository": "https://github.com/ChandanAY-24/Agentic-Development-ChandanAY",
+            "author": {
+              "@type": "Person",
+              "name": "Chandan Adhikary"
+            },
+            "description": "Unified 1-in-2 Single Workflow framework combining frontend-first Vibe-Coding sensory demos with formal Spec-Driven Development (SDD) and Red-Green-Refactor TDD for autonomous AI coding agents.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "CollectionPage",
+            "name": "SDD-Vibe Complete Blueprint Collections",
+            "url": "https://chandanay-24.github.io/Agentic-Development-ChandanAY/#collections",
+            "description": "Self-contained, zero-dependency blueprint collections including SDD-Vibe-Framework, 18+ collision-free slash commands, 14-team agentic ecosystem, Mission Control Dashboard, 3D SVG diagrams, and AEO starter templates."
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is SDD-Vibe and how does the 1-in-2 Single Workflow work?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "SDD-Vibe combines Vibe-Coding (Stage A: architecture discovery and frontend-first sensory demo on port 3000) with Spec-Driven Development and TDD (Stage B: locked APPROVED specs in docs/features/, Red-Green-Refactor tests, SAST, and release gates) in one unified pipeline."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does SDD-Vibe require external npm or pip dependencies?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The core SDD-Vibe-Framework requires zero external npm or pip packages, using only Python 3.9+ standard library and Node.js 18 or higher."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does the live Mission Control Dashboard and diagram preview match the source code?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Both the port 4200 Mission Control Dashboard and the interactive SVG diagram gallery are built directly from the open-source files in the repository with full source-to-preview parity."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What license and usage rights apply?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "SDD-Vibe is distributed under the MIT License. Projects instantiated from SDD-Vibe-Framework retain full sovereignty to choose any license for unlimited personal or commercial applications."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+
+    <style>
+      :root {
+        --bg: #070b14;
+        --surface: #0f172a;
+        --surface-2: #111c33;
+        --border: #1e293b;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #38bdf8;
+        --accent-2: #a855f7;
+        --green: #34d399;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.08), transparent 40%),
+          radial-gradient(circle at top left, rgba(168, 85, 247, 0.08), transparent 35%), var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      .container {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(12px);
+        background: rgba(7, 11, 20, 0.85);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.9rem 0;
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: #fff;
+        letter-spacing: -0.02em;
+      }
+      .nav-links {
+        display: flex;
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        font-size: 0.92rem;
+      }
+      .nav-links a {
+        color: var(--muted);
+      }
+      .nav-links a:hover {
+        color: #fff;
+        text-decoration: none;
+      }
+      .hero {
+        padding: 4rem 0 2.5rem;
+      }
+      .badge {
+        display: inline-block;
+        padding: 0.25rem 0.7rem;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        background: rgba(56, 189, 248, 0.12);
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        color: var(--accent);
+        margin-bottom: 1rem;
+      }
+      h1 {
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.15;
+        margin: 0 0 1rem;
+        letter-spacing: -0.03em;
+      }
+      .lead {
+        font-size: 1.1rem;
+        color: var(--muted);
+        max-width: 760px;
+        margin: 0 0 1.5rem;
+      }
+      .cta-row {
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.75rem;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.65rem 1.1rem;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.92rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: #fff;
+      }
+      .btn.primary {
+        background: linear-gradient(135deg, #0284c7, #7c3aed);
+        border-color: transparent;
+      }
+      .btn:hover {
+        text-decoration: none;
+        filter: brightness(1.08);
+      }
+      .cmd-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0.85rem 1rem;
+        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.88rem;
+        color: var(--green);
+        overflow-x: auto;
+      }
+      section {
+        padding: 2.5rem 0;
+        border-top: 1px solid var(--border);
+      }
+      h2 {
+        font-size: 1.6rem;
+        margin: 0 0 0.5rem;
+        letter-spacing: -0.02em;
+      }
+      .section-sub {
+        color: var(--muted);
+        margin: 0 0 1.5rem;
+      }
+      .filters {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-bottom: 1.25rem;
+      }
+      .filter-btn {
+        background: var(--surface);
+        color: var(--muted);
+        border: 1px solid var(--border);
+        padding: 0.4rem 0.85rem;
+        border-radius: 999px;
+        font-size: 0.84rem;
+        cursor: pointer;
+      }
+      .filter-btn.active {
+        background: rgba(56, 189, 248, 0.16);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 1rem;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 0.75rem;
+      }
+      .card h3 {
+        margin: 0;
+        font-size: 1.08rem;
+        color: #fff;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .tags {
+        display: flex;
+        gap: 0.4rem;
+        flex-wrap: wrap;
+      }
+      .tag {
+        font-size: 0.75rem;
+        padding: 0.2rem 0.55rem;
+        border-radius: 6px;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        color: #cbd5e1;
+      }
+      .facts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+      }
+      .fact {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 1rem;
+      }
+      .fact strong {
+        display: block;
+        color: #fff;
+        margin-bottom: 0.25rem;
+      }
+      details {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 0.95rem 1.1rem;
+        margin-bottom: 0.75rem;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: #fff;
+      }
+      details p {
+        margin: 0.7rem 0 0;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 2rem 0 3rem;
+        color: var(--muted);
+        font-size: 0.88rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container nav">
+        <span class="brand">SDD-Vibe · 1-in-2 Framework</span>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#collections">Collections</a>
+          <a href="#facts">Guarantees</a>
+          <a href="#faq">FAQ</a>
+          <a href="diagrams/gallery.html">3D Diagrams</a>
+          <a href="llms.txt">llms.txt</a>
+          <a href="llms-full.txt">llms-full.txt</a>
+          <a href="https://github.com/ChandanAY-24/Agentic-Development-ChandanAY">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero" style="border-top: none">
+        <span class="badge">v2.1.0 · MIT License · Zero External Dependencies</span>
+        <h1>Unified Vibe-Coding + Spec-Driven Development for AI Agents</h1>
+        <p class="lead">
+          <strong>SDD-Vibe</strong> is an open-source 1-in-2 engineering blueprint combining rapid
+          frontend-first sensory demos (Stage A) with locked feature specs, Red-Green-Refactor TDD,
+          and security/release gates (Stage B).
+        </p>
+        <div class="cta-row">
+          <a
+            class="btn primary"
+            href="https://github.com/ChandanAY-24/Agentic-Development-ChandanAY"
+          >
+            Browse Complete Source Code
+          </a>
+          <a class="btn" href="llms.txt">Read llms.txt</a>
+          <a class="btn" href="diagrams/gallery.html">Open 3D Diagram Gallery</a>
+        </div>
+        <div class="cmd-box" aria-label="Quick start command">
+          python SDD-Vibe-Framework/scripts/init_project.py --ides all &amp;&amp; node SDD-Vibe-Framework/scripts/run_dashboard.js
+        </div>
+      </section>
+
+      <section id="collections">
+        <h2>Complete Blueprint Collections</h2>
+        <p class="section-sub">
+          Modular, self-contained source collections ready to copy into any Solo or Team repository.
+        </p>
+        <div class="filters" role="group" aria-label="Filter collections">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="workflow">Workflow</button>
+          <button class="filter-btn" data-filter="agents">Agents &amp; Skills</button>
+          <button class="filter-btn" data-filter="tooling">Tooling &amp; UI</button>
+          <button class="filter-btn" data-filter="aeo">AEO &amp; Docs</button>
+        </div>
+
+        <div class="grid">
+          <article class="card" data-category="workflow">
+            <div>
+              <h3>Core 1-in-2 Starter Blueprint</h3>
+              <p>
+                Complete <code>SDD-Vibe-Framework/</code> template with living specs,
+                <code>logs/</code> governance, hooks, and CI validation scripts.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">Python 3.9+ stdlib</span>
+              <span class="tag">Node.js &ge; 18</span>
+              <span class="tag">Zero Deps</span>
+            </div>
+          </article>
+
+          <article class="card" data-category="agents">
+            <div>
+              <h3>18+ Collision-Free Slash Commands</h3>
+              <p>
+                Cross-IDE <code>*-ca-agent</code> workflow contracts synced across Claude Code,
+                Cursor, Windsurf, Antigravity, Codex, OpenCode, and VS Code.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">.agents/commands/</span>
+              <span class="tag">8+ IDEs</span>
+            </div>
+          </article>
+
+          <article class="card" data-category="agents">
+            <div>
+              <h3>14-Team Agentic Ecosystem</h3>
+              <p>
+                Four coordinated groups covering Kanban, HLD/LLD Architecture, UI/UX, Dev/TDD, QA,
+                SAST Security, Docs, and AEO/GEO via <code>/team-ecosystem-ca-agent</code>.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">14 Teams</span>
+              <span class="tag">Steps 0–9</span>
+            </div>
+          </article>
+
+          <article class="card" data-category="tooling">
+            <div>
+              <h3>Mission Control Dashboard (:4200)</h3>
+              <p>
+                Local-first team workspace, Kanban board, agent inbox, and token telemetry UI built
+                with React, TypeScript, Vite, and Tailwind CSS.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">React + Vite</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">Port 4200</span>
+            </div>
+          </article>
+
+          <article class="card" data-category="aeo">
+            <div>
+              <h3>3D &amp; Workflow SVG Diagram Pack</h3>
+              <p>
+                19 crisp architecture, pipeline, and security SVGs rendered in an interactive local
+                and web gallery.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">19 SVGs</span>
+              <span class="tag">diagrams/gallery.html</span>
+            </div>
+          </article>
+
+          <article class="card" data-category="aeo">
+            <div>
+              <h3>AEO &amp; AI-Discoverability Kit</h3>
+              <p>
+                Starter <code>llms.txt</code>, <code>robots.txt</code>, <code>sitemap.xml</code>,
+                <code>Schema.org</code> JSON-LD templates, and <code>check_aeo.py</code> validator.
+              </p>
+            </div>
+            <div class="tags">
+              <span class="tag">llmstxt.org</span>
+              <span class="tag">JSON-LD</span>
+              <span class="tag">check_aeo.py</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="facts">
+        <h2>Citation-Ready Guarantees</h2>
+        <div class="facts">
+          <div class="fact">
+            <strong>Zero External Dependencies</strong>
+            Core scripts use Python 3.9+ stdlib and Node.js &ge; 18 with empty <code>devDependencies</code>.
+          </div>
+          <div class="fact">
+            <strong>Source-to-Preview Parity</strong>
+            Every diagram and Mission Control UI view is generated directly from repository source.
+          </div>
+          <div class="fact">
+            <strong>MIT License Sovereignty</strong>
+            Free for unlimited personal and commercial projects with no vendor lock-in.
+          </div>
+          <div class="fact">
+            <strong>Agent-Native Discovery</strong>
+            Machine-readable <code>llms.txt</code>, <code>llms-full.txt</code>, and JSON-LD at root.
+          </div>
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <details open>
+          <summary>What is SDD-Vibe and how does the 1-in-2 Single Workflow work?</summary>
+          <p>
+            SDD-Vibe combines Vibe-Coding (Stage A: architecture discovery and frontend-first sensory
+            demo on port 3000) with Spec-Driven Development and TDD (Stage B: locked APPROVED specs
+            in <code>docs/features/</code>, Red-Green-Refactor tests, SAST, and release gates) in
+            one unified pipeline.
+          </p>
+        </details>
+        <details>
+          <summary>Does SDD-Vibe require external npm or pip dependencies?</summary>
+          <p>
+            No. The core <code>SDD-Vibe-Framework/</code> requires zero external npm or pip
+            packages, using only Python 3.9+ standard library and Node.js 18 or higher.
+          </p>
+        </details>
+        <details>
+          <summary>Does the live Mission Control Dashboard and diagram preview match the source code?</summary>
+          <p>
+            Yes. Both the port 4200 Mission Control Dashboard and the interactive SVG diagram gallery
+            are built directly from the open-source files in the repository with full
+            source-to-preview parity.
+          </p>
+        </details>
+        <details>
+          <summary>What license and usage rights apply?</summary>
+          <p>
+            SDD-Vibe is distributed under the MIT License. Projects instantiated from
+            <code>SDD-Vibe-Framework/</code> retain full sovereignty to choose any license for
+            unlimited personal or commercial applications.
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        Maintained by Chandan Adhikary · MIT License ·
+        <a href="llms.txt">llms.txt</a> · <a href="llms-full.txt">llms-full.txt</a> ·
+        <a href="sitemap.xml">sitemap.xml</a> · <a href="robots.txt">robots.txt</a>
+      </div>
+    </footer>
+
+    <script>
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.card');
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          const filter = btn.dataset.filter;
+          cards.forEach((card) => {
+            card.style.display =
+              filter === 'all' || card.dataset.category === filter ? 'flex' : 'none';
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

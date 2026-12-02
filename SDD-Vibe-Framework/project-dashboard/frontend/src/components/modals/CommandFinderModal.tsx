@@ -133,7 +133,7 @@ export const CommandFinderModal: React.FC<CommandFinderModalProps> = ({ open, on
       }
     });
 
-    return items.slice(0, 12);
+    return items.slice(0, 24);
   }, [query, snapshot, navigate, onClose]);
 
   if (!open) return null;

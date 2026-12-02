@@ -25,6 +25,7 @@ export interface WorkspaceCommand {
   command: string;
   fileName: string;
   description: string;
+  category: 'workflow' | 'team';
 }
 
 export interface WorkspaceDecision {
@@ -81,6 +82,8 @@ export interface WorkspaceScanResult {
   inbox: DashboardInboxItem[];
   frameworkVersion: string;
   hasProjectDashboard: boolean;
+  skillTriggersAvailable: boolean;
+  aeoReady: boolean;
   lastSyncedAt: string;
 }
 
@@ -313,7 +316,7 @@ function parseCommands(root: string): WorkspaceCommand[] {
   if (!fs.existsSync(dir)) return [];
   const files = fs
     .readdirSync(dir)
-    .filter((f) => f.endsWith('.md'))
+    .filter((f) => f.endsWith('-ca-agent.md'))
     .sort();
   return files.map((fileName) => {
     const raw = safeReadText(path.join(dir, fileName)) ?? '';
@@ -324,10 +327,12 @@ function parseCommands(root: string): WorkspaceCommand[] {
         .find((l) => l.trim() && !l.startsWith('#') && !l.startsWith('---'))
         ?.trim() ??
       'SDD-Vibe workflow command';
+    const category: 'workflow' | 'team' = /^team-\d+-ca-agent\.md$/i.test(fileName) ? 'team' : 'workflow';
     return {
       command: `/${fileName.replace(/\.md$/, '')}`,
       fileName,
       description: descMatch.replace(/^["']|["']$/g, '').slice(0, 120),
+      category,
     };
   });
 }
@@ -449,6 +454,12 @@ export function scanWorkspace(explicitRoot?: string): WorkspaceScanResult {
     progress = 25;
   }
 
+  const skillTriggersAvailable = fs.existsSync(path.join(workspaceRoot, '.agents', 'skills', 'skill-triggers.json'));
+  const aeoReady =
+    fs.existsSync(path.join(workspaceRoot, 'llms.txt')) ||
+    fs.existsSync(path.join(workspaceRoot, '..', 'llms.txt')) ||
+    fs.existsSync(path.join(workspaceRoot, '.agents', 'templates', 'aeo'));
+
   return {
     workspaceRoot,
     projectName,
@@ -470,6 +481,8 @@ export function scanWorkspace(explicitRoot?: string): WorkspaceScanResult {
     inbox,
     frameworkVersion: manifest?.version ?? pkg?.version ?? '2.1.0',
     hasProjectDashboard: fs.existsSync(path.join(workspaceRoot, 'project-dashboard')),
+    skillTriggersAvailable,
+    aeoReady,
     lastSyncedAt: new Date().toISOString(),
   };
 }

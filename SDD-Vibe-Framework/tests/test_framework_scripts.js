@@ -83,11 +83,11 @@ const PYTHON = resolvePython();
   assert.deepEqual(parsed.missing, []);
 }
 
-// 6. All 18 collision-free *-ca-agent.md commands exist
+// 6. All 32 collision-free *-ca-agent.md commands exist (18 workflow + 14 direct team commands)
 {
   const cmdsDir = path.join(ROOT, '.agents', 'commands');
   const cmds = fs.readdirSync(cmdsDir).filter((f) => f.endsWith('-ca-agent.md'));
-  assert.equal(cmds.length, 18, `Expected 18 *-ca-agent.md commands, found ${cmds.length}`);
+  assert.equal(cmds.length, 32, `Expected 32 *-ca-agent.md commands, found ${cmds.length}`);
 }
 
 // 7. log_telemetry.py auto-adjusts effort/tier by command and skips empty events
@@ -118,6 +118,83 @@ const PYTHON = resolvePython();
     { cwd: ROOT, encoding: 'utf8' }
   );
   assert.match(skipOut, /Skipped empty telemetry event/);
+}
+
+// 8. check_aeo.py --check passes and validates templates + repo AEO artifacts
+{
+  const aeoOut = execFileSync(
+    PYTHON,
+    [path.join(ROOT, 'scripts', 'check_aeo.py'), '--check'],
+    { cwd: ROOT, encoding: 'utf8' }
+  );
+  assert.match(aeoOut, /check_aeo: OK - 0 error\(s\)/);
+}
+
+// 9. resolve_skills.py triggers the exact right skills per command/track/overlay/file
+{
+  const tddOut = execFileSync(
+    PYTHON,
+    [path.join(ROOT, 'scripts', 'resolve_skills.py'), '--command', '/tdd-ca-agent', '--track', 'SDLC', '--json'],
+    { cwd: ROOT, encoding: 'utf8' }
+  );
+  const tddJson = JSON.parse(tddOut);
+  const tddActive = tddJson.active.map((s) => s.name);
+  assert.ok(tddActive.includes('tdd-enforcer'), 'Expected tdd-enforcer active for /tdd-ca-agent');
+  assert.ok(tddActive.includes('spec-validator'), 'Expected spec-validator active for /tdd-ca-agent');
+  assert.ok(!tddActive.includes('adlc-evals'), 'adlc-evals must stay dormant on SDLC');
+  assert.ok(!tddActive.includes('fde-engagement'), 'fde-engagement must stay dormant without --fde');
+
+  const adlcOut = execFileSync(
+    PYTHON,
+    [path.join(ROOT, 'scripts', 'resolve_skills.py'), '--command', '/testing-ca-agent', '--track', 'ADLC', '--json'],
+    { cwd: ROOT, encoding: 'utf8' }
+  );
+  const adlcActive = JSON.parse(adlcOut).active.map((s) => s.name);
+  assert.ok(adlcActive.includes('adlc-evals'), 'Expected adlc-evals active on ADLC /testing-ca-agent');
+
+  const fdeOut = execFileSync(
+    PYTHON,
+    [path.join(ROOT, 'scripts', 'resolve_skills.py'), '--command', '/handoff-ca-agent', '--fde', '--json'],
+    { cwd: ROOT, encoding: 'utf8' }
+  );
+  const fdeActive = JSON.parse(fdeOut).active.map((s) => s.name);
+  assert.ok(fdeActive.includes('fde-engagement'), 'Expected fde-engagement active when --fde is set');
+
+  const fileOut = execFileSync(
+    PYTHON,
+    [path.join(ROOT, 'scripts', 'resolve_skills.py'), '--file', 'docs/features/001-auth.md', '--json'],
+    { cwd: ROOT, encoding: 'utf8' }
+  );
+  const fileActive = JSON.parse(fileOut).active.map((s) => s.name);
+  assert.ok(fileActive.includes('spec-validator'), 'Expected spec-validator active for docs/features/*');
+
+  const teamOut = execFileSync(
+    PYTHON,
+    [path.join(ROOT, 'scripts', 'resolve_skills.py'), '--team', 'team-6', '--json'],
+    { cwd: ROOT, encoding: 'utf8' }
+  );
+  const teamJson = JSON.parse(teamOut);
+  assert.equal(teamJson.team_context.team_id, 'team-6');
+  assert.ok(teamJson.best_git_refs.length >= 1, 'Expected best_git_refs for team-6');
+  assert.match(teamJson.best_git_refs[0].url, /^https:\/\/github\.com\//);
+  const teamActive = teamJson.active.map((s) => s.name);
+  assert.ok(teamActive.includes('security-auditor'), 'Expected security-auditor active for team-6');
+  assert.ok(teamActive.includes('agentic-team-ecosystem'), 'Expected agentic-team-ecosystem active for --team');
+}
+
+// 10. post_edit_check.py emits non-blocking skill-trigger advisory and exits 0
+{
+  const res = require('node:child_process').spawnSync(
+    PYTHON,
+    [path.join(ROOT, 'scripts', 'hooks', 'post_edit_check.py')],
+    {
+      cwd: ROOT,
+      input: JSON.stringify({ Path: 'docs/apis.md' }),
+      encoding: 'utf8',
+    }
+  );
+  assert.equal(res.status, 0, `post_edit_check.py should exit 0, stderr: ${res.stderr}`);
+  assert.match(res.stderr, /\[skill-trigger\] Advisory.*api-contract-review/);
 }
 
 console.log('test_framework_scripts: all assertions passed');

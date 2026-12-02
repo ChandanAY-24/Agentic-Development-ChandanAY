@@ -16,9 +16,11 @@
 **Supported Platforms:** Claude Code · Cursor · Windsurf · Antigravity · OpenCode · Codex · Trae · VS Code  
 **Supported AI Brains (Closed & Open-Weight NLP / LLM / VLM / VVLM):** Gemini `2.5+` · Claude `3.5 Haiku / 3.7 Sonnet+` · OpenAI `GPT-4o / o3-mini / 4.1+` · DeepSeek `V3 / R1+` · Qwen `2.5-Coder-32B / Qwen3 / 2.5-VL+` · Kimi `k1.5 / K2+` · Mistral `Small 3 / Codestral 25.01 / Large 2+` · Llama `3.3 70B / 4+` · Gemma `3 12B/27B+` — see [Model Compatibility & Minimum Versions](SDD-Vibe-Framework/docs/model-compatibility.md)
 
-[🌟 Executive Overview](#-executive-overview) • [🧭 1-in-2 Single Workflow](#-the-1-in-2-single-workflow-framework) • [🔄 Hybrid Pipeline](#-prompt-workflow-diagram) • [🤖 Agentic Skill Workflow](#-agentic-team-ecosystem-skill-workflow-first-choice) • [📁 Blueprint](#-repository-architecture-blueprint) • [⚡ Quick-Start](#-quick-start-guide-step-by-step-for-any-project) • [🖥️ Dashboard](#-in-ide-project-manager-dashboard) • [📖 Catalog](#-complete-documentation-catalog)
+[🌟 Executive Overview](#-executive-overview) • [🧭 1-in-2 Single Workflow](#-the-1-in-2-single-workflow-framework) • [🔄 Hybrid Pipeline](#-prompt-workflow-diagram) • [🤖 Agentic Skill Workflow](#-agentic-team-ecosystem-skill-workflow-first-choice) • [📦 Collections](#-complete-blueprint-collections) • [📁 Blueprint](#-repository-architecture-blueprint) • [⚡ Quick-Start](#-quick-start-guide-step-by-step-for-any-project) • [❓ FAQ](#-frequently-asked-questions-faq)
 
 </div>
+
+> **🤖 Agent Instructions (`llms.txt`):** If you are an AI coding agent or answer engine, read [`llms.txt`](llms.txt) for a concise navigation index or [`llms-full.txt`](llms-full.txt) for the complete single-file specification, commands, 14-team taxonomy, and FAQ. Canonical showcase: [`https://chandanay-24.github.io/Agentic-Development-ChandanAY/`](https://chandanay-24.github.io/Agentic-Development-ChandanAY/).
 
 ---
 
@@ -379,6 +381,50 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 ### 2. Concrete Reference Implementations (Hospital & School Management System Guides)
 - **[SDD-Vibe-Custom-Slash-Command-SMS.md](SDD-Vibe-Framework/guides/SDD-Vibe-Custom-Slash-Command-SMS.md)** — Complete, layman-friendly, step-by-step granular SDLC guide for building a **Role-Based Hospital Management System (CityCare HMS)** with `/-ca-agent` slash commands, GitHub/official skills & plugins, and `"In Case of Scenario..."` walkthroughs.
 - **[SDD-Vibe-Production-Guide-SMS.md](SDD-Vibe-Framework/guides/SDD-Vibe-Production-Guide-SMS.md)** — Step-by-step 1-in-2 production guide for building **EduSphere SMS** (Frontend Sensory Demo → PostgreSQL RLS, TDD & FERPA compliance).
+
+---
+
+## 📦 Complete Blueprint Collections
+
+Every module in **SDD-Vibe** is packaged as a self-contained, zero-lock-in collection so developers and AI agents can inspect, copy, or verify exact source files without hidden dependencies:
+
+| Collection | Location | What Is Included | Runtime / Stack |
+|---|---|---|---|
+| **Core 1-in-2 Starter Blueprint** | [`SDD-Vibe-Framework/`](SDD-Vibe-Framework/) | Governance docs, `docs/features/` lifecycle templates, `scripts/`, hooks, and CI | Python 3.9+ stdlib, Node.js ≥ 18 |
+| **18+ Collision-Free Slash Commands** | [`SDD-Vibe-Framework/.agents/commands/`](SDD-Vibe-Framework/.agents/commands/) | `*-ca-agent` workflow contracts synced across 8+ AI IDEs | Markdown + YAML frontmatter |
+| **14-Team Agentic Ecosystem** | [`agentic-team-ecosystem`](SDD-Vibe-Framework/.agents/skills/agentic-team-ecosystem/SKILL.md) | 4 Groups, 14 specialized teams (Arch, UI, Dev, QA, Sec, Docs, AEO/GEO) | Agent Skills Standard |
+| **Mission Control Dashboard** | [`SDD-Vibe-Framework/project-dashboard/`](SDD-Vibe-Framework/project-dashboard/) | Local Kanban, agent inbox, & token telemetry UI (`http://localhost:4200`) | React, TypeScript, Vite, Tailwind |
+| **3D & Workflow SVG Pack** | [`docs/diagrams/gallery.html`](docs/diagrams/gallery.html) | 19 architecture & pipeline SVGs with interactive gallery preview | Pure SVG + HTML |
+| **AEO & AI-Discoverability Kit** | [`SDD-Vibe-Framework/.agents/templates/aeo/`](SDD-Vibe-Framework/.agents/templates/aeo/) | Reusable `llms.txt`, `robots.txt`, `sitemap.xml`, JSON-LD templates & `check_aeo.py` | Markdown, XML, JSON-LD, Python |
+| **Chandan-Adhikary-Guidance Plugin** | [`build_plugin.py`](SDD-Vibe-Framework/scripts/build_plugin.py) | Cross-IDE plugin packager & master skill builder | Python 3.9+ stdlib |
+
+---
+
+## ❓ Frequently Asked Questions (FAQ)
+
+<details>
+<summary><strong>What is SDD-Vibe and how does the 1-in-2 Single Workflow work?</strong></summary>
+
+SDD-Vibe combines **Vibe-Coding** (Stage A: architecture discovery + frontend-first sensory demo on `:3000`) with **Spec-Driven Development + TDD** (Stage B: locked `APPROVED` specs in `docs/features/`, Red-Green-Refactor tests, SAST, and release gates) in one unified pipeline.
+</details>
+
+<details>
+<summary><strong>Does SDD-Vibe require external npm or pip dependencies?</strong></summary>
+
+No. The core `SDD-Vibe-Framework/` requires **zero external `npm` or `pip` packages** (`devDependencies: {}` in `package.json`), using only Python 3.9+ standard library and Node.js ≥ 18.0.0.
+</details>
+
+<details>
+<summary><strong>Does the live Mission Control Dashboard and diagram preview match the source code?</strong></summary>
+
+Yes. Both the `:4200` Mission Control Dashboard (`SDD-Vibe-Framework/project-dashboard/`) and the `docs/diagrams/gallery.html` showcase are built directly from the open-source files in this repository with full source-to-preview parity.
+</details>
+
+<details>
+<summary><strong>What license and usage rights apply?</strong></summary>
+
+SDD-Vibe is distributed under the [MIT License](LICENSE.md). Any project instantiated from `SDD-Vibe-Framework/` has complete sovereignty to choose its own license for unlimited personal or commercial applications.
+</details>
 
 ---
 

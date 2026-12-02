@@ -24,8 +24,13 @@ argument-hint: "[file(s) or git diff range]"
 1. **MUST** read `AGENTS.md` and the relevant `docs/` source of truth.
 2. **MUST** inspect existing artifacts and identify missing approvals or conflicts.
 3. **MUST** perform only the approved operation: Review for scope fidelity, architecture, tests, privacy, security, accessibility and maintainability.
+   - **Skill Trigger:** Invoke `code-reviewer` (`.agents/skills/code-reviewer/SKILL.md`), and conditionally trigger `architecture-review` (`.agents/skills/architecture-review/SKILL.md`), `api-contract-review` (`.agents/skills/api-contract-review/SKILL.md`), and `database-migration-review` (`.agents/skills/database-migration-review/SKILL.md`) matching changed files.
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.
+
+## Ecosystem Team Mapping (Optional JIT)
+- **Step & Team:** `Step 6c` → **Team 7** (`/team-7-ca-agent`) | **Playbook:** `.agents/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md`
+- **Best Git Reference (Rank #1):** [`alibaba/open-code-review`](https://github.com/alibaba/open-code-review) (`Tier 2`)
 
 ## Stop conditions
 

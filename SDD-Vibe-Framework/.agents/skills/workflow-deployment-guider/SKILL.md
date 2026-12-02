@@ -35,11 +35,12 @@ description: "First-to-last Suggestion & Deployment Guidance Agent across Resear
 - **Build, Test & Problem-Solving (Phase 3):** Suggest missing edge cases, root-cause fixes for failing TDD / `adlc-evals` / runtime errors (`debugging-analyst` + `docs/error-tracker.md`), and least-privilege/secret fixes.
 
 ### 3. Single-Voice Ranked Suggestion Card (Zero Spam for Teams)
-When multiple sub-agents or teams produce findings, synthesize them into **one** concise card:
+When multiple sub-agents or teams produce findings, synthesize them into **one** concise card (always including the **Rank #1 Best-Stars GitHub Reference** from `07-curated-external-skills-registry.md` / `resolve_skills.py`):
 ```markdown
 ### 🧭 Guider Suggestion Card ([Phase / Step] — [Track: SDLC|ADLC|HYBRID])
 - **Intent Alignment:** [Aligned with DEVELOPER-INTENT-BRIEF | ⚠️ Drift detected: <detail>]
 - **Top Pain Point / Risk Here:** [Exact bottleneck or problem being solved]
+- **Best Git Reference (Rank #1 Stars Holder):** [`<org/repo>`](https://github.com/<org>/<repo>) `[Tier 1/2/3]` — *[Why it is the highest-starred/official reference for this step]*
 - **Options (Max 3):**
   1. **(Recommended)** [Option A] — *Pros / Cons / Why it fits your intent*
   2. [Option B] — *Trade-off*

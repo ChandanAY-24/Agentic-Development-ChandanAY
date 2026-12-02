@@ -25,8 +25,13 @@ argument-hint: "[FEAT-### version and task summary]"
 1. **MUST** read `AGENTS.md` and the relevant `docs/` source of truth.
 2. **MUST** inspect existing artifacts and identify missing approvals or conflicts.
 3. **MUST** perform only the approved operation: Create a task linked to an approved spec version with clear file ownership, tests and Definition of Done.
+   - **Skill Trigger:** Invoke `task-planner` (`.agents/skills/task-planner/SKILL.md`) and `spec-validator` (`.agents/skills/spec-validator/SKILL.md`).
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.
+
+## Ecosystem Team Mapping (Optional JIT)
+- **Step & Team:** `Step 4` → **Team 1** (`/team-1-ca-agent`) | **Playbook:** `.agents/skills/agentic-team-ecosystem/references/06-kanban-gsheet-and-token-ops.md`
+- **Best Git Reference (Rank #1):** [`paperclipai/paperclip`](https://github.com/paperclipai/paperclip) (`Tier 2`)
 
 ## Stop conditions
 

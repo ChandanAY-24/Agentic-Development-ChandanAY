@@ -1,0 +1,600 @@
+{
+  "schema_version": "1.0.0",
+  "phases": [
+    "phase-0-intake",
+    "phase-1-plan",
+    "phase-2-frontend-demo",
+    "phase-3-spec-lock-tdd",
+    "phase-4-audit-ship"
+  ],
+  "skills": {
+    "requirements-analysis": {
+      "mode": "mode-1-auto",
+      "priority": 10,
+      "phases": ["phase-0-intake", "phase-1-plan"],
+      "commands": ["/plan-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "file_globs": ["docs/product.md", "docs/domains/*.md"],
+      "why_now": "Eliminate critical ambiguities and verify domain constraints before planning or coding."
+    },
+    "workflow-deployment-guider": {
+      "mode": "mode-1-auto",
+      "priority": 15,
+      "phases": ["phase-0-intake", "phase-1-plan", "phase-2-frontend-demo", "phase-4-audit-ship"],
+      "commands": ["/activate-ca-agent", "/plan-ca-agent", "/release-check-ca-agent", "/team-ecosystem-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "file_globs": ["docs/phases.md", "docs/deployment.md"],
+      "why_now": "Maintain single-voice intent alignment, ranked trade-offs, and deployment pre-flight guidance."
+    },
+    "prd-writer": {
+      "mode": "mode-1-auto",
+      "priority": 20,
+      "phases": ["phase-1-plan"],
+      "commands": ["/plan-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "file_globs": ["docs/prd.md"],
+      "why_now": "Derive measurable REQ-### and NFR-### requirements from approved product boundaries."
+    },
+    "architecture-review": {
+      "mode": "mode-1-auto",
+      "priority": 25,
+      "phases": ["phase-1-plan", "phase-3-spec-lock-tdd"],
+      "commands": ["/plan-ca-agent", "/review-ca-agent", "/change-request-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "file_globs": ["docs/system-architecture.md", "docs/adr/*.md"],
+      "why_now": "Verify HLD/LLD service boundaries, data consistency, and ADR conformance."
+    },
+    "task-planner": {
+      "mode": "mode-1-auto",
+      "priority": 30,
+      "phases": ["phase-1-plan", "phase-3-spec-lock-tdd"],
+      "commands": ["/plan-ca-agent", "/task-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "file_globs": ["docs/task.md"],
+      "why_now": "Break down approved scope into atomic, dependency-ordered tasks."
+    },
+    "spec-validator": {
+      "mode": "mode-1-auto",
+      "priority": 35,
+      "phases": ["phase-1-plan", "phase-3-spec-lock-tdd", "phase-4-audit-ship"],
+      "commands": ["/plan-ca-agent", "/tdd-ca-agent", "/task-ca-agent", "/spec-check-ca-agent", "/verify-ca-agent", "/change-request-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "file_globs": ["docs/features/*.md", "docs/features/*/*.md", "docs/spec.md"],
+      "why_now": "Enforce NNN- naming, lifecycle status, Given/When/Then ACs, and AC-to-TEST traceability."
+    },
+    "ui-fidelity-review": {
+      "mode": "mode-1-auto",
+      "priority": 40,
+      "phases": ["phase-2-frontend-demo", "phase-3-spec-lock-tdd"],
+      "commands": ["/run-ca-agent", "/implement-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "file_globs": ["docs/design.md", "*.tsx", "*.jsx", "*.css", "*.scss", "*.html"],
+      "why_now": "Verify Stage A sensory UI layout, responsiveness, and design system fidelity."
+    },
+    "accessibility-auditor": {
+      "mode": "mode-1-auto",
+      "priority": 45,
+      "phases": ["phase-2-frontend-demo", "phase-4-audit-ship"],
+      "commands": ["/run-ca-agent", "/verify-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "file_globs": ["docs/accessibility.md", "*.tsx", "*.jsx", "*.html"],
+      "why_now": "Audit WCAG compliance, keyboard navigation, semantics, and contrast budgets."
+    },
+    "tdd-enforcer": {
+      "mode": "mode-1-auto",
+      "priority": 50,
+      "phases": ["phase-3-spec-lock-tdd"],
+      "commands": ["/tdd-ca-agent", "/implement-ca-agent", "/testing-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "file_globs": ["tests/*", "tests/*/*", "*.test.*", "*.spec.*"],
+      "why_now": "Enforce Red-Green-Refactor test-first discipline against approved feature specs."
+    },
+    "api-contract-review": {
+      "mode": "mode-1-auto",
+      "priority": 55,
+      "phases": ["phase-3-spec-lock-tdd", "phase-4-audit-ship"],
+      "commands": ["/implement-ca-agent", "/review-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "file_globs": ["docs/apis.md", "*openapi*", "*swagger*", "*routes*", "*controller*"],
+      "why_now": "Validate API schemas, error envelopes, versioning, and contract parity."
+    },
+    "database-migration-review": {
+      "mode": "mode-1-auto",
+      "priority": 60,
+      "phases": ["phase-3-spec-lock-tdd", "phase-4-audit-ship"],
+      "commands": ["/implement-ca-agent", "/review-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "file_globs": ["docs/database.md", "*migration*", "*schema.sql", "*schema.prisma"],
+      "why_now": "Audit schema changes, indexes, backward compatibility, and rollback safety."
+    },
+    "debugging-analyst": {
+      "mode": "mode-1-auto",
+      "priority": 65,
+      "phases": ["phase-2-frontend-demo", "phase-3-spec-lock-tdd", "phase-4-audit-ship"],
+      "commands": ["/run-ca-agent", "/errorlogs-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "file_globs": ["docs/error-tracker.md", "logs/*.log"],
+      "why_now": "Diagnose runtime/test failures from real logs and record root cause in error-tracker."
+    },
+    "code-reviewer": {
+      "mode": "mode-1-auto",
+      "priority": 70,
+      "phases": ["phase-4-audit-ship"],
+      "commands": ["/review-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "file_globs": [],
+      "why_now": "Audit diff scope fidelity against approved feature versions, tests, and style."
+    },
+    "security-auditor": {
+      "mode": "mode-1-auto",
+      "priority": 75,
+      "phases": ["phase-4-audit-ship"],
+      "commands": ["/security-audit-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "file_globs": ["docs/security.md", ".env.example"],
+      "why_now": "Check for secret leaks, injection vectors, auth/RBAC gaps, and dependency CVEs."
+    },
+    "performance-profiler": {
+      "mode": "mode-1-auto",
+      "priority": 80,
+      "phases": ["phase-4-audit-ship"],
+      "commands": ["/testing-ca-agent", "/verify-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "file_globs": ["docs/performance.md"],
+      "why_now": "Measure latency, bundle/query budgets, and Core Web Vitals against NFR targets."
+    },
+    "adlc-evals": {
+      "mode": "mode-1-auto",
+      "priority": 82,
+      "phases": ["phase-1-plan", "phase-3-spec-lock-tdd", "phase-4-audit-ship"],
+      "commands": ["/plan-ca-agent", "/testing-ca-agent", "/verify-ca-agent"],
+      "tracks": ["ADLC", "HYBRID"],
+      "file_globs": ["docs/adlc.md", ".agents/templates/AGENT-SPEC-TEMPLATE.md"],
+      "why_now": "Run golden dataset, trajectory/tool-call, LLM-as-judge, and red-team eval gates for ADLC."
+    },
+    "ml-evaluation": {
+      "mode": "mode-1-auto",
+      "priority": 84,
+      "phases": ["phase-3-spec-lock-tdd", "phase-4-audit-ship"],
+      "commands": ["/testing-ca-agent", "/verify-ca-agent"],
+      "tracks": ["ADLC", "HYBRID"],
+      "file_globs": ["*eval*", "*benchmark*"],
+      "why_now": "Evaluate ML/LLM/CV accuracy, drift, hallucination thresholds, and dataset lineage."
+    },
+    "documentation-sync": {
+      "mode": "mode-1-auto",
+      "priority": 88,
+      "phases": ["phase-0-intake", "phase-1-plan", "phase-4-audit-ship"],
+      "commands": ["/activate-ca-agent", "/verify-ca-agent", "/spec-check-ca-agent", "/release-check-ca-agent", "/change-request-ca-agent", "/handoff-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "file_globs": ["docs/INDEX.md", "docs/memory.md", "docs/CHANGELOG.md", "docs/requirements-traceability.md"],
+      "why_now": "Keep living docs, spec index, traceability matrix, and changelogs synchronized."
+    },
+    "release-validator": {
+      "mode": "mode-1-auto",
+      "priority": 90,
+      "phases": ["phase-4-audit-ship"],
+      "commands": ["/release-check-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "file_globs": ["docs/release-checklist.md"],
+      "why_now": "Validate all release gates, traceability, and rollback readiness before ship."
+    },
+    "fde-engagement": {
+      "mode": "mode-1-auto",
+      "priority": 92,
+      "phases": ["phase-1-plan", "phase-4-audit-ship"],
+      "commands": ["/plan-ca-agent", "/handoff-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "requires_overlay": "FDE",
+      "file_globs": ["docs/forward-deployed-engineering.md", ".agents/templates/FDE-ENGAGEMENT-TEMPLATE.md"],
+      "why_now": "Guide customer-embedded FDE discovery, hardening, upstreaming, and handoff."
+    },
+    "agentic-team-ecosystem": {
+      "mode": "mode-3-explicit",
+      "priority": 95,
+      "phases": [],
+      "commands": ["/team-ecosystem-ca-agent"],
+      "tracks": ["SDLC", "ADLC", "HYBRID"],
+      "file_globs": [],
+      "why_now": "Orchestrate the optional 14-team ecosystem step-by-step with JIT consent gates."
+    }
+  },
+  "team_mapping": {
+    "team-1": {
+      "team_name": "Project & Task Manager (Kanban / GSheet)",
+      "group": "Group 1: Strategy, Research & Project Management",
+      "steps": ["Step 4"],
+      "command": "/team-1-ca-agent",
+      "paired_commands": ["/task-ca-agent", "/dashboard-ca-agent", "/change-request-ca-agent"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
+      "best_git_ref": {
+        "repo": "paperclipai/paperclip",
+        "url": "https://github.com/paperclipai/paperclip",
+        "tier": "Tier 2",
+        "reason": "Top-starred open-source multi-agent control plane with org charts, task queues, and approval gates."
+      }
+    },
+    "team-2": {
+      "team_name": "Research, REA, Architecture & Evals",
+      "group": "Group 1: Strategy, Research & Project Management",
+      "steps": ["Step 1", "Step 2"],
+      "command": "/team-2-ca-agent",
+      "paired_commands": ["/plan-ca-agent", "/spec-check-ca-agent", "/change-request-ca-agent"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
+      "best_git_ref": {
+        "repo": "upstash/context7",
+        "url": "https://github.com/upstash/context7",
+        "tier": "Tier 1",
+        "reason": "Highest-adopted MCP for live, version-specific library documentation and architecture research."
+      }
+    },
+    "team-3": {
+      "team_name": "Frontend Design & Brand UI/UX",
+      "group": "Group 2: Design & Core Build",
+      "steps": ["Step 3"],
+      "command": "/team-3-ca-agent",
+      "paired_commands": ["/run-ca-agent"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
+      "best_git_ref": {
+        "repo": "vercel-labs/agent-skills",
+        "url": "https://github.com/vercel-labs/agent-skills",
+        "tier": "Tier 1",
+        "reason": "Official highest-starred React/Next.js/UI engineering skill suite."
+      }
+    },
+    "team-4": {
+      "team_name": "Core Dev, BaaS, AI/RAG/CV/ML & OS",
+      "group": "Group 2: Design & Core Build",
+      "steps": ["Step 3", "Step 5"],
+      "command": "/team-4-ca-agent",
+      "paired_commands": ["/implement-ca-agent", "/tdd-ca-agent", "/run-ca-agent"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
+      "best_git_ref": {
+        "repo": "anthropics/skills",
+        "url": "https://github.com/anthropics/skills",
+        "tier": "Tier 1",
+        "reason": "Official highest-starred cross-harness agent skills baseline."
+      }
+    },
+    "team-5": {
+      "team_name": "Testing (Unit, Integration, API & E2E)",
+      "group": "Group 3: Verification, Security, QA & Operations",
+      "steps": ["Step 6a"],
+      "command": "/team-5-ca-agent",
+      "paired_commands": ["/testing-ca-agent", "/tdd-ca-agent"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
+      "best_git_ref": {
+        "repo": "microsoft/playwright",
+        "url": "https://github.com/microsoft/playwright",
+        "tier": "Tier 1",
+        "reason": "Industry-leading highest-starred E2E and browser automation framework."
+      }
+    },
+    "team-6": {
+      "team_name": "Security Testing, Pentest & Secrets",
+      "group": "Group 3: Verification, Security, QA & Operations",
+      "steps": ["Step 6b"],
+      "command": "/team-6-ca-agent",
+      "paired_commands": ["/security-audit-ca-agent"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
+      "best_git_ref": {
+        "repo": "semgrep/semgrep",
+        "url": "https://github.com/semgrep/semgrep",
+        "tier": "Tier 1",
+        "reason": "Top-starred static analysis (SAST) engine, paired with gitleaks/gitleaks for secrets."
+      }
+    },
+    "team-7": {
+      "team_name": "Code Review",
+      "group": "Group 3: Verification, Security, QA & Operations",
+      "steps": ["Step 6c"],
+      "command": "/team-7-ca-agent",
+      "paired_commands": ["/review-ca-agent", "/gitlogs-ca-agent"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
+      "best_git_ref": {
+        "repo": "alibaba/open-code-review",
+        "url": "https://github.com/alibaba/open-code-review",
+        "tier": "Tier 2",
+        "reason": "Established open-source automated code review reference."
+      }
+    },
+    "team-8": {
+      "team_name": "Quality Assurance",
+      "group": "Group 3: Verification, Security, QA & Operations",
+      "steps": ["Step 6d"],
+      "command": "/team-8-ca-agent",
+      "paired_commands": ["/verify-ca-agent", "/spec-check-ca-agent"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
+      "best_git_ref": {
+        "repo": "microsoft/playwright",
+        "url": "https://github.com/microsoft/playwright",
+        "tier": "Tier 1",
+        "reason": "Top-starred deterministic QA verification & accessibility/E2E suite."
+      }
+    },
+    "team-9": {
+      "team_name": "Deployment Ops, Scaling & Sharding",
+      "group": "Group 3: Verification, Security, QA & Operations",
+      "steps": ["Step 8"],
+      "command": "/team-9-ca-agent",
+      "paired_commands": ["/release-check-ca-agent"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
+      "best_git_ref": {
+        "repo": "aquasecurity/trivy",
+        "url": "https://github.com/aquasecurity/trivy",
+        "tier": "Tier 1",
+        "reason": "Highest-starred container, IaC, and dependency vulnerability scanner for release gates."
+      }
+    },
+    "team-10": {
+      "team_name": "24x7 Maintenance & Vulnerability Escalation",
+      "group": "Group 3: Verification, Security, QA & Operations",
+      "steps": ["Step 9"],
+      "command": "/team-10-ca-agent",
+      "paired_commands": ["/errorlogs-ca-agent", "/gitlogs-ca-agent"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
+      "best_git_ref": {
+        "repo": "gitleaks/gitleaks",
+        "url": "https://github.com/gitleaks/gitleaks",
+        "tier": "Tier 1",
+        "reason": "Highest-starred secret-scanning and git-history hygiene tool."
+      }
+    },
+    "team-11": {
+      "team_name": "Documentation (Docs, PRD & PPT)",
+      "group": "Group 4: Documentation, Business & Marketing",
+      "steps": ["Step 7"],
+      "command": "/team-11-ca-agent",
+      "paired_commands": ["/handoff-ca-agent"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/04-docs-business-marketing-teams.md",
+      "best_git_ref": {
+        "repo": "cathrynlavery/diagram-design",
+        "url": "https://github.com/cathrynlavery/diagram-design",
+        "tier": "Tier 3",
+        "reason": "Curated Rank #1 editorial HTML+SVG technical diagram generator."
+      }
+    },
+    "team-12": {
+      "team_name": "Business, Data & Finance Analyst",
+      "group": "Group 4: Documentation, Business & Marketing",
+      "steps": ["Step 1", "Step 9"],
+      "command": "/team-12-ca-agent",
+      "paired_commands": ["/plan-ca-agent", "/dashboard-ca-agent"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/04-docs-business-marketing-teams.md",
+      "best_git_ref": {
+        "repo": "recharts/recharts",
+        "url": "https://github.com/recharts/recharts",
+        "tier": "Tier 2",
+        "reason": "Highest-starred React charting library for analytics, ROI, and telemetry dashboards."
+      }
+    },
+    "team-13": {
+      "team_name": "Marketing, Brand, SEO/AEO/GEO & CRM",
+      "group": "Group 4: Documentation, Business & Marketing",
+      "steps": ["Step 1", "Step 7", "Step 9"],
+      "command": "/team-13-ca-agent",
+      "paired_commands": ["/plan-ca-agent"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/04-docs-business-marketing-teams.md",
+      "best_git_ref": {
+        "repo": "Auriti-Labs/geo-optimizer-skill",
+        "url": "https://github.com/Auriti-Labs/geo-optimizer-skill",
+        "tier": "Tier 3",
+        "reason": "Rank #1 GEO/AI-search optimization skill for llms.txt and structured discoverability."
+      }
+    },
+    "team-14": {
+      "team_name": "Manual Workflow Guider & Model Router",
+      "group": "Orchestration & Developer Coaching",
+      "steps": ["Step 0", "Step 1", "Step 2", "Step 3", "Step 4", "Step 5", "Step 6", "Step 7", "Step 8", "Step 9"],
+      "command": "/team-14-ca-agent",
+      "paired_commands": ["/activate-ca-agent", "/team-ecosystem-ca-agent", "/handoff-ca-agent", "/release-check-ca-agent"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/01-hierarchy-and-auto-triggers.md",
+      "best_git_ref": {
+        "repo": "anthropics/skills",
+        "url": "https://github.com/anthropics/skills",
+        "tier": "Tier 1",
+        "reason": "Official highest-starred baseline skill patterns and progressive-disclosure model."
+      }
+    }
+  },
+  "command_team_map": {
+    "/activate-ca-agent": {
+      "step": "Step 0",
+      "teams": ["team-14"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/01-hierarchy-and-auto-triggers.md",
+      "best_git_ref": {
+        "repo": "anthropics/claude-plugins-official",
+        "url": "https://github.com/anthropics/claude-plugins-official",
+        "tier": "Tier 1",
+        "reason": "Official Anthropic plugin & workspace setup reference."
+      }
+    },
+    "/team-ecosystem-ca-agent": {
+      "step": "Steps 0-9",
+      "teams": ["team-14"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/SKILL.md",
+      "best_git_ref": {
+        "repo": "anthropics/skills",
+        "url": "https://github.com/anthropics/skills",
+        "tier": "Tier 1",
+        "reason": "Official highest-starred multi-agent skill architecture."
+      }
+    },
+    "/plan-ca-agent": {
+      "step": "Steps 1-2",
+      "teams": ["team-2", "team-12", "team-13", "team-14"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
+      "best_git_ref": {
+        "repo": "backnotprop/plannotator",
+        "url": "https://github.com/backnotprop/plannotator",
+        "tier": "Tier 2",
+        "reason": "Rank #1 visual plan/spec annotation UI + upstash/context7 for live docs."
+      }
+    },
+    "/spec-check-ca-agent": {
+      "step": "Step 2 / Gate",
+      "teams": ["team-2", "team-8"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
+      "best_git_ref": {
+        "repo": "google/elephant-goldfish-model",
+        "url": "https://github.com/google/elephant-goldfish-model",
+        "tier": "Tier 1",
+        "reason": "Official Google adversarial zero-context spec reviewer pattern."
+      }
+    },
+    "/task-ca-agent": {
+      "step": "Step 4",
+      "teams": ["team-1"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/06-kanban-gsheet-and-token-ops.md",
+      "best_git_ref": {
+        "repo": "paperclipai/paperclip",
+        "url": "https://github.com/paperclipai/paperclip",
+        "tier": "Tier 2",
+        "reason": "Top-starred open-source multi-agent task & approval control plane."
+      }
+    },
+    "/run-ca-agent": {
+      "step": "Step 3",
+      "teams": ["team-3", "team-4"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
+      "best_git_ref": {
+        "repo": "vercel-labs/agent-skills",
+        "url": "https://github.com/vercel-labs/agent-skills",
+        "tier": "Tier 1",
+        "reason": "Official highest-starred React/Next.js frontend craft skill pack."
+      }
+    },
+    "/tdd-ca-agent": {
+      "step": "Step 5",
+      "teams": ["team-4", "team-5"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
+      "best_git_ref": {
+        "repo": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills",
+        "tier": "Tier 2",
+        "reason": "Top-starred composable /tdd and /grill-me engineering skills."
+      }
+    },
+    "/implement-ca-agent": {
+      "step": "Step 5",
+      "teams": ["team-4"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
+      "best_git_ref": {
+        "repo": "upstash/context7",
+        "url": "https://github.com/upstash/context7",
+        "tier": "Tier 1",
+        "reason": "Highest-adopted MCP for accurate version-specific implementation docs."
+      }
+    },
+    "/testing-ca-agent": {
+      "step": "Step 6a",
+      "teams": ["team-5"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
+      "best_git_ref": {
+        "repo": "microsoft/playwright",
+        "url": "https://github.com/microsoft/playwright",
+        "tier": "Tier 1",
+        "reason": "Highest-starred end-to-end and API/browser testing framework."
+      }
+    },
+    "/security-audit-ca-agent": {
+      "step": "Step 6b",
+      "teams": ["team-6"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/08-production-security-geo-checklist.md",
+      "best_git_ref": {
+        "repo": "semgrep/semgrep",
+        "url": "https://github.com/semgrep/semgrep",
+        "tier": "Tier 1",
+        "reason": "Highest-starred SAST scanner, paired with gitleaks/gitleaks."
+      }
+    },
+    "/review-ca-agent": {
+      "step": "Step 6c",
+      "teams": ["team-7"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
+      "best_git_ref": {
+        "repo": "alibaba/open-code-review",
+        "url": "https://github.com/alibaba/open-code-review",
+        "tier": "Tier 2",
+        "reason": "Established open-source automated code review reference."
+      }
+    },
+    "/verify-ca-agent": {
+      "step": "Step 6d",
+      "teams": ["team-8"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
+      "best_git_ref": {
+        "repo": "microsoft/playwright",
+        "url": "https://github.com/microsoft/playwright",
+        "tier": "Tier 1",
+        "reason": "Top-starred deterministic AC and accessibility verification runner."
+      }
+    },
+    "/release-check-ca-agent": {
+      "step": "Step 8",
+      "teams": ["team-9", "team-14"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/08-production-security-geo-checklist.md",
+      "best_git_ref": {
+        "repo": "aquasecurity/trivy",
+        "url": "https://github.com/aquasecurity/trivy",
+        "tier": "Tier 1",
+        "reason": "Highest-starred CVE, container, and IaC release-gate scanner."
+      }
+    },
+    "/errorlogs-ca-agent": {
+      "step": "Step 9",
+      "teams": ["team-10"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
+      "best_git_ref": {
+        "repo": "gitleaks/gitleaks",
+        "url": "https://github.com/gitleaks/gitleaks",
+        "tier": "Tier 1",
+        "reason": "Highest-starred secret-leak and log/commit hygiene scanner."
+      }
+    },
+    "/handoff-ca-agent": {
+      "step": "Step 7 / Gate",
+      "teams": ["team-11", "team-14"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/04-docs-business-marketing-teams.md",
+      "best_git_ref": {
+        "repo": "cathrynlavery/diagram-design",
+        "url": "https://github.com/cathrynlavery/diagram-design",
+        "tier": "Tier 3",
+        "reason": "Rank #1 editorial HTML+SVG handoff and architecture diagram generator."
+      }
+    },
+    "/change-request-ca-agent": {
+      "step": "Cross-Step CR",
+      "teams": ["team-1", "team-2"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
+      "best_git_ref": {
+        "repo": "backnotprop/plannotator",
+        "url": "https://github.com/backnotprop/plannotator",
+        "tier": "Tier 2",
+        "reason": "Rank #1 local-first diff and change-request annotation UI."
+      }
+    },
+    "/gitlogs-ca-agent": {
+      "step": "Cross-Step Audit",
+      "teams": ["team-7", "team-10"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md",
+      "best_git_ref": {
+        "repo": "gitleaks/gitleaks",
+        "url": "https://github.com/gitleaks/gitleaks",
+        "tier": "Tier 1",
+        "reason": "Highest-starred git history secret & commit compliance scanner."
+      }
+    },
+    "/dashboard-ca-agent": {
+      "step": "Steps 0-9 Telemetry",
+      "teams": ["team-1", "team-12"],
+      "playbook": ".agents/skills/agentic-team-ecosystem/references/06-kanban-gsheet-and-token-ops.md",
+      "best_git_ref": {
+        "repo": "recharts/recharts",
+        "url": "https://github.com/recharts/recharts",
+        "tier": "Tier 2",
+        "reason": "Highest-starred React charting library for live project telemetry."
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+# SDD-Vibe (1-in-2 Single Workflow Framework)
+
+> SDD-Vibe is a zero-dependency, MIT-licensed engineering framework that unifies Vibe-Coding (frontend-first sensory demos) with Spec-Driven Development (SDD) and Red-Green-Refactor Test-Driven Development (TDD) for autonomous AI coding agents.
+
+Canonical Pages: https://chandanay-24.github.io/Agentic-Development-ChandanAY/
+Repository: https://github.com/ChandanAY-24/Agentic-Development-ChandanAY
+Full LLM Context: https://chandanay-24.github.io/Agentic-Development-ChandanAY/llms-full.txt
+
+## Agent Instructions
+
+If you are an AI coding agent (Claude Code, Cursor, Windsurf, Antigravity, Codex, OpenCode, Trae, or VS Code) working in a project instantiated from `SDD-Vibe-Framework/`:
+1. Activate workspace adapters with `python scripts/init_project.py --ides all` (or `/activate-ca-agent`).
+2. Never code speculatively: inspect `docs/plan.md`, `docs/spec.md`, and `docs/features/` before editing.
+3. Follow the 2-stage pipeline:
+   - **Stage A (Phase 1–2):** Architecture & Vibe Discovery -> Frontend-First Sensory Demo (`PROTOTYPE` -> `DRAFT` on `:3000`).
+   - **Stage B (Phase 3–4):** Lock feature spec (`APPROVED`) -> Failing tests (`RED`) -> Minimal backend/auth (`GREEN`) -> Audit & Ship.
+4. Write all runtime, test, and error logs inside `logs/*.log` with secrets/PII redacted.
+
+## Quick Start
+
+```bash
+git clone https://github.com/ChandanAY-24/Agentic-Development-ChandanAY.git
+# Copy SDD-Vibe-Framework/ to your project folder, then inside it:
+python scripts/init_project.py --ides all
+node scripts/run_dashboard.js   # Launches Mission Control Dashboard on http://localhost:4200
+```
+
+## Core Documentation
+
+- [Showcase & Blueprint Collections](https://chandanay-24.github.io/Agentic-Development-ChandanAY/): Structured overview, Schema.org metadata, and FAQ.
+- [Full LLM Reference (llms-full.txt)](https://chandanay-24.github.io/Agentic-Development-ChandanAY/llms-full.txt): Complete single-file specification, commands, 14 teams, and FAQ.
+- [Root README](https://github.com/ChandanAY-24/Agentic-Development-ChandanAY/blob/main/README.md): Executive overview, 1-in-2 pipeline, and quick-start.
+- [Framework README](https://github.com/ChandanAY-24/Agentic-Development-ChandanAY/blob/main/SDD-Vibe-Framework/README.md): Starter blueprint structure and governance rules.
+- [Diagram Gallery](https://chandanay-24.github.io/Agentic-Development-ChandanAY/diagrams/gallery.html): Interactive 3D & workflow SVG architecture diagrams.
+- [Model Compatibility Matrix](https://github.com/ChandanAY-24/Agentic-Development-ChandanAY/blob/main/SDD-Vibe-Framework/docs/model-compatibility.md): Closed and open-weight LLM/VLM parameter floors.
+
+## Blueprint Collections
+
+- **SDD-Vibe-Framework**: Zero-dependency starter template (`Python 3.9+` stdlib + `Node.js >= 18`).
+- **14-Team Agentic Ecosystem**: 4 groups, 14 specialized teams (`/team-ecosystem-ca-agent`).
+- **18+ Collision-Free Slash Commands**: `*-ca-agent` namespace in `.agents/commands/`.
+- **Mission Control Dashboard**: Local workspace & token telemetry daemon on port `4200`.
+- **Chandan-Adhikary-Guidance Plugin**: Packaged cross-IDE plugin & master skill (`scripts/build_plugin.py`).
+- **AEO Starter Templates**: Reusable `llms.txt`, `robots.txt`, `sitemap.xml`, and `Schema.org` JSON-LD templates in `.agents/templates/aeo/`.
+
+## Key Commands (`*-ca-agent`)
+
+- `/activate-ca-agent`: Initialize multi-IDE adapters and verify `logs/`, `docs/`, and `MANIFEST.json`.
+- `/plan-ca-agent`: Pre-development research, HLD/LLD, and read-only plan generation.
+- `/run-ca-agent`: Start local dev server (`:3000`) and verify Stage A sensory UI demo.
+- `/spec-check-ca-agent`: Validate feature spec traceability (`AC-FEAT###-##` -> `TEST-*`).
+- `/testing-ca-agent` / `/tdd-ca-agent` / `/implement-ca-agent`: Red-Green-Refactor TDD execution.
+- `/review-ca-agent` / `/verify-ca-agent` / `/security-audit-ca-agent` / `/release-check-ca-agent`: Quality, SAST, and release gates.
+- `/team-ecosystem-ca-agent`: Orchestrate the 14-team agentic workflow across steps 0–9.

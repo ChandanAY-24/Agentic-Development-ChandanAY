@@ -299,4 +299,28 @@ describe('project-dashboard API (universal workspace sync)', () => {
       await authedApp.close();
     }
   });
+
+  it('scans 32 *-ca-agent commands with categories and resolves skills via /api/v1/workspace/skills', async () => {
+    const bootRes = await app.inject({ method: 'GET', url: '/api/v1/bootstrap' });
+    assert.equal(bootRes.statusCode, 200);
+    const cmds = bootRes.json().workspaceContext.commands as Array<{ command: string; category: string }>;
+    assert.equal(cmds.some((c) => c.command === '/README'), false);
+    assert.equal(cmds.length, 32);
+    assert.equal(cmds.filter((c) => c.category === 'workflow').length, 18);
+    assert.equal(cmds.filter((c) => c.category === 'team').length, 14);
+
+    const repoRoot = path.resolve(process.cwd(), '../..');
+    fs.mkdirSync(path.join(tmpWorkspace, 'scripts'), { recursive: true });
+    fs.copyFileSync(path.join(repoRoot, 'scripts', 'resolve_skills.py'), path.join(tmpWorkspace, 'scripts', 'resolve_skills.py'));
+
+    const skillRes = await app.inject({
+      method: 'GET',
+      url: '/api/v1/workspace/skills?command=/tdd-ca-agent&track=SDLC',
+    });
+    assert.equal(skillRes.statusCode, 200);
+    const skillBody = skillRes.json();
+    assert.ok(Array.isArray(skillBody.active));
+    assert.ok(skillBody.active.some((s: { name: string }) => s.name === 'tdd-enforcer'));
+    assert.ok(skillBody.team_context?.teams?.includes('team-4'));
+  });
 });

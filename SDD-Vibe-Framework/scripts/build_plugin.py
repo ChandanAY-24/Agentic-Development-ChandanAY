@@ -54,7 +54,7 @@ def build_plugin_json(version: str) -> str:
         "version": version,
         "description": (
             "Unified SDD-Vibe 1-in-2 engineering workflow, 14-team agentic ecosystem, "
-            "19 collision-free *-ca-agent commands, and brain-agnostic model/effort routing."
+            "32 collision-free *-ca-agent commands, and brain-agnostic model/effort routing."
         ),
         "author": "Chandan Adhikary",
         "suggestedPrompts": [
@@ -125,7 +125,7 @@ def build_master_skill_md() -> str:
     return """---
 name: chandan-adhikary-guidance
 description: >-
-  Unified SDD-Vibe 1-in-2 workflow, 14-team agentic ecosystem, 19 *-ca-agent
+  Unified SDD-Vibe 1-in-2 workflow, 14-team agentic ecosystem, 32 *-ca-agent
   commands, and brain-agnostic model/effort router. Use when the developer asks
   to activate Chandan-Adhikary-Guidance or SDD-Vibe, plan a project, run a
   frontend-first demo, lock specs with TDD, audit security, or orchestrate
@@ -146,15 +146,18 @@ Check whether the current workspace already has `docs/spec.md` or `.sdd-vibe`:
   *(Pass `--with-dashboard` only if the developer explicitly asks for the Project Dashboard.)*
 - **If present**, proceed directly to Step 2.
 
-## Step 2: Route by 4-Phase 1-in-2 Pipeline
+## Step 2: Route by 4-Phase 1-in-2 Pipeline (Correct Time, Correct Skill)
 
-| Phase | Trigger / Intent | Reference to Load |
-|---|---|---|
-| **Phase 1: Discovery & Plan** | `/plan-ca-agent`, new project, PRD, HLD/LLD, model selection | [references/model-and-effort.md](references/model-and-effort.md) & [references/commands-index.md](references/commands-index.md) |
-| **Phase 2: Frontend Sensory Demo** | Stage A UI-first prototype, `/run-ca-agent`, visual check | [references/commands-index.md](references/commands-index.md) |
-| **Phase 3: Spec Lock & TDD** | Approve `docs/features/`, `/tdd-ca-agent`, `/implement-ca-agent`, `/task-ca-agent` | [references/quality-gates.md](references/quality-gates.md) |
-| **Phase 4: Audit & Ship** | `/review-ca-agent`, `/security-audit-ca-agent`, `/verify-ca-agent`, `/release-check-ca-agent` | [references/quality-gates.md](references/quality-gates.md) |
-| **Multi-Team Scale (Optional)** | `/team-ecosystem-ca-agent`, 14-team orchestration, external skills | [references/team-ecosystem.md](references/team-ecosystem.md) |
+Resolve exact active skills anytime via `python scripts/resolve_skills.py --command <cmd> --track <SDLC|ADLC|HYBRID>` (or `--phase <phase>` / `--file <path>`).
+
+| Phase | Trigger / Intent | Active Gate Skills (Mode 1) | Reference to Load |
+|---|---|---|---|
+| **Phase 0: Intake & Activate** | `/activate-ca-agent`, `SessionStart` | `documentation-sync`, `workflow-deployment-guider` | [references/commands-index.md](references/commands-index.md) |
+| **Phase 1: Discovery & Plan** | `/plan-ca-agent`, PRD, HLD/LLD, model selection | `requirements-analysis`, `workflow-deployment-guider`, `prd-writer`, `architecture-review`, `task-planner`, `spec-validator` *(+ `adlc-evals` if ADLC/HYBRID, `fde-engagement` if FDE)* | [references/model-and-effort.md](references/model-and-effort.md) & [references/commands-index.md](references/commands-index.md) |
+| **Phase 2: Frontend Sensory Demo** | Stage A UI-first prototype, `/run-ca-agent`, visual check | `ui-fidelity-review`, `accessibility-auditor`, `workflow-deployment-guider`, `debugging-analyst` *(on error)* | [references/commands-index.md](references/commands-index.md) |
+| **Phase 3: Spec Lock & TDD** | Approve `docs/features/`, `/tdd-ca-agent`, `/implement-ca-agent`, `/task-ca-agent`, `/testing-ca-agent` | `spec-validator`, `tdd-enforcer`, `task-planner`, `api-contract-review`, `database-migration-review` *(+ `adlc-evals`, `ml-evaluation` if ADLC/HYBRID)* | [references/quality-gates.md](references/quality-gates.md) |
+| **Phase 4: Audit & Ship** | `/review-ca-agent`, `/security-audit-ca-agent`, `/verify-ca-agent`, `/release-check-ca-agent`, `/handoff-ca-agent` | `code-reviewer`, `security-auditor`, `spec-validator`, `accessibility-auditor`, `performance-profiler`, `documentation-sync`, `release-validator`, `workflow-deployment-guider` | [references/quality-gates.md](references/quality-gates.md) |
+| **Multi-Team Scale (Optional)** | `/team-ecosystem-ca-agent`, 14-team orchestration | `agentic-team-ecosystem`, `workflow-deployment-guider` | [references/team-ecosystem.md](references/team-ecosystem.md) |
 
 ## Step 3: Core Execution Rules
 
@@ -167,13 +170,14 @@ Check whether the current workspace already has `docs/spec.md` or `.sdd-vibe`:
 
 def build_commands_index() -> str:
     cmds_dir = FRAMEWORK_ROOT / ".agents" / "commands"
+    cmd_files = sorted(cmds_dir.glob("*-ca-agent.md"))
     lines = [
-        "# 19 Collision-Free `*-ca-agent` Commands Index",
+        f"# {len(cmd_files)} Collision-Free `*-ca-agent` Commands Index",
         "",
         "All commands use the `-ca-agent` suffix so they never collide with built-in IDE slash commands.",
         "",
     ]
-    for cmd_file in sorted(cmds_dir.glob("*-ca-agent.md")):
+    for cmd_file in cmd_files:
         content = cmd_file.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n")
         # Extract first non-empty heading or description line
         summary = ""
@@ -291,7 +295,7 @@ def main(argv: list[str]) -> int:
     ensure_file(target / "docs" / "features" / ".gitkeep", "", args.dry_run)
 
     # Copy helper scripts into target/scripts/
-    for script_name in ("check_docs.py", "log_telemetry.py", "sync_ide_adapters.py"):
+    for script_name in ("check_docs.py", "check_aeo.py", "log_telemetry.py", "resolve_skills.py", "sync_ide_adapters.py"):
         src = SKILL_DIR / "scripts" / script_name
         dst = target / "scripts" / script_name
         if src.exists() and not dst.exists():
@@ -301,6 +305,17 @@ def main(argv: list[str]) -> int:
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(src, dst)
                 print(f"copied: {dst}")
+
+    # Copy skill-triggers.json into target/.agents/skills/skill-triggers.json
+    triggers_src = SKILL_DIR / "skill-triggers.json"
+    triggers_dst = target / ".agents" / "skills" / "skill-triggers.json"
+    if triggers_src.exists() and not triggers_dst.exists():
+        if args.dry_run:
+            print(f"[dry-run] copy skill-triggers.json -> {triggers_dst}")
+        else:
+            triggers_dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(triggers_src, triggers_dst)
+            print(f"copied: {triggers_dst}")
 
     # Copy commands into target/.agents/commands/ so sync_ide_adapters.py can wire them
     cmd_src = SKILL_DIR / "commands"
@@ -423,7 +438,7 @@ git --version
    ```bash
    python skills/{PLUGIN_ID}/scripts/bootstrap_sdd_vibe.py --target . --ides all
    ```
-   This automatically syncs all 19 `*-ca-agent` commands and rules to `.agents/workflows/`, `.claude/`, `.cursor/`, `.windsurf/`, `.codex/`, and `.github/`.
+   This automatically syncs all 32 `*-ca-agent` commands and rules to `.agents/workflows/`, `.claude/`, `.cursor/`, `.windsurf/`, `.codex/`, and `.github/`.
 
 ### Local / Open-Weight Models (Ollama, vLLM, LM Studio, Cline, Roo Code)
 1. Point your runner's system prompt to `rules/AGENTS.md` + `skills/{PLUGIN_ID}/SKILL.md`.
@@ -438,7 +453,7 @@ git --version
    ```bash
    python <path-to-skill>/scripts/bootstrap_sdd_vibe.py --target . --ides all
    ```
-   This creates `.sdd-vibe`, `docs/` (`plan.md`, `spec.md`, `task.md`, `memory.md`, `decision-log.md`, `features/`), `logs/`, `scripts/`, and all 19 `*-ca-agent` commands.
+   This creates `.sdd-vibe`, `docs/` (`plan.md`, `spec.md`, `task.md`, `memory.md`, `decision-log.md`, `features/`), `logs/`, `scripts/`, and all 32 `*-ca-agent` commands.
 2. **Follow the 4-Phase 1-in-2 Pipeline:**
    - **Phase 1 (Plan):** `/plan-ca-agent` — Domain knowledge, HLD/LLD, ambiguity grilling.
    - **Phase 2 (Frontend Demo):** `/run-ca-agent` — Stage A UI-first sensory verification.
@@ -450,7 +465,7 @@ git --version
 
 ## 4. Zero-Conflict Guarantees
 - **Single Skill Entry:** All 19 internal gate skills are consolidated into `references/` with progressive disclosure.
-- **Collision-Free Commands:** All 19 slash commands use the `*-ca-agent` suffix so they never shadow IDE commands (`/plan`, `/review`, `/plugin`, etc.).
+- **Collision-Free Commands:** All 32 slash commands (18 canonical + 14 direct `/team-1-ca-agent`..`/team-14-ca-agent`) use the `*-ca-agent` suffix so they never shadow IDE commands (`/plan`, `/review`, `/plugin`, etc.).
 - **Workspace-Scoped Rules & Hooks:** Dormant in unrelated repositories until `.sdd-vibe` or `docs/spec.md` is present.
 """
 
@@ -528,11 +543,15 @@ def build(out_dir: Path) -> None:
     if tpl_src.exists():
         shutil.copytree(tpl_src, tpl_dst)
 
-    # Copy runtime helper scripts
-    for name in ("check_docs.py", "log_telemetry.py", "sync_ide_adapters.py"):
+    # Copy runtime helper scripts & skill trigger registry
+    for name in ("check_docs.py", "check_aeo.py", "log_telemetry.py", "resolve_skills.py", "sync_ide_adapters.py"):
         src = FRAMEWORK_ROOT / "scripts" / name
         if src.exists():
             shutil.copy2(src, skill_root / "scripts" / name)
+
+    triggers_src = FRAMEWORK_ROOT / ".agents" / "skills" / "skill-triggers.json"
+    if triggers_src.exists():
+        shutil.copy2(triggers_src, skill_root / "skill-triggers.json")
 
 
 def install_global(out_dir: Path) -> Path:

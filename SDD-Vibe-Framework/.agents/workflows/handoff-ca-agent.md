@@ -29,6 +29,10 @@ argument-hint: "[recipient and scope]"
 5. **MUST** run applicable objective checks; never invent execution results.
 6. **MUST** report changed files, actual results, deviations and next authorized action.
 
+## Ecosystem Team Mapping (Optional JIT)
+- **Step & Teams:** `Step 7 / Gate` → **Team 11** (`/team-11-ca-agent`) + **Team 14** (`/team-14-ca-agent`) | **Playbook:** `.agents/skills/agentic-team-ecosystem/references/04-docs-business-marketing-teams.md`
+- **Best Git Reference (Rank #1):** [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design) (`Tier 3`)
+
 ## Stop conditions
 
 **MUST** stop on an unauthorized feature, baseline conflict, credential exposure, failed blocking gate, or missing approval.

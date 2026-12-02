@@ -26,6 +26,10 @@ argument-hint: "[project-type or step number, e.g. saas | ecommerce | cv | os | 
 3. **MUST** notify and ask to trigger **Team 1** Kanban & Google Sheet CSV export (`Project-Manager-Dashboard` `/api/kanban-export`) immediately after **Step 3 (Frontend / Interface Sensory Demo)** is approved.
 4. **MUST** obey SDD-Vibe spec-lock, Red-Green-Refactor TDD, `logs/*.log` hygiene, and security-first vetting before installing any external skill/MCP/plugin.
 
+## Ecosystem Team Mapping (Optional JIT)
+- **Step & Team:** `Steps 0–9` → **Main Agent + Team 14** (`/team-14-ca-agent`) | **Direct Team Commands:** `/team-1-ca-agent` .. `/team-14-ca-agent`
+- **Best Git Reference (Rank #1):** [`anthropics/skills`](https://github.com/anthropics/skills) (`Tier 1`)
+
 ## Stop conditions
 
 **MUST** stop and ask the Developer on domain ambiguity, missing gate approval, security/secret leak findings, or unauthorized edits to `APPROVED` specs.

@@ -1,0 +1,76 @@
+# SDD-Vibe — Complete Answer-Engine & LLM Context (`llms-full.txt`)
+
+> **Entity Summary:** SDD-Vibe (1-in-2 Single Workflow Framework) is an open-source, zero-dependency, MIT-licensed engineering framework created by Chandan Adhikary. It unifies rapid Vibe-Coding (frontend-first sensory prototyping) with Spec-Driven Development (SDD) and Red-Green-Refactor Test-Driven Development (TDD) for autonomous AI coding agents across Claude Code, Cursor, Windsurf, Antigravity, Codex, OpenCode, Trae, and VS Code.
+
+- **Version:** `2.1.0`
+- **License:** MIT (`LICENSE.md`)
+- **Canonical Showcase:** https://chandanay-24.github.io/Agentic-Development-ChandanAY/
+- **GitHub Repository:** https://github.com/ChandanAY-24/Agentic-Development-ChandanAY
+- **Dependencies:** Zero external `npm` or `pip` dependencies for the core framework (`Python 3.9+` stdlib & `Node.js >= 18.0.0`).
+
+---
+
+## 1. The 4 Foundational Directives
+
+1. **Never Code Speculatively:** Always inspect repository governance (`docs/plan.md`, `docs/spec.md`, `docs/features/`), synthesize domain architecture, and obtain human sign-off before writing production code.
+2. **Pre-Prompting Domain Knowledge & System Design Synthesis:** Establish industry vocabulary, business rules, and HLD/LLD blueprints before scaffolding code.
+3. **Mandatory Development Logging (`logs/`):** Store sanitized runtime, test, server, and error logs (`logs/dev.log`, `logs/test.log`, `logs/server.log`, `logs/error.log`) inside `logs/`, never in the project root.
+4. **Staged Web Development (Frontend-First Verification):**
+   - **Stage A (Phase 1–2):** Architecture & Vibe Discovery -> Frontend-First Sensory Demo (`PROTOTYPE` -> `DRAFT` on `http://localhost:3000`).
+   - **Stage B (Phase 3–4):** Formal Spec Lock (`APPROVED`) -> Red-Green-Refactor TDD (`RED` failing tests -> `GREEN` minimal backend/DB/auth -> `REFACTOR`) -> Quality Audit, SAST, and Release Gate.
+
+---
+
+## 2. Blueprint Collections (Complete Source Code & Modules)
+
+| Collection | Location | Contents | Tech Stack / Runtime |
+|---|---|---|---|
+| **SDD-Vibe-Framework** | `SDD-Vibe-Framework/` | Core 1-in-2 starter template, `docs/`, `guides/`, `playbooks/`, `scripts/` | Python 3.9+ stdlib, Node.js >= 18 |
+| **18+ Slash Commands** | `SDD-Vibe-Framework/.agents/commands/` | Collision-free `*-ca-agent` workflow contracts | Markdown + YAML frontmatter |
+| **14-Team Agentic Ecosystem** | `SDD-Vibe-Framework/.agents/skills/agentic-team-ecosystem/` | 4 Groups, 14 specialized teams (Kanban, Arch, UI, Dev, QA, Sec, Docs, Marketing/AEO/GEO) | Agent Skills Standard |
+| **Mission Control Dashboard** | `SDD-Vibe-Framework/project-dashboard/` | Local Kanban, agent inbox, & token telemetry UI (`:4200`) | React, TypeScript, Vite, Tailwind, Node.js |
+| **3D & Workflow SVG Pack** | `docs/diagrams/` | 19 architecture & pipeline SVGs + `gallery.html` | Pure SVG + HTML |
+| **AEO Starter Templates** | `SDD-Vibe-Framework/.agents/templates/aeo/` | `llms.txt`, `robots.txt`, `sitemap.xml`, `Schema.org` JSON-LD templates + `check_aeo.py` | Markdown, XML, JSON-LD, Python stdlib |
+| **Chandan-Adhikary-Guidance Plugin** | `SDD-Vibe-Framework/scripts/build_plugin.py` | Cross-IDE plugin packager & master skill | Python 3.9+ stdlib |
+
+---
+
+## 3. Collision-Free `*-ca-agent` Slash Commands
+
+- `/activate-ca-agent` — Syncs multi-IDE adapters (`--ides all`), verifies `logs/`, `check_docs.py`, and `MANIFEST.json`.
+- `/plan-ca-agent` — Pre-development research, HLD/LLD, and read-only plan artifact generation.
+- `/task-ca-agent` — Atomic task execution and `TASK-###` contract enforcement.
+- `/spec-check-ca-agent` — Validates feature specs and `AC-FEAT###-##` -> `TEST-*` traceability in `docs/features/`.
+- `/run-ca-agent` — Documented local startup and Phase 2 sensory UI verification (`:3000`).
+- `/testing-ca-agent` — Executes test suites and reports failing/passing results without altering app code.
+- `/tdd-ca-agent` — Red-Green-Refactor implementation cycle requiring an `APPROVED` spec and failing tests.
+- `/implement-ca-agent` — Scope-restricted implementation adhering strictly to approved specifications.
+- `/review-ca-agent` — Pre-commit diff, lint, and secret-leak review.
+- `/verify-ca-agent` — Objective quality gate scorecard against acceptance criteria.
+- `/security-audit-ca-agent` — SAST, secret-leak, and dependency audit.
+- `/release-check-ca-agent` — Final production readiness and ship/no-ship gate.
+- `/change-request-ca-agent` — Formal change impact assessment (`CR-###`) before modifying approved specs/code.
+- `/handoff-ca-agent` — Verifiable engineering handoff dossier generation.
+- `/errorlogs-ca-agent` — Structured runtime error and log triage.
+- `/gitlogs-ca-agent` — Commit history and traceability validation against authorized task IDs.
+- `/dashboard-ca-agent` — Launches and syncs the Mission Control Dashboard (`:4200`).
+- `/team-ecosystem-ca-agent` — Orchestrates the 14-team `agentic-team-ecosystem` step by step (Steps 0–9).
+
+---
+
+## 4. Citation-Ready FAQ
+
+**Q: What is SDD-Vibe?**
+A: SDD-Vibe is a 1-in-2 Single Workflow engineering framework that combines frontend-first Vibe-Coding sensory demos with formal Spec-Driven Development (SDD) and Red-Green-Refactor TDD for AI coding agents.
+
+**Q: Does SDD-Vibe require external npm or pip dependencies?**
+A: No. The core `SDD-Vibe-Framework/` requires zero external `npm` or `pip` packages (`devDependencies: {}` in `package.json`), using only Python 3.9+ standard library and Node.js >= 18.
+
+**Q: Which AI IDEs and models are supported?**
+A: It supports Antigravity, Claude Code, Cursor, Windsurf, OpenCode, Codex, Trae, and VS Code via `.agents/` and `scripts/sync_ide_adapters.py --ides all`. It works with any closed or open-weight model (Gemini, Claude, OpenAI, DeepSeek, Qwen, Kimi, Mistral, Llama, Gemma) meeting parameter floors documented in `docs/model-compatibility.md`.
+
+**Q: What license governs SDD-Vibe and projects built with it?**
+A: SDD-Vibe is released under the MIT License (`LICENSE.md`). Projects instantiated from `SDD-Vibe-Framework/` retain full sovereignty to choose any license for their own applications, including unlimited personal and commercial use.
+
+**Q: How do I verify AEO and documentation integrity?**
+A: Run `python SDD-Vibe-Framework/scripts/check_aeo.py --check`, `python SDD-Vibe-Framework/scripts/check_docs.py`, `python SDD-Vibe-Framework/scripts/manifest.py --check`, and `node SDD-Vibe-Framework/scripts/run-tests.js`.

@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { useWorkspace } from '../context/WorkspaceContext';
 import { api } from '../services/api';
-import { Priority, Project, ProjectStatus, TaskStatus, WorkspaceCheckResult } from '../types';
+import { Priority, Project, ProjectStatus, SkillResolutionResult, TaskStatus, WorkspaceCheckResult } from '../types';
 import { QuickActionModal } from '../components/modals/QuickActionModal';
 
 const COLUMNS: Array<{ status: TaskStatus; label: string; dot: string }> = [
@@ -33,6 +33,11 @@ export const ProjectsPage: React.FC = () => {
   const [tab, setTab] = useState<'board' | 'tasks' | 'timeline' | 'sdd'>('board');
   const [checkResult, setCheckResult] = useState<WorkspaceCheckResult | null>(null);
   const [checking, setChecking] = useState(false);
+  const [cmdFilter, setCmdFilter] = useState<'all' | 'workflow' | 'team'>('all');
+  const [selectedCmd, setSelectedCmd] = useState<string | null>(null);
+  const [resolvedSkills, setResolvedSkills] = useState<SkillResolutionResult | null>(null);
+  const [resolvingSkills, setResolvingSkills] = useState(false);
+  const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
   const [agentPrompt, setAgentPrompt] = useState('');
   const [dispatching, setDispatching] = useState(false);
   const [selectedProjectId, setSelectedProjectId] = useState<string>('all');
@@ -442,7 +447,7 @@ export const ProjectsPage: React.FC = () => {
               className="px-4 py-2 rounded-full tandeo-pill-active text-xs font-semibold flex items-center gap-1.5 disabled:opacity-50"
             >
               <Play className="w-3.5 h-3.5" />
-              {checking ? 'Running checks...' : 'Run check_docs & manifest'}
+              {checking ? 'Running checks...' : 'Run docs, manifest & AEO'}
             </button>
           </div>
 
@@ -455,9 +460,14 @@ export const ProjectsPage: React.FC = () => {
                 <span className={`px-2.5 py-0.5 rounded-full font-semibold ${checkResult.manifestOk ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-500'}`}>
                   manifest.py --check: {checkResult.manifestOk ? 'PASS' : 'FAIL'}
                 </span>
+                {checkResult.aeoOk !== undefined && (
+                  <span className={`px-2.5 py-0.5 rounded-full font-semibold ${checkResult.aeoOk ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-500'}`}>
+                    check_aeo.py: {checkResult.aeoOk ? 'PASS' : 'FAIL'}
+                  </span>
+                )}
               </div>
               <pre className="p-3 rounded-xl bg-black/20 text-[11px] font-mono overflow-x-auto whitespace-pre-wrap">
-                {checkResult.docsOutput}{'\n'}{checkResult.manifestOutput}
+                {checkResult.docsOutput}{'\n'}{checkResult.manifestOutput}{checkResult.aeoOutput ? `\n${checkResult.aeoOutput}` : ''}
               </pre>
             </div>
           )}
@@ -543,6 +553,117 @@ export const ProjectsPage: React.FC = () => {
                 <div className="text-xs text-[var(--text-muted)]">No queued agent requests yet.</div>
               )}
             </div>
+          </div>
+
+          {/* Slash Commands & Deterministic Skill Resolver */}
+          <div className="glass-panel p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div className="text-sm font-heading font-semibold text-[var(--text-primary)]">
+                  Slash Commands &amp; Skill Resolver ({snapshot.workspaceContext?.commands.length ?? 0})
+                </div>
+                <div className="text-xs text-[var(--text-muted)]">
+                  Click any command to copy it and inspect its active gate skills, 1:1 team, and Rank #1 Git reference
+                </div>
+              </div>
+              <div className="inline-flex items-center gap-1 p-1 rounded-full glass-panel-subtle text-[11px]">
+                {(['all', 'workflow', 'team'] as const).map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    onClick={() => setCmdFilter(f)}
+                    className={`px-2.5 py-1 rounded-full font-semibold capitalize transition ${
+                      cmdFilter === f ? 'tandeo-pill-active' : 'text-[var(--text-secondary)]'
+                    }`}
+                  >
+                    {f}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto">
+              {(snapshot.workspaceContext?.commands ?? [])
+                .filter((c) => (cmdFilter === 'all' ? true : (c.category ?? 'workflow') === cmdFilter))
+                .map((cmd) => (
+                  <button
+                    key={cmd.command}
+                    type="button"
+                    title={cmd.description}
+                    onClick={async () => {
+                      navigator.clipboard?.writeText(cmd.command).catch(() => {});
+                      setCopiedCmd(cmd.command);
+                      setTimeout(() => setCopiedCmd((prev) => (prev === cmd.command ? null : prev)), 1500);
+                      setSelectedCmd(cmd.command);
+                      setResolvingSkills(true);
+                      try {
+                        const res = await api.resolveSkills({ command: cmd.command, track: 'SDLC' });
+                        setResolvedSkills(res);
+                      } catch {
+                        setResolvedSkills(null);
+                      } finally {
+                        setResolvingSkills(false);
+                      }
+                    }}
+                    className={`px-2.5 py-1 rounded-full text-[11px] font-mono transition border ${
+                      selectedCmd === cmd.command
+                        ? 'tandeo-pill-active border-transparent font-semibold'
+                        : 'glass-panel-subtle border-[var(--glass-border)] text-[var(--text-primary)] hover:border-[var(--glass-border-hover)]'
+                    }`}
+                  >
+                    {copiedCmd === cmd.command ? `${cmd.command} (copied)` : cmd.command}
+                  </button>
+                ))}
+            </div>
+
+            {selectedCmd && (
+              <div className="p-3 rounded-xl glass-panel-subtle text-xs space-y-2">
+                {resolvingSkills ? (
+                  <div className="text-[var(--text-muted)]">Resolving active skills for {selectedCmd}...</div>
+                ) : resolvedSkills ? (
+                  <>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-mono font-semibold text-[var(--text-primary)]">
+                        {selectedCmd} · Track {resolvedSkills.context?.track ?? 'SDLC'}
+                      </span>
+                      {resolvedSkills.team_context && (
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 font-semibold text-[11px]">
+                          {resolvedSkills.team_context.teams?.join(', ') ?? resolvedSkills.team_context.team_id}
+                          {resolvedSkills.team_context.step ? ` (${resolvedSkills.team_context.step})` : ''}
+                          {resolvedSkills.team_context.name ? `: ${resolvedSkills.team_context.name}` : ''}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {(resolvedSkills.active ?? []).map((sk) => (
+                        <span
+                          key={sk.name}
+                          className="px-2 py-0.5 rounded-md bg-black/10 dark:bg-white/10 font-mono text-[10px] text-[var(--text-primary)]"
+                          title={sk.why_now ?? sk.matched_by ?? sk.mode}
+                        >
+                          {sk.name} ({sk.mode})
+                        </span>
+                      ))}
+                    </div>
+                    {resolvedSkills.best_git_refs && resolvedSkills.best_git_refs.length > 0 && (
+                      <div className="text-[11px] text-[var(--text-muted)]">
+                        Rank #1 Git Ref:{' '}
+                        <a
+                          href={resolvedSkills.best_git_refs[0].url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="underline text-[var(--text-primary)] font-mono"
+                        >
+                          {resolvedSkills.best_git_refs[0].repo}
+                        </a>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <div className="text-[var(--text-muted)]">Skill resolver unavailable for {selectedCmd}.</div>
+                )}
+              </div>
+            )}
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

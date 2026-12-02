@@ -68,6 +68,25 @@ Developer (Human Authority & Final Sign-Off)
 | **Computer Vision (CV)** | Teams 1, 2, 4, 5, 7, 8, 9, 10, 11, 14 | Dataset labeling/augmentation, detection/segmentation/VLM pipelines, FPS/latency benchmarks |
 | **Operating System (OS) / Systems** | Teams 1, 2, 4, 5, 6, 7, 8, 11, 14 | Kernel/scheduler/MMU/driver LLD, HAL, QEMU/VM test harness, memory-safety & privilege audits |
 
+### 1:1 Slash Command ↔ Team ↔ Step ↔ Best Git Reference Matrix
+
+| Direct Team Command | Paired Workflow Command(s) | Ecosystem Step | Playbook Reference | Rank #1 Best-Stars Git Reference |
+|---|---|---|---|---|
+| `/team-1-ca-agent` | `/task-ca-agent`, `/dashboard-ca-agent`, `/change-request-ca-agent` | Step 4 | `02-discovery-design-dev-teams.md` & `06-kanban-gsheet-and-token-ops.md` | [`paperclipai/paperclip`](https://github.com/paperclipai/paperclip) (`Tier 2`) |
+| `/team-2-ca-agent` | `/plan-ca-agent`, `/spec-check-ca-agent`, `/change-request-ca-agent` | Steps 1–2 | `02-discovery-design-dev-teams.md` | [`upstash/context7`](https://github.com/upstash/context7) (`Tier 1`) |
+| `/team-3-ca-agent` | `/run-ca-agent` | Step 3 | `02-discovery-design-dev-teams.md` | [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills) (`Tier 1`) |
+| `/team-4-ca-agent` | `/implement-ca-agent`, `/tdd-ca-agent`, `/run-ca-agent` | Step 3 & Step 5 | `02-discovery-design-dev-teams.md` | [`anthropics/skills`](https://github.com/anthropics/skills) (`Tier 1`) |
+| `/team-5-ca-agent` | `/testing-ca-agent`, `/tdd-ca-agent` | Step 6a | `03-testing-security-review-qa-ops-teams.md` | [`microsoft/playwright`](https://github.com/microsoft/playwright) (`Tier 1`) |
+| `/team-6-ca-agent` | `/security-audit-ca-agent` | Step 6b | `08-production-security-geo-checklist.md` | [`semgrep/semgrep`](https://github.com/semgrep/semgrep) (`Tier 1`) |
+| `/team-7-ca-agent` | `/review-ca-agent`, `/gitlogs-ca-agent` | Step 6c | `03-testing-security-review-qa-ops-teams.md` | [`alibaba/open-code-review`](https://github.com/alibaba/open-code-review) (`Tier 2`) |
+| `/team-8-ca-agent` | `/verify-ca-agent`, `/spec-check-ca-agent` | Step 6d | `03-testing-security-review-qa-ops-teams.md` | [`microsoft/playwright`](https://github.com/microsoft/playwright) (`Tier 1`) |
+| `/team-9-ca-agent` | `/release-check-ca-agent` | Step 8 | `08-production-security-geo-checklist.md` | [`aquasecurity/trivy`](https://github.com/aquasecurity/trivy) (`Tier 1`) |
+| `/team-10-ca-agent` | `/errorlogs-ca-agent`, `/gitlogs-ca-agent` | Step 9 | `03-testing-security-review-qa-ops-teams.md` | [`gitleaks/gitleaks`](https://github.com/gitleaks/gitleaks) (`Tier 1`) |
+| `/team-11-ca-agent` | `/handoff-ca-agent` | Step 7 | `04-docs-business-marketing-teams.md` | [`cathrynlavery/diagram-design`](https://github.com/cathrynlavery/diagram-design) (`Tier 3`) |
+| `/team-12-ca-agent` | `/plan-ca-agent`, `/dashboard-ca-agent` | Step 1 & Step 9 | `04-docs-business-marketing-teams.md` | [`recharts/recharts`](https://github.com/recharts/recharts) (`Tier 2`) |
+| `/team-13-ca-agent` | `/plan-ca-agent` | Step 1, 7, 9 | `04-docs-business-marketing-teams.md` | [`Auriti-Labs/geo-optimizer-skill`](https://github.com/Auriti-Labs/geo-optimizer-skill) (`Tier 3`) |
+| `/team-14-ca-agent` | `/activate-ca-agent`, `/team-ecosystem-ca-agent`, `/handoff-ca-agent`, `/release-check-ca-agent` | Steps 0–9 | `01-hierarchy-and-auto-triggers.md` | [`anthropics/skills`](https://github.com/anthropics/skills) (`Tier 1`) |
+
 ---
 
 ## 3. Team 14 — Manual Workflow Guider Agent

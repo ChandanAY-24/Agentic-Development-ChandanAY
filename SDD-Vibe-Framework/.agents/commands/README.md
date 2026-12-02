@@ -115,3 +115,5 @@ Standardized Report to Chat & UI`"]):::report
 | **`/errorlogs-ca-agent`** | Diagnostics | Structured runtime error and diagnostic log analysis. | Root cause triage, reproduction test case. |
 | **`/gitlogs-ca-agent`** | Diagnostics | Git history, commit traceability, and branch state check. | Commit hash audit, DD-MM-YYYY dates verified. |
 | **`/handoff-ca-agent`** | Handoff | Verifiable engineering handoff report generation. | Complete handoff dossier for engineering team. |
+| **`/dashboard-ca-agent`** | Telemetry | Live Project Dashboard (`:3000` UI + `:4000` API). | Health check + observed URLs. |
+| **`/team-1-ca-agent` .. `/team-14-ca-agent`** | Team Direct (14) | 1:1 direct JIT invocation of Teams 1–14 in `agentic-team-ecosystem`. | `resolve_skills.py --team team-N` + Rank #1 Git ref. |

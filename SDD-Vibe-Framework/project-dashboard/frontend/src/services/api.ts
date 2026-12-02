@@ -5,6 +5,7 @@ import {
   Member,
   Project,
   ProjectUpdate,
+  SkillResolutionResult,
   Task,
   TaskStatus,
   TeamBoard,
@@ -84,4 +85,12 @@ export const api = {
       '/settings/test-db',
       { method: 'POST', body: JSON.stringify({ dbProvider, databaseUrl }) }
     ),
+  resolveSkills: (params: { command?: string; team?: string; track?: string; fde?: boolean }) => {
+    const qs = new URLSearchParams();
+    if (params.command) qs.set('command', params.command);
+    if (params.team) qs.set('team', params.team);
+    if (params.track) qs.set('track', params.track);
+    if (params.fde) qs.set('fde', '1');
+    return request<SkillResolutionResult>(`/workspace/skills?${qs.toString()}`);
+  },
 };

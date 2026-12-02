@@ -52,6 +52,19 @@ Registry of portable agent skills and third-party skills installation policy.
 | `release-validator` | `.agents/skills/release-validator/` | Verifies all quality gates before production deployments (`docs/release-checklist.md`). |
 | `agentic-team-ecosystem` | `.agents/skills/agentic-team-ecosystem/` | Optional default-installed 14-team Agentic AI Development Ecosystem (auto-triggers across SaaS, E-commerce, Brand, Software, App, ML/DL/DS, CV, and OS builds). |
 
+### 2.1 Deterministic Phase, Command & File-Event Skill Trigger Matrix
+
+Machine-readable source of truth: [`.agents/skills/skill-triggers.json`](../.agents/skills/skill-triggers.json) · CLI resolver: `python scripts/resolve_skills.py`.
+
+| Phase / Moment | Triggering Command(s) | Active Core Skills (Mode 1) | Conditional / Dormant Rules |
+|---|---|---|---|
+| **Phase 0: Intake & Activation** | `/activate-ca-agent`, `SessionStart` | `documentation-sync`, `workflow-deployment-guider` | All build/audit/eval skills stay dormant. |
+| **Phase 1: Discovery & Plan** | `/plan-ca-agent` | `requirements-analysis`, `workflow-deployment-guider`, `prd-writer`, `architecture-review`, `task-planner`, `spec-validator` | `adlc-evals` only if `ADLC`/`HYBRID`; `fde-engagement` only if `FDE` overlay active. |
+| **Phase 2: Frontend Sensory Demo** | `/run-ca-agent` | `ui-fidelity-review`, `accessibility-auditor`, `workflow-deployment-guider`, `debugging-analyst` *(on error)* | `tdd-enforcer`, `security-auditor`, `release-validator` stay dormant during Stage A UI discovery. |
+| **Phase 3: Spec Lock & TDD** | `/tdd-ca-agent`, `/implement-ca-agent`, `/task-ca-agent`, `/testing-ca-agent` | `spec-validator`, `tdd-enforcer`, `task-planner`, `api-contract-review` *(API)*, `database-migration-review` *(DB)*, `ui-fidelity-review` *(UI)* | `adlc-evals` & `ml-evaluation` only if `ADLC`/`HYBRID`; `performance-profiler` on NFR budgets. |
+| **Phase 4: Audit, Verify & Ship** | `/review-ca-agent`, `/security-audit-ca-agent`, `/verify-ca-agent`, `/release-check-ca-agent`, `/handoff-ca-agent` | `code-reviewer`, `security-auditor`, `spec-validator`, `accessibility-auditor`, `performance-profiler`, `documentation-sync`, `release-validator`, `workflow-deployment-guider` | `fde-engagement` only if `FDE` overlay active; `adlc-evals` & `ml-evaluation` only if `ADLC`/`HYBRID`. |
+| **Cross-Phase Diagnostics & CR** | `/errorlogs-ca-agent`, `/spec-check-ca-agent`, `/change-request-ca-agent` | `debugging-analyst` (`/errorlogs-ca-agent`), `spec-validator` + `documentation-sync` (`/spec-check-ca-agent`), `spec-validator` + `architecture-review` + `documentation-sync` (`/change-request-ca-agent`) | `agentic-team-ecosystem` triggers **only** on explicit `/team-ecosystem-ca-agent`. |
+
 ---
 
 ## 3. Zero-Confusion Universal Skill Activation Policy (Core, Antigravity, Vercel, Claude & GitHub)
