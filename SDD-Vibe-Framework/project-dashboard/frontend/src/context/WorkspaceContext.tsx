@@ -1,9 +1,11 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { EMPTY_SNAPSHOT } from '../data/seed';
-import { api } from '../services/api';
+import { api, getStoredApiToken, setStoredApiToken } from '../services/api';
 import {
+  ChatEnginePreference,
   ChatMessage,
   Meeting,
+  MeetingProvider,
   Member,
   Project,
   ProjectUpdate,
@@ -41,25 +43,65 @@ interface WorkspaceContextValue {
   errorToast: string | null;
   dismissError: () => void;
   isSignedIn: boolean;
-  signIn: (email?: string) => void;
+  authRequired: boolean;
+  signIn: (email?: string, apiToken?: string) => void;
   signOut: () => void;
   refresh: () => Promise<void>;
   syncWorkspace: () => Promise<void>;
   createProject: (payload: Omit<Project, 'id' | 'updatedAt'>) => Promise<void>;
   updateProject: (projectId: string, patch: Partial<Pick<Project, 'status' | 'progress' | 'branch' | 'specStatus'>>) => Promise<void>;
+  deleteProject: (projectId: string) => Promise<void>;
   addProjectUpdate: (projectId: string, payload: Omit<ProjectUpdate, 'id' | 'projectId' | 'createdAt'>) => Promise<void>;
   createTask: (payload: Omit<Task, 'id'>) => Promise<void>;
   moveTaskStatus: (taskId: string, status: TaskStatus) => Promise<void>;
   rescheduleTask: (taskId: string, dueDate: string, label?: string) => Promise<void>;
-  createMeeting: (payload: Omit<Meeting, 'id'>) => Promise<void>;
+  deleteTask: (taskId: string) => Promise<void>;
+  createMeeting: (payload: Omit<Meeting, 'id'> & { autoProvision?: boolean }) => Promise<void>;
+  updateMeeting: (
+    meetingId: string,
+    patch: Partial<
+      Pick<
+        Meeting,
+        | 'status'
+        | 'actionItems'
+        | 'completedActionItems'
+        | 'provider'
+        | 'meetingUrl'
+        | 'externalMeetingId'
+        | 'passcode'
+        | 'locationLabel'
+        | 'recordingUrl'
+        | 'embeddable'
+        | 'presentationMode'
+      >
+    >
+  ) => Promise<void>;
+  provisionMeeting: (meetingId: string, provider?: MeetingProvider, presentationMode?: boolean) => Promise<void>;
+  deleteMeeting: (meetingId: string) => Promise<void>;
+  toggleMeetingsEnabled: (enabled: boolean) => Promise<void>;
   toggleMeetingActionItem: (meetingId: string, index: number) => void;
   logTokenEvent: (payload: Omit<TokenEvent, 'id' | 'costUsd' | 'createdAt'>) => Promise<void>;
   updateSettings: (settings: WorkspaceSettings) => Promise<void>;
-  sendChatMessage: (content: string) => Promise<void>;
+  sendChatMessage: (
+    content: string,
+    options?: { projectRoot?: string; engineMode?: ChatEnginePreference; includeLogs?: boolean; threadId?: string }
+  ) => Promise<void>;
+  confirmChatIntent: (messageId: string, optionId: string, projectRoot?: string) => Promise<void>;
   clearChat: () => Promise<void>;
-  createTeamBoard: (payload: Omit<TeamBoard, 'id'>) => Promise<void>;
+  createTeamBoard: (payload: Omit<TeamBoard, 'id'>) => Promise<TeamBoard>;
+  updateTeamBoard: (boardId: string, patch: Partial<Omit<TeamBoard, 'id'>>) => Promise<void>;
+  deleteTeamBoard: (boardId: string) => Promise<void>;
   createMember: (payload: Pick<Member, 'name' | 'role' | 'kind' | 'accentColor' | 'defaultTier'>) => Promise<void>;
-  logTrackedTime: (projectId: string, seconds: number) => void;
+  updateMember: (memberId: string, patch: Partial<Pick<Member, 'status' | 'role' | 'defaultTier'>>) => Promise<void>;
+  deleteMember: (memberId: string) => Promise<void>;
+  updateFeatureStatus: (featureId: string, status: string) => Promise<void>;
+  logTrackedTime: (projectId: string, seconds: number, taskTitle?: string) => void;
+  trackerRunning: boolean;
+  trackerSeconds: number;
+  trackerTaskId: string;
+  setTrackerTaskId: (taskId: string) => void;
+  toggleTracker: () => void;
+  stopAndLogTracker: () => void;
   resetWorkspaceData: () => void;
 }
 
@@ -82,6 +124,7 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
   const [teamBoards, setTeamBoards] = useState<TeamBoard[]>([]);
   const [undoToast, setUndoToast] = useState<UndoToastState | null>(null);
   const [errorToast, setErrorToast] = useState<string | null>(null);
+  const [authRequired, setAuthRequired] = useState(false);
   const [isSignedIn, setIsSignedIn] = useState<boolean>(() => {
     try {
       return localStorage.getItem('tandeo.signed_in') !== 'false';
@@ -89,6 +132,63 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       return true;
     }
   });
+
+  const [trackerMeta, setTrackerMeta] = useState<{
+    running: boolean;
+    startedAtMs: number | null;
+    accumulatedSec: number;
+    taskId: string;
+  }>(() => {
+    try {
+      const raw = localStorage.getItem('tandeo.time_tracker');
+      if (raw) {
+        const parsed = JSON.parse(raw) as {
+          running?: boolean;
+          startedAtMs?: number | null;
+          accumulatedSec?: number;
+          taskId?: string;
+        };
+        return {
+          running: Boolean(parsed.running),
+          startedAtMs: typeof parsed.startedAtMs === 'number' ? parsed.startedAtMs : null,
+          accumulatedSec: Number(parsed.accumulatedSec ?? 0),
+          taskId: String(parsed.taskId ?? ''),
+        };
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return { running: false, startedAtMs: null, accumulatedSec: 0, taskId: '' };
+  });
+  const [trackerNowMs, setTrackerNowMs] = useState(() => Date.now());
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('tandeo.time_tracker', JSON.stringify(trackerMeta));
+    } catch {
+      // ignore storage errors
+    }
+  }, [trackerMeta]);
+
+  useEffect(() => {
+    if (!trackerMeta.running) return;
+    const id = window.setInterval(() => setTrackerNowMs(Date.now()), 1000);
+    return () => window.clearInterval(id);
+  }, [trackerMeta.running]);
+
+  useEffect(() => {
+    if (!trackerMeta.taskId && snapshot.tasks[0]?.id) {
+      setTrackerMeta((prev) => (prev.taskId ? prev : { ...prev, taskId: snapshot.tasks[0].id }));
+    }
+  }, [trackerMeta.taskId, snapshot.tasks]);
+
+  const trackerSeconds = useMemo(() => {
+    if (!trackerMeta.running || trackerMeta.startedAtMs === null) {
+      return trackerMeta.accumulatedSec;
+    }
+    const delta = Math.max(0, Math.floor((trackerNowMs - trackerMeta.startedAtMs) / 1000));
+    return trackerMeta.accumulatedSec + delta;
+  }, [trackerMeta, trackerNowMs]);
 
   const showUndo = useCallback((message: string, onUndo: () => void) => {
     const id = `undo-${Date.now()}`;
@@ -111,6 +211,17 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
 
   const refresh = useCallback(async () => {
     try {
+      const health = await api.getHealth().catch(() => null);
+      if (health?.authRequired) {
+        setAuthRequired(true);
+        if (!getStoredApiToken()) {
+          setIsSignedIn(false);
+          setBackendOnline(true);
+          return;
+        }
+      } else if (health) {
+        setAuthRequired(false);
+      }
       const data = await api.getBootstrap();
       setSnapshot(data);
       setChatMessages(data.chatMessages ?? []);
@@ -329,16 +440,88 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     });
   };
 
-  const createMeeting = async (payload: Omit<Meeting, 'id'>) => {
+  const createMeeting = async (payload: Omit<Meeting, 'id'> & { autoProvision?: boolean }) => {
     const temp: Meeting = { ...payload, id: `meet-${Date.now()}` };
     setSnapshot((prev) => ({ ...prev, meetings: [...prev.meetings, temp] }));
     if (backendOnline) {
-      const created = await api.createMeeting(payload);
+      try {
+        const created = await api.createMeeting(payload);
+        setSnapshot((prev) => ({
+          ...prev,
+          meetings: prev.meetings.map((m) => (m.id === temp.id ? created : m)),
+        }));
+      } catch (err) {
+        setSnapshot((prev) => ({
+          ...prev,
+          meetings: prev.meetings.filter((m) => m.id !== temp.id),
+        }));
+        reportError(err, 'Failed to create meeting');
+        throw err;
+      }
+    }
+  };
+
+  const updateMeeting = async (
+    meetingId: string,
+    patch: Partial<
+      Pick<
+        Meeting,
+        | 'status'
+        | 'actionItems'
+        | 'completedActionItems'
+        | 'provider'
+        | 'meetingUrl'
+        | 'externalMeetingId'
+        | 'passcode'
+        | 'locationLabel'
+        | 'recordingUrl'
+        | 'embeddable'
+        | 'presentationMode'
+      >
+    >
+  ) => {
+    const prevMeeting = snapshot.meetings.find((m) => m.id === meetingId);
+    setSnapshot((prev) => ({
+      ...prev,
+      meetings: prev.meetings.map((m) => (m.id === meetingId ? { ...m, ...patch } : m)),
+    }));
+    if (backendOnline) {
+      try {
+        const updated = await api.updateMeeting(meetingId, patch);
+        setSnapshot((prev) => ({
+          ...prev,
+          meetings: prev.meetings.map((m) => (m.id === meetingId ? updated : m)),
+        }));
+      } catch (err) {
+        if (prevMeeting) {
+          setSnapshot((prev) => ({
+            ...prev,
+            meetings: prev.meetings.map((m) => (m.id === meetingId ? prevMeeting : m)),
+          }));
+        }
+        reportError(err, 'Failed to update meeting');
+        throw err;
+      }
+    }
+  };
+
+  const provisionMeeting = async (meetingId: string, provider?: MeetingProvider, presentationMode?: boolean) => {
+    if (!backendOnline) return;
+    try {
+      const updated = await api.provisionMeeting(meetingId, { provider, presentationMode });
       setSnapshot((prev) => ({
         ...prev,
-        meetings: prev.meetings.map((m) => (m.id === temp.id ? created : m)),
+        meetings: prev.meetings.map((m) => (m.id === meetingId ? updated : m)),
       }));
+    } catch (err) {
+      reportError(err, 'Failed to provision meeting link');
+      throw err;
     }
+  };
+
+  const toggleMeetingsEnabled = async (enabled: boolean) => {
+    const nextSettings = { ...snapshot.settings, meetingsEnabled: enabled };
+    await updateSettings(nextSettings);
   };
 
   const toggleMeetingActionItem = (meetingId: string, index: number) => {
@@ -400,7 +583,10 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }
   };
 
-  const sendChatMessage = async (content: string) => {
+  const sendChatMessage = async (
+    content: string,
+    options?: { projectRoot?: string; engineMode?: ChatEnginePreference; includeLogs?: boolean; threadId?: string }
+  ) => {
     const trimmed = content.trim();
     if (!trimmed) return;
     const senderId = snapshot.members.find((m) => m.kind === 'human')?.id ?? snapshot.members[0]?.id ?? 'mem-lead';
@@ -410,12 +596,22 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
       senderId,
       content: trimmed,
       kind: 'text',
+      threadId: options?.threadId ?? 'main',
       createdAt: new Date().toISOString(),
     };
     setChatMessages((prev) => [...prev, msg]);
     if (backendOnline) {
       try {
-        const res = await api.postChatMessage({ senderId, content: trimmed, kind: 'text', durationSec: 0 });
+        const res = await api.postChatMessage({
+          senderId,
+          content: trimmed,
+          kind: 'text',
+          durationSec: 0,
+          threadId: options?.threadId ?? 'main',
+          projectRoot: options?.projectRoot,
+          engineMode: options?.engineMode,
+          includeLogs: options?.includeLogs,
+        });
         setChatMessages((prev) => {
           const updated = prev.map((m) => (m.id === tempId ? { ...m, id: res.id, createdAt: res.createdAt } : m));
           if (res.reply && !updated.some((m) => m.id === res.reply!.id)) {
@@ -423,12 +619,29 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           }
           return updated;
         });
-        if (trimmed.startsWith('/task') || trimmed.startsWith('/sync')) {
+        if (trimmed.startsWith('/task') || trimmed.startsWith('/sync') || trimmed.startsWith('/develop')) {
           void refresh();
         }
       } catch {
         // keep optimistic local message if request fails
       }
+    }
+  };
+
+  const confirmChatIntent = async (messageId: string, optionId: string, projectRoot?: string) => {
+    if (!backendOnline) return;
+    try {
+      const res = await api.confirmChatIntent({ messageId, optionId, projectRoot });
+      setChatMessages((prev) => {
+        const next = prev.map((m) => (m.id === messageId ? { ...m, intentGate: res.intentGate } : m));
+        if (res.reply && !next.some((m) => m.id === res.reply!.id)) {
+          return [...next, res.reply];
+        }
+        return next;
+      });
+      void refresh();
+    } catch {
+      // ignore if backend fails
     }
   };
 
@@ -439,12 +652,137 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }
   };
 
-  const createTeamBoard = async (payload: Omit<TeamBoard, 'id'>) => {
+  const createTeamBoard = async (payload: Omit<TeamBoard, 'id'>): Promise<TeamBoard> => {
     const temp: TeamBoard = { ...payload, id: `board-${Date.now()}` };
     setTeamBoards((prev) => [...prev, temp]);
     if (backendOnline) {
-      const created = await api.createTeamBoard(payload).catch(() => temp);
-      setTeamBoards((prev) => prev.map((b) => (b.id === temp.id ? created : b)));
+      try {
+        const created = await api.createTeamBoard(payload);
+        setTeamBoards((prev) => prev.map((b) => (b.id === temp.id ? created : b)));
+        return created;
+      } catch (err) {
+        reportError(err, 'Failed to create board');
+      }
+    }
+    return temp;
+  };
+
+  const updateTeamBoard = async (boardId: string, patch: Partial<Omit<TeamBoard, 'id'>>) => {
+    setTeamBoards((prev) => prev.map((b) => (b.id === boardId ? { ...b, ...patch } : b)));
+    if (backendOnline) {
+      try {
+        const updated = await api.updateTeamBoard(boardId, patch);
+        setTeamBoards((prev) => prev.map((b) => (b.id === boardId ? updated : b)));
+      } catch (err) {
+        reportError(err, 'Failed to update board');
+        void refresh();
+      }
+    }
+  };
+
+  const deleteTeamBoard = async (boardId: string) => {
+    setTeamBoards((prev) => prev.filter((b) => b.id !== boardId));
+    if (backendOnline) {
+      try {
+        await api.deleteTeamBoard(boardId);
+      } catch (err) {
+        reportError(err, 'Failed to delete board');
+        void refresh();
+      }
+    }
+  };
+
+  const deleteProject = async (projectId: string) => {
+    setSnapshot((prev) => ({
+      ...prev,
+      projects: prev.projects.filter((p) => p.id !== projectId),
+      tasks: prev.tasks.filter((t) => t.projectId !== projectId),
+      updates: prev.updates.filter((u) => u.projectId !== projectId),
+    }));
+    if (backendOnline) {
+      try {
+        await api.deleteProject(projectId);
+      } catch (err) {
+        reportError(err, 'Failed to delete project');
+        void refresh();
+      }
+    }
+  };
+
+  const deleteTask = async (taskId: string) => {
+    setSnapshot((prev) => ({
+      ...prev,
+      tasks: prev.tasks.filter((t) => t.id !== taskId),
+    }));
+    if (backendOnline) {
+      try {
+        await api.deleteTask(taskId);
+      } catch (err) {
+        reportError(err, 'Failed to delete task');
+        void refresh();
+      }
+    }
+  };
+
+  const deleteMeeting = async (meetingId: string) => {
+    setSnapshot((prev) => ({
+      ...prev,
+      meetings: prev.meetings.filter((m) => m.id !== meetingId),
+    }));
+    if (backendOnline) {
+      try {
+        await api.deleteMeeting(meetingId);
+      } catch (err) {
+        reportError(err, 'Failed to delete meeting');
+        void refresh();
+      }
+    }
+  };
+
+  const updateMember = async (
+    memberId: string,
+    patch: Partial<Pick<Member, 'status' | 'role' | 'defaultTier'>>
+  ) => {
+    setSnapshot((prev) => ({
+      ...prev,
+      members: prev.members.map((m) => (m.id === memberId ? { ...m, ...patch } : m)),
+    }));
+    if (backendOnline) {
+      try {
+        const updated = await api.updateMember(memberId, patch);
+        setSnapshot((prev) => ({
+          ...prev,
+          members: prev.members.map((m) => (m.id === memberId ? { ...m, ...updated } : m)),
+        }));
+      } catch (err) {
+        reportError(err, 'Failed to update member');
+        void refresh();
+      }
+    }
+  };
+
+  const deleteMember = async (memberId: string) => {
+    setSnapshot((prev) => ({
+      ...prev,
+      members: prev.members.filter((m) => m.id !== memberId),
+    }));
+    if (backendOnline) {
+      try {
+        await api.deleteMember(memberId);
+      } catch (err) {
+        reportError(err, 'Failed to delete member');
+        void refresh();
+      }
+    }
+  };
+
+  const updateFeatureStatus = async (featureId: string, status: string) => {
+    if (!backendOnline) return;
+    try {
+      await api.updateFeatureStatus(featureId, status);
+      await refresh();
+    } catch (err) {
+      reportError(err, 'Failed to update feature status');
     }
   };
 
@@ -479,28 +817,85 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     }
   };
 
-  const logTrackedTime = (projectId: string, seconds: number) => {
-    const mins = Math.max(1, Math.round(seconds / 60));
-    const hoursAdded = Number((seconds / 3600).toFixed(1));
+  const logTrackedTime = (projectId: string, seconds: number, taskTitle?: string) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    const label = mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+    const hoursAdded = Math.max(0.01, Number((seconds / 3600).toFixed(2)));
     const proj = snapshot.projects.find((p) => p.id === projectId);
     setSnapshot((prev) => ({
       ...prev,
       projects: prev.projects.map((p) =>
-        p.id === projectId ? { ...p, loggedHours: (p.loggedHours ?? 0) + hoursAdded } : p
+        p.id === projectId ? { ...p, loggedHours: Number(((p.loggedHours ?? 0) + hoursAdded).toFixed(2)) } : p
       ),
     }));
-    showUndo(`Logged ${mins}m to ${proj?.name ?? 'Studio'}`, () => {
+    if (backendOnline) {
+      const summary = taskTitle
+        ? `Time Tracker: logged ${label} on "${taskTitle}"`
+        : `Time Tracker: logged ${label}`;
+      void addProjectUpdate(projectId, {
+        authorId: snapshot.members[0]?.id ?? 'mem-lead',
+        updateType: 'milestone',
+        summary,
+      }).catch((err) => reportError(err, 'Failed to persist tracked time'));
+    }
+    showUndo(`Logged ${label} to ${proj?.name ?? 'Studio'}`, () => {
       setSnapshot((prev) => ({
         ...prev,
         projects: prev.projects.map((p) =>
-          p.id === projectId ? { ...p, loggedHours: Math.max(0, (p.loggedHours ?? 0) - hoursAdded) } : p
+          p.id === projectId
+            ? { ...p, loggedHours: Math.max(0, Number(((p.loggedHours ?? 0) - hoursAdded).toFixed(2))) }
+            : p
         ),
       }));
       setUndoToast(null);
     });
   };
 
-  const signIn = (email?: string) => {
+  const setTrackerTaskId = (taskId: string) => {
+    setTrackerMeta((prev) => ({ ...prev, taskId }));
+  };
+
+  const toggleTracker = () => {
+    const now = Date.now();
+    setTrackerNowMs(now);
+    setTrackerMeta((prev) => {
+      if (prev.running && prev.startedAtMs !== null) {
+        const delta = Math.max(0, Math.floor((now - prev.startedAtMs) / 1000));
+        return {
+          ...prev,
+          running: false,
+          startedAtMs: null,
+          accumulatedSec: prev.accumulatedSec + delta,
+        };
+      }
+      return {
+        ...prev,
+        running: true,
+        startedAtMs: now,
+      };
+    });
+  };
+
+  const stopAndLogTracker = () => {
+    const task = snapshot.tasks.find((t) => t.id === trackerMeta.taskId) ?? snapshot.tasks[0];
+    const targetProject =
+      snapshot.projects.find((p) => p.id === task?.projectId) ?? snapshot.projects[0];
+    if (trackerSeconds > 0 && targetProject) {
+      logTrackedTime(targetProject.id, trackerSeconds, task?.title);
+    }
+    setTrackerMeta((prev) => ({
+      ...prev,
+      running: false,
+      startedAtMs: null,
+      accumulatedSec: 0,
+    }));
+  };
+
+  const signIn = (email?: string, apiToken?: string) => {
+    if (apiToken !== undefined) {
+      setStoredApiToken(apiToken);
+    }
     if (email) {
       setSnapshot((prev) => ({
         ...prev,
@@ -513,10 +908,12 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     } catch {
       // ignore
     }
+    void refresh();
   };
 
   const signOut = () => {
     setIsSignedIn(false);
+    setStoredApiToken('');
     try {
       localStorage.setItem('tandeo.signed_in', 'false');
     } catch {
@@ -555,25 +952,44 @@ export const WorkspaceProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         errorToast,
         dismissError,
         isSignedIn,
+        authRequired,
         signIn,
         signOut,
         refresh,
         syncWorkspace,
         createProject,
         updateProject,
+        deleteProject,
         addProjectUpdate,
         createTask,
         moveTaskStatus,
         rescheduleTask,
+        deleteTask,
         createMeeting,
+        updateMeeting,
+        provisionMeeting,
+        deleteMeeting,
+        toggleMeetingsEnabled,
         toggleMeetingActionItem,
         logTokenEvent,
         updateSettings,
         sendChatMessage,
+        confirmChatIntent,
         clearChat,
         createTeamBoard,
+        updateTeamBoard,
+        deleteTeamBoard,
         createMember,
+        updateMember,
+        deleteMember,
+        updateFeatureStatus,
         logTrackedTime,
+        trackerRunning: trackerMeta.running,
+        trackerSeconds,
+        trackerTaskId: trackerMeta.taskId,
+        setTrackerTaskId,
+        toggleTracker,
+        stopAndLogTracker,
         resetWorkspaceData,
       }}
     >

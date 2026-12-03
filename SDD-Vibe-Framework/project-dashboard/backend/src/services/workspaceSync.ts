@@ -220,6 +220,9 @@ export function startWorkspaceWatcher(
   const watchTargets = [
     path.join(normalizedRoot, 'docs'),
     path.join(normalizedRoot, 'docs', 'features'),
+    path.join(normalizedRoot, 'docs', 'adrs'),
+    path.join(normalizedRoot, 'docs', 'changes'),
+    path.join(normalizedRoot, 'docs', 'approvals'),
     path.join(normalizedRoot, '.agents', 'commands'),
     path.join(normalizedRoot, 'logs'),
     path.join(normalizedRoot, '.git', 'logs'),

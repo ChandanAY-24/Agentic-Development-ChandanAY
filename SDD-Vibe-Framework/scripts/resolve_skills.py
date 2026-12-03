@@ -101,6 +101,14 @@ def resolve_skills(
         team_context = {"command": norm_cmd, **ccfg}
         if ccfg.get("best_git_ref"):
             best_git_refs.append(ccfg["best_git_ref"])
+    elif norm_cmd:
+        for tid, tcfg in team_map.items():
+            if (tcfg.get("command") or "").strip().lower() == norm_cmd.lower():
+                team_context = {"team_id": tid, **tcfg}
+                if tcfg.get("best_git_ref"):
+                    best_git_refs.append(tcfg["best_git_ref"])
+                effective_commands.extend(tcfg.get("paired_commands", []))
+                break
 
     active: list[dict[str, Any]] = []
     dormant: list[dict[str, Any]] = []

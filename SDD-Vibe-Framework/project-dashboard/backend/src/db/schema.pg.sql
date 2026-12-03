@@ -44,7 +44,15 @@ CREATE TABLE IF NOT EXISTS meetings (
   attendee_ids TEXT NOT NULL,
   session_tokens INTEGER NOT NULL DEFAULT 0,
   action_items TEXT NOT NULL,
-  completed_action_items TEXT NOT NULL DEFAULT '[]'
+  completed_action_items TEXT NOT NULL DEFAULT '[]',
+  provider TEXT NOT NULL DEFAULT 'custom',
+  meeting_url TEXT NOT NULL DEFAULT '',
+  external_meeting_id TEXT NOT NULL DEFAULT '',
+  passcode TEXT NOT NULL DEFAULT '',
+  location_label TEXT NOT NULL DEFAULT 'Video call',
+  recording_url TEXT NOT NULL DEFAULT '',
+  embeddable BOOLEAN NOT NULL DEFAULT FALSE,
+  presentation_mode BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 CREATE TABLE IF NOT EXISTS members (
@@ -84,6 +92,12 @@ CREATE TABLE IF NOT EXISTS chat_messages (
   content TEXT NOT NULL,
   kind TEXT NOT NULL DEFAULT 'text',
   duration_sec INTEGER NOT NULL DEFAULT 0,
+  thread_id TEXT NOT NULL DEFAULT 'main',
+  target_agent TEXT,
+  mode TEXT NOT NULL DEFAULT 'deterministic',
+  citations_json TEXT,
+  intent_gate_json TEXT,
+  tokens_used INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL
 );
 
@@ -101,3 +115,4 @@ CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status);
 CREATE INDEX IF NOT EXISTS idx_token_events_project_id ON token_events(project_id);
 CREATE INDEX IF NOT EXISTS idx_token_events_created_at ON token_events(created_at);
 CREATE INDEX IF NOT EXISTS idx_chat_messages_created_at ON chat_messages(created_at);
+CREATE INDEX IF NOT EXISTS idx_chat_messages_thread_id ON chat_messages(thread_id);

@@ -4,14 +4,15 @@ import { useWorkspace } from '../context/WorkspaceContext';
 import { useAppearance } from '../context/AppearanceContext';
 
 export const SignInPage: React.FC = () => {
-  const { snapshot, signIn } = useWorkspace();
+  const { snapshot, authRequired, signIn } = useWorkspace();
   const { appearance, toggleTheme } = useAppearance();
   const [email, setEmail] = useState(snapshot.settings.email || 'dev@local.workspace');
   const [password, setPassword] = useState('••••••••••••');
+  const [apiToken, setApiToken] = useState('');
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    signIn(email);
+    signIn(email, apiToken || undefined);
   };
 
   const parts = (snapshot.settings.workspaceRoot || '').replace(/\\/g, '/').split('/').filter(Boolean);
@@ -32,6 +33,20 @@ export const SignInPage: React.FC = () => {
               <div className="text-xs text-[var(--text-muted)]">Studio Workspace &amp; Telemetry</div>
             </div>
           </div>
+          {authRequired && (
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-[var(--text-secondary)]">Dashboard API Token</label>
+              <input
+                type="password"
+                required
+                value={apiToken}
+                onChange={(e) => setApiToken(e.target.value)}
+                placeholder="Enter DASHBOARD_API_TOKEN..."
+                className="w-full px-3.5 py-2.5 rounded-xl glass-panel-subtle text-sm font-mono text-[var(--text-primary)] outline-none focus:border-[var(--accent-strong)]"
+              />
+            </div>
+          )}
+
           <button
             type="button"
             onClick={toggleTheme}
@@ -74,6 +89,20 @@ export const SignInPage: React.FC = () => {
               />
             </div>
           </div>
+
+          {authRequired && (
+            <div className="space-y-1.5">
+              <label className="text-xs font-medium text-[var(--text-secondary)]">Dashboard API Token</label>
+              <input
+                type="password"
+                required
+                value={apiToken}
+                onChange={(e) => setApiToken(e.target.value)}
+                placeholder="Enter DASHBOARD_API_TOKEN..."
+                className="w-full px-3.5 py-2.5 rounded-xl glass-panel-subtle text-sm font-mono text-[var(--text-primary)] outline-none focus:border-[var(--accent-strong)]"
+              />
+            </div>
+          )}
 
           <button
             type="submit"

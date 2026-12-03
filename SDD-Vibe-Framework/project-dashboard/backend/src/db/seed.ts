@@ -16,6 +16,14 @@ export function buildDefaultSettings(explicitRoot?: string) {
     monthlyUsdBudget: 45,
     leanTargetPct: 65,
     glassBlurIntensity: 'medium',
+    meetingsEnabled: false,
+    customMeetBaseUrl: '',
+    notifications: {
+      mentions: true,
+      meetingReminders: true,
+      budgetAlerts: true,
+      weeklyDigest: false,
+    },
     modelPricing: [
       { model: 'gemini-2.5-flash-lite', tier: 'lean', inputPer1M: 0.1, outputPer1M: 0.4, cachedPer1M: 0.025 },
       { model: 'gemini-2.5-flash', tier: 'standard', inputPer1M: 0.3, outputPer1M: 2.5, cachedPer1M: 0.075 },

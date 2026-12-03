@@ -36,6 +36,21 @@ export interface WorkspaceDecision {
   owner: string;
 }
 
+export interface WorkspaceDocEntry {
+  id: string;
+  title: string;
+  status: string;
+  date: string;
+  filePath: string;
+}
+
+export interface WorkspaceTrackerSummary {
+  errorsOpen: number;
+  risksOpen: number;
+  recentErrors: Array<{ id: string; summary: string; status: string }>;
+  recentRisks: Array<{ id: string; summary: string; status: string }>;
+}
+
 export interface WorkspaceLogSummary {
   file: string;
   bytes: number;
@@ -78,6 +93,10 @@ export interface WorkspaceScanResult {
   tasks: ScannedTask[];
   commands: WorkspaceCommand[];
   decisions: WorkspaceDecision[];
+  adrs: WorkspaceDocEntry[];
+  changeRequests: WorkspaceDocEntry[];
+  approvals: WorkspaceDocEntry[];
+  trackers: WorkspaceTrackerSummary;
   logs: WorkspaceLogSummary[];
   inbox: DashboardInboxItem[];
   frameworkVersion: string;
@@ -360,6 +379,72 @@ function parseDecisions(root: string): WorkspaceDecision[] {
   return decisions;
 }
 
+function parseGovernanceDocsDir(root: string, relDir: string, defaultStatus: string): WorkspaceDocEntry[] {
+  const dir = path.join(root, relDir);
+  if (!fs.existsSync(dir)) return [];
+  const entries: WorkspaceDocEntry[] = [];
+  for (const name of fs.readdirSync(dir).sort()) {
+    if (!name.endsWith('.md')) continue;
+    const upper = name.toUpperCase();
+    if (upper === 'README.MD' || upper.includes('TEMPLATE')) continue;
+    const relPath = normalizePosix(path.join(relDir, name));
+    const content = safeReadText(path.join(root, relPath)) ?? '';
+    const heading = content.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? name.replace(/\.md$/, '');
+    const idMatch = name.match(/^((?:ADR|CR|CHANGE-REQUEST|APR)-[A-Z0-9-]+)/i)?.[1] ?? name.replace(/\.md$/, '');
+    const statusMatch =
+      content.match(/(?:Status|Decision|State)\s*:\s*\*?\*?([A-Za-z _-]+)\*?\*?/i)?.[1]?.trim() ?? defaultStatus;
+    const dateMatch = content.match(/(?:Date|Updated|Effective)\s*:\s*\*?\*?(\d{4}-\d{2}-\d{2})\*?\*?/i)?.[1] ?? '—';
+    entries.push({
+      id: idMatch.toUpperCase(),
+      title: heading,
+      status: statusMatch,
+      date: dateMatch,
+      filePath: relPath,
+    });
+  }
+  return entries;
+}
+
+function parseTrackerFile(
+  root: string,
+  relPath: string,
+  idPrefix: RegExp
+): { openCount: number; recent: Array<{ id: string; summary: string; status: string }> } {
+  const text = safeReadText(path.join(root, relPath));
+  if (!text) return { openCount: 0, recent: [] };
+  const stripped = text.replace(/```[\s\S]*?```/g, '');
+  const recent: Array<{ id: string; summary: string; status: string }> = [];
+  let openCount = 0;
+  for (const line of stripped.split(/\r?\n/)) {
+    if (!line.startsWith('|')) continue;
+    const cells = line
+      .split('|')
+      .slice(1, -1)
+      .map((c) => c.trim());
+    if (cells.length < 3 || !idPrefix.test(cells[0])) continue;
+    const statusCell = cells[cells.length - 1] || 'OPEN';
+    const isClosed = /CLOSED|RESOLVED|DONE|MITIGATED|FIXED/i.test(statusCell);
+    if (!isClosed) openCount += 1;
+    recent.push({
+      id: cells[0],
+      summary: cells[1] || cells[2] || cells[0],
+      status: statusCell,
+    });
+  }
+  return { openCount, recent: recent.slice(0, 6) };
+}
+
+function parseTrackers(root: string): WorkspaceTrackerSummary {
+  const err = parseTrackerFile(root, 'docs/error-tracker.md', /^(?:ERR|BUG|INC)-\d+/i);
+  const risk = parseTrackerFile(root, 'docs/risk-register.md', /^(?:RISK|RSK)-\d+/i);
+  return {
+    errorsOpen: err.openCount,
+    risksOpen: risk.openCount,
+    recentErrors: err.recent,
+    recentRisks: risk.recent,
+  };
+}
+
 function scanLogs(root: string): WorkspaceLogSummary[] {
   const logDirs = [path.join(root, 'logs'), path.join(root, 'project-dashboard', 'logs')];
   const results: WorkspaceLogSummary[] = [];
@@ -438,6 +523,10 @@ export function scanWorkspace(explicitRoot?: string): WorkspaceScanResult {
   const tasks = parseTasks(workspaceRoot);
   const commands = parseCommands(workspaceRoot);
   const decisions = parseDecisions(workspaceRoot);
+  const adrs = parseGovernanceDocsDir(workspaceRoot, 'docs/adrs', 'Accepted');
+  const changeRequests = parseGovernanceDocsDir(workspaceRoot, 'docs/changes', 'Proposed');
+  const approvals = parseGovernanceDocsDir(workspaceRoot, 'docs/approvals', 'Pending');
+  const trackers = parseTrackers(workspaceRoot);
   const logs = scanLogs(workspaceRoot);
   const inbox = readDashboardInbox(workspaceRoot);
   const techStack = detectTechStack(workspaceRoot);
@@ -477,6 +566,10 @@ export function scanWorkspace(explicitRoot?: string): WorkspaceScanResult {
     tasks,
     commands,
     decisions,
+    adrs,
+    changeRequests,
+    approvals,
+    trackers,
     logs,
     inbox,
     frameworkVersion: manifest?.version ?? pkg?.version ?? '2.1.0',

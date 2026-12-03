@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { X } from 'lucide-react';
 import { useWorkspace } from '../../context/WorkspaceContext';
-import { Priority, TaskStatus, TokenTier } from '../../types';
+import { MeetingProvider, Priority, TaskStatus, TokenTier } from '../../types';
+import { GlassDatePicker, GlassTimePicker } from '../ui/GlassDateTimePicker';
 
 export type QuickActionMode = 'task' | 'project' | 'meeting' | 'update' | 'token';
 
@@ -25,6 +26,7 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
     createProject,
     createTask,
     createMeeting,
+    toggleMeetingsEnabled,
   } = useWorkspace();
   const { projects, members, settings } = snapshot;
 
@@ -40,15 +42,22 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
   const [taskAssigneeId, setTaskAssigneeId] = useState(members[0]?.id ?? 'mem-1');
   const [taskStatus, setTaskStatus] = useState<TaskStatus>('backlog');
   const [taskPriority, setTaskPriority] = useState<Priority>('medium');
-  const [taskDue, setTaskDue] = useState('2026-11-30');
+  const [taskDue, setTaskDue] = useState(() => new Date().toISOString().slice(0, 10));
   const [taskHours, setTaskHours] = useState(8);
 
   // Meeting form
   const [meetTitle, setMeetTitle] = useState('');
   const [meetProjectId, setMeetProjectId] = useState(defaultProjectId ?? projects[0]?.id ?? 'proj-1');
-  const [meetDate, setMeetDate] = useState('2026-11-30T14:00');
+  const [meetDatePart, setMeetDatePart] = useState(() => new Date().toISOString().slice(0, 10));
+  const [meetTimePart, setMeetTimePart] = useState('14:00');
   const [meetDuration, setMeetDuration] = useState(30);
   const [meetAgenda, setMeetAgenda] = useState('');
+  const [meetProvider, setMeetProvider] = useState<MeetingProvider>('google_meet');
+  const [meetUrl, setMeetUrl] = useState('');
+  const [meetPasscode, setMeetPasscode] = useState('');
+  const [meetAutoProvision, setMeetAutoProvision] = useState(false);
+  const [meetEmbeddable, setMeetEmbeddable] = useState(false);
+  const [meetPresentation, setMeetPresentation] = useState(false);
 
   // Update form
   const [updProjectId, setUpdProjectId] = useState(projects[0]?.id ?? 'proj-1');
@@ -98,20 +107,38 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
       setTaskTitle('');
       onClose();
     } else if (mode === 'meeting' && meetTitle.trim()) {
+      if (!settings.meetingsEnabled) return;
+      const providerLabels: Record<MeetingProvider, string> = {
+        google_meet: 'Google Meet',
+        zoom: 'Zoom',
+        webex: 'Cisco Webex',
+        custom: 'Custom Meet App',
+      };
       await createMeeting({
         projectId: meetProjectId,
         title: meetTitle.trim(),
-        scheduledAt: new Date(meetDate).toISOString(),
+        scheduledAt: new Date(`${meetDatePart}T${meetTimePart || '09:00'}`).toISOString(),
         durationMin: Number(meetDuration),
         status: 'upcoming',
         agenda: meetAgenda.trim() || 'Studio sync and review',
         attendeeIds: members.slice(0, 3).map((m) => m.id),
         sessionTokens: 8000,
         actionItems: ['Share summary notes in Studio Chat'],
-        locationLabel: 'Video call',
+        locationLabel: providerLabels[meetProvider],
+        provider: meetProvider,
+        meetingUrl: meetUrl.trim(),
+        passcode: meetPasscode.trim(),
+        embeddable: meetProvider === 'custom' ? meetEmbeddable : false,
+        presentationMode: meetPresentation,
+        autoProvision: meetAutoProvision && !meetUrl.trim(),
       });
       setMeetTitle('');
       setMeetAgenda('');
+      setMeetUrl('');
+      setMeetPasscode('');
+      setMeetAutoProvision(false);
+      setMeetEmbeddable(false);
+      setMeetPresentation(false);
       onClose();
     } else if (mode === 'update' && updSummary.trim()) {
       await addProjectUpdate(updProjectId, {
@@ -241,12 +268,7 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
                   <option value="high">High</option>
                   <option value="critical">Critical</option>
                 </select>
-                <input
-                  type="date"
-                  value={taskDue}
-                  onChange={(e) => setTaskDue(e.target.value)}
-                  className="px-3 py-2 rounded-xl glass-panel-subtle text-xs outline-none"
-                />
+                <GlassDatePicker value={taskDue} onChange={setTaskDue} align="left" />
                 <input
                   type="number"
                   min={1}
@@ -260,48 +282,162 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
           )}
 
           {mode === 'meeting' && (
-            <>
-              <input
-                required
-                autoFocus
-                value={meetTitle}
-                onChange={(e) => setMeetTitle(e.target.value)}
-                placeholder="Meeting title (e.g. Harbor design crit)"
-                className="w-full px-3.5 py-2.5 rounded-xl glass-panel-subtle text-sm outline-none"
-              />
-              <div className="grid grid-cols-3 gap-3">
-                <select
-                  value={meetProjectId}
-                  onChange={(e) => setMeetProjectId(e.target.value)}
-                  className="px-3 py-2 rounded-xl glass-panel-subtle text-xs outline-none"
+            !settings.meetingsEnabled ? (
+              <div className="p-4 rounded-2xl glass-panel-subtle space-y-3 text-center">
+                <div className="text-xs font-semibold text-[var(--text-primary)]">
+                  Meeting features are disabled by default
+                </div>
+                <div className="text-[11px] text-[var(--text-muted)]">
+                  Turn ON Meeting features to schedule Google Meet, Zoom, Cisco Webex, or System-Defined Custom Meet rooms.
+                </div>
+                <button
+                  type="button"
+                  onClick={() => void toggleMeetingsEnabled(true)}
+                  className="px-4 py-2 rounded-full lime-glow-btn text-xs font-semibold"
                 >
-                  {projects.map((p) => (
-                    <option key={p.id} value={p.id}>{p.name}</option>
-                  ))}
-                </select>
-                <input
-                  type="datetime-local"
-                  value={meetDate}
-                  onChange={(e) => setMeetDate(e.target.value)}
-                  className="px-3 py-2 rounded-xl glass-panel-subtle text-xs outline-none"
-                />
-                <input
-                  type="number"
-                  min={15}
-                  step={15}
-                  value={meetDuration}
-                  onChange={(e) => setMeetDuration(Number(e.target.value))}
-                  className="px-3 py-2 rounded-xl glass-panel-subtle text-xs outline-none"
-                />
+                  Turn ON Meeting Features
+                </button>
               </div>
-              <textarea
-                rows={2}
-                value={meetAgenda}
-                onChange={(e) => setMeetAgenda(e.target.value)}
-                placeholder="Agenda & discussion points..."
-                className="w-full px-3.5 py-2.5 rounded-xl glass-panel-subtle text-xs outline-none"
-              />
-            </>
+            ) : (
+              <>
+                <input
+                  required
+                  autoFocus
+                  value={meetTitle}
+                  onChange={(e) => setMeetTitle(e.target.value)}
+                  placeholder="Meeting title (e.g. Harbor design crit)"
+                  className="w-full px-3.5 py-2.5 rounded-xl glass-panel-subtle text-sm outline-none"
+                />
+                <div className="grid grid-cols-4 gap-1.5">
+                  {(
+                    [
+                      { id: 'google_meet', label: 'Google Meet' },
+                      { id: 'zoom', label: 'Zoom' },
+                      { id: 'webex', label: 'Cisco Webex' },
+                      { id: 'custom', label: 'Custom Meet' },
+                    ] as const
+                  ).map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => setMeetProvider(p.id)}
+                      className={`py-2 px-2 rounded-xl text-[11px] font-semibold transition ${
+                        meetProvider === p.id ? 'tandeo-pill-active' : 'glass-panel-subtle text-[var(--text-secondary)]'
+                      }`}
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="space-y-1">
+                    <label className="block text-[11px] font-medium text-[var(--text-muted)]">Project</label>
+                    <select
+                      value={meetProjectId}
+                      onChange={(e) => setMeetProjectId(e.target.value)}
+                      className="w-full px-3 py-2 rounded-xl glass-panel-subtle text-xs outline-none"
+                    >
+                      {projects.map((p) => (
+                        <option key={p.id} value={p.id}>{p.name}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="space-y-1">
+                    <label className="block text-[11px] font-medium text-[var(--text-muted)]">Duration</label>
+                    <div className="grid grid-cols-4 gap-1.5">
+                      {[15, 30, 45, 60].map((mins) => (
+                        <button
+                          key={mins}
+                          type="button"
+                          onClick={() => setMeetDuration(mins)}
+                          className={`py-2 rounded-xl text-[11px] font-semibold transition ${
+                            meetDuration === mins
+                              ? 'tandeo-pill-active'
+                              : 'glass-panel-subtle text-[var(--text-secondary)]'
+                          }`}
+                        >
+                          {mins}m
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 relative">
+                  <GlassDatePicker
+                    label="Calendar Date"
+                    value={meetDatePart}
+                    onChange={setMeetDatePart}
+                    align="left"
+                  />
+                  <GlassTimePicker
+                    label="Start Time"
+                    value={meetTimePart}
+                    onChange={setMeetTimePart}
+                  />
+                </div>
+                <div className="grid grid-cols-3 gap-3">
+                  <input
+                    value={meetUrl}
+                    onChange={(e) => setMeetUrl(e.target.value)}
+                    placeholder={
+                      meetProvider === 'google_meet'
+                        ? 'https://meet.google.com/xxx-xxxx-xxx or code'
+                        : meetProvider === 'zoom'
+                          ? 'https://zoom.us/j/... or Meeting ID'
+                          : meetProvider === 'webex'
+                            ? 'https://company.webex.com/meet/...'
+                            : 'System-defined HTTPS Meet URL'
+                    }
+                    className="col-span-2 px-3.5 py-2 rounded-xl glass-panel-subtle text-xs font-mono outline-none"
+                  />
+                  <input
+                    value={meetPasscode}
+                    onChange={(e) => setMeetPasscode(e.target.value)}
+                    placeholder="Passcode (opt)"
+                    className="px-3 py-2 rounded-xl glass-panel-subtle text-xs font-mono outline-none"
+                  />
+                </div>
+                <div className="flex flex-wrap items-center gap-4 text-[11px] text-[var(--text-secondary)]">
+                  <label className="flex items-center gap-1.5 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={meetAutoProvision}
+                      onChange={(e) => setMeetAutoProvision(e.target.checked)}
+                      className="accent-[var(--accent-strong)]"
+                    />
+                    Auto-generate link (if configured)
+                  </label>
+                  <label className="flex items-center gap-1.5 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={meetPresentation}
+                      onChange={(e) => setMeetPresentation(e.target.checked)}
+                      className="accent-[var(--accent-strong)]"
+                    />
+                    Presentation mode
+                  </label>
+                  {meetProvider === 'custom' && (
+                    <label className="flex items-center gap-1.5 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={meetEmbeddable}
+                        onChange={(e) => setMeetEmbeddable(e.target.checked)}
+                        className="accent-[var(--accent-strong)]"
+                      />
+                      Embed in dashboard
+                    </label>
+                  )}
+                </div>
+                <textarea
+                  rows={2}
+                  value={meetAgenda}
+                  onChange={(e) => setMeetAgenda(e.target.value)}
+                  placeholder="Agenda & discussion points..."
+                  className="w-full px-3.5 py-2.5 rounded-xl glass-panel-subtle text-xs outline-none"
+                />
+              </>
+            )
           )}
 
           {mode === 'project' && (
@@ -460,7 +596,8 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
             </button>
             <button
               type="submit"
-              className="px-5 py-2 rounded-full lime-glow-btn text-xs font-semibold"
+              disabled={mode === 'meeting' && !settings.meetingsEnabled}
+              className="px-5 py-2 rounded-full lime-glow-btn text-xs font-semibold disabled:opacity-40"
             >
               Save {mode}
             </button>

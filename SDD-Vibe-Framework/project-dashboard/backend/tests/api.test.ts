@@ -252,6 +252,12 @@ describe('project-dashboard API (universal workspace sync)', () => {
     assert.ok(Array.isArray(okSettings.json().modelPricing));
     assert.ok(okSettings.json().modelPricing.length > 0);
 
+    await app.inject({
+      method: 'PUT',
+      url: '/api/v1/settings',
+      payload: { meetingsEnabled: true },
+    });
+
     const meetRes = await app.inject({
       method: 'POST',
       url: '/api/v1/meetings',
@@ -274,6 +280,12 @@ describe('project-dashboard API (universal workspace sync)', () => {
     const boot = await app.inject({ method: 'GET', url: '/api/v1/bootstrap' });
     const found = boot.json().meetings.find((m: { id: string }) => m.id === meetId);
     assert.deepEqual(found?.completedActionItems, [0, 1]);
+
+    await app.inject({
+      method: 'PUT',
+      url: '/api/v1/settings',
+      payload: { meetingsEnabled: false },
+    });
   });
 
   it('enforces DASHBOARD_API_TOKEN when configured', async () => {
@@ -322,5 +334,152 @@ describe('project-dashboard API (universal workspace sync)', () => {
     assert.ok(Array.isArray(skillBody.active));
     assert.ok(skillBody.active.some((s: { name: string }) => s.name === 'tdd-enforcer'));
     assert.ok(skillBody.team_context?.teams?.includes('team-4'));
+
+    const teamSkillRes = await app.inject({
+      method: 'GET',
+      url: '/api/v1/workspace/skills?command=/team-3-ca-agent&track=SDLC',
+    });
+    assert.equal(teamSkillRes.statusCode, 200);
+    const teamSkillBody = teamSkillRes.json();
+    assert.equal(teamSkillBody.team_context?.team_id, 'team-3');
+    assert.equal(teamSkillBody.best_git_refs?.[0]?.repo, 'vercel-labs/agent-skills');
+    assert.ok(Array.isArray(teamSkillBody.active) && teamSkillBody.active.length > 0);
+  });
+
+  it('enforces meetingsEnabled default false, validates/normalizes provider URLs, and provisions system-defined custom rooms', async () => {
+    const provRes = await app.inject({ method: 'GET', url: '/api/v1/meetings/providers' });
+    assert.equal(provRes.statusCode, 200);
+    const provBody = provRes.json();
+    assert.equal(provBody.meetingsEnabled, false);
+    assert.equal(provBody.providers.length, 4);
+
+    const blockedRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/meetings',
+      payload: { title: 'Blocked Sync', provider: 'google_meet', meetingUrl: 'abc-defg-hij' },
+    });
+    assert.equal(blockedRes.statusCode, 403);
+
+    const enableRes = await app.inject({
+      method: 'PUT',
+      url: '/api/v1/settings',
+      payload: { meetingsEnabled: true, customMeetBaseUrl: 'https://meet.internal.local' },
+    });
+    assert.equal(enableRes.statusCode, 200);
+
+    const badUrlRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/meetings',
+      payload: { title: 'XSS Sync', provider: 'custom', meetingUrl: 'javascript:alert(1)' },
+    });
+    assert.equal(badUrlRes.statusCode, 400);
+
+    const meetRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/meetings',
+      payload: {
+        title: 'Arch Review',
+        provider: 'google_meet',
+        meetingUrl: 'abc-defg-hij',
+        presentationMode: true,
+      },
+    });
+    assert.equal(meetRes.statusCode, 201);
+    const meetBody = meetRes.json();
+    assert.equal(meetBody.meetingUrl, 'https://meet.google.com/abc-defg-hij');
+    assert.equal(meetBody.presentationMode, true);
+
+    const customProvisionRes = await app.inject({
+      method: 'POST',
+      url: `/api/v1/meetings/${meetBody.id}/provision`,
+      payload: { provider: 'custom', presentationMode: true },
+    });
+    assert.equal(customProvisionRes.statusCode, 200);
+    const customBody = customProvisionRes.json();
+    assert.ok(customBody.meetingUrl.startsWith('https://meet.internal.local/sdd-'));
+    assert.ok(customBody.meetingUrl.includes('presentation=1'));
+    assert.equal(customBody.embeddable, true);
+  });
+
+  it('supports full CRUD for projects, tasks, boards, members, meetings, and safe doc viewer', async () => {
+    // Bootstrap includes governance fields
+    const bootRes = await app.inject({ method: 'GET', url: '/api/v1/bootstrap' });
+    assert.equal(bootRes.statusCode, 200);
+    const boot = bootRes.json();
+    assert.ok(Array.isArray(boot.workspaceContext.adrs));
+    assert.ok(Array.isArray(boot.workspaceContext.changeRequests));
+    assert.ok(Array.isArray(boot.workspaceContext.approvals));
+    assert.ok(typeof boot.workspaceContext.trackers?.errorsOpen === 'number');
+
+    // Safe doc viewer reads docs/spec.md and blocks traversal
+    const docOk = await app.inject({ method: 'GET', url: '/api/v1/workspace/doc?path=docs/spec.md' });
+    assert.equal(docOk.statusCode, 200);
+    assert.ok(docOk.json().content.length > 0);
+
+    const docBlocked = await app.inject({ method: 'GET', url: '/api/v1/workspace/doc?path=../package.json' });
+    assert.equal(docBlocked.statusCode, 403);
+
+    // Protect primary workspace project from deletion
+    const delPrimary = await app.inject({ method: 'DELETE', url: '/api/v1/projects/proj-workspace' });
+    assert.equal(delPrimary.statusCode, 400);
+
+    // Create & delete custom project
+    const projRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/projects',
+      payload: { name: 'Temp Project', description: 'Test', branch: 'main' },
+    });
+    assert.equal(projRes.statusCode, 201);
+    const projId = projRes.json().id;
+    const delProj = await app.inject({ method: 'DELETE', url: `/api/v1/projects/${projId}` });
+    assert.equal(delProj.statusCode, 200);
+
+    // Create & delete task
+    const taskRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/tasks',
+      payload: { title: 'Temp Task', status: 'backlog', priority: 'low' },
+    });
+    assert.equal(taskRes.statusCode, 201);
+    const delTask = await app.inject({ method: 'DELETE', url: `/api/v1/tasks/${taskRes.json().id}` });
+    assert.equal(delTask.statusCode, 200);
+
+    // Create, patch & delete board
+    const boardRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/boards',
+      payload: { name: 'Squad Alpha', subtitle: 'Core', memberIds: ['mem-lead'] },
+    });
+    assert.equal(boardRes.statusCode, 201);
+    const boardId = boardRes.json().id;
+    const patchBoard = await app.inject({
+      method: 'PATCH',
+      url: `/api/v1/boards/${boardId}`,
+      payload: { name: 'Squad Beta', memberIds: ['mem-lead', 'mem-agent-sdd'] },
+    });
+    assert.equal(patchBoard.statusCode, 200);
+    assert.equal(patchBoard.json().name, 'Squad Beta');
+    const delBoard = await app.inject({ method: 'DELETE', url: `/api/v1/boards/${boardId}` });
+    assert.equal(delBoard.statusCode, 200);
+
+    // Create, patch & delete member (and protect mem-lead)
+    const delLead = await app.inject({ method: 'DELETE', url: '/api/v1/members/mem-lead' });
+    assert.equal(delLead.statusCode, 400);
+    const memRes = await app.inject({
+      method: 'POST',
+      url: '/api/v1/members',
+      payload: { name: 'QA Bot', role: 'Tester', kind: 'agent' },
+    });
+    assert.equal(memRes.statusCode, 201);
+    const memId = memRes.json().id;
+    const patchMem = await app.inject({
+      method: 'PATCH',
+      url: `/api/v1/members/${memId}`,
+      payload: { status: 'focus' },
+    });
+    assert.equal(patchMem.statusCode, 200);
+    assert.equal(patchMem.json().status, 'focus');
+    const delMem = await app.inject({ method: 'DELETE', url: `/api/v1/members/${memId}` });
+    assert.equal(delMem.statusCode, 200);
   });
 });

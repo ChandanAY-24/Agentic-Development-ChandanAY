@@ -6,10 +6,12 @@ import {
   ChevronRight,
   Clock,
   Pause,
+  Pencil,
   Play,
   Plus,
   Sparkles,
   Square,
+  Trash2,
   Users,
 } from 'lucide-react';
 import { useWorkspace } from '../context/WorkspaceContext';
@@ -22,11 +24,31 @@ function formatStopwatch(sec: number): string {
 }
 
 export const TeamPage: React.FC = () => {
-  const { snapshot, teamBoards, createTeamBoard, createMember, logTrackedTime, rescheduleTask } = useWorkspace();
+  const {
+    snapshot,
+    teamBoards,
+    createTeamBoard,
+    updateTeamBoard,
+    deleteTeamBoard,
+    createMember,
+    updateMember,
+    deleteMember,
+    rescheduleTask,
+    trackerRunning,
+    trackerSeconds,
+    trackerTaskId,
+    setTrackerTaskId,
+    toggleTracker,
+    stopAndLogTracker,
+  } = useWorkspace();
   const [tab, setTab] = useState<'overview' | 'members' | 'workload'>('overview');
   const [boardIndex, setBoardIndex] = useState(0);
+  const [boardScopeOnly, setBoardScopeOnly] = useState(true);
   const [newBoardOpen, setNewBoardOpen] = useState(false);
+  const [editingBoardId, setEditingBoardId] = useState<string | null>(null);
   const [newBoardName, setNewBoardName] = useState('');
+  const [newBoardSubtitle, setNewBoardSubtitle] = useState('Custom squad');
+  const [newBoardMembers, setNewBoardMembers] = useState<string[]>([]);
   const [chartPeriod, setChartPeriod] = useState<'this' | 'last'>('this');
   const [historyMemberId, setHistoryMemberId] = useState<string>(snapshot.members[0]?.id ?? '');
   const [historyMonthOffset, setHistoryMonthOffset] = useState(0);
@@ -38,35 +60,36 @@ export const TeamPage: React.FC = () => {
   const [insightPlaying, setInsightPlaying] = useState(false);
   const [draggedTaskId, setDraggedTaskId] = useState<string | null>(null);
 
-  const [trackerRunning, setTrackerRunning] = useState(false);
-  const [trackerSeconds, setTrackerSeconds] = useState(0);
-  const [trackerTaskId, setTrackerTaskId] = useState<string>(snapshot.tasks[0]?.id ?? '');
-
   useEffect(() => {
     if (!historyMemberId && snapshot.members[0]?.id) {
       setHistoryMemberId(snapshot.members[0].id);
     }
   }, [historyMemberId, snapshot.members]);
 
-  useEffect(() => {
-    if (!trackerTaskId && snapshot.tasks[0]?.id) {
-      setTrackerTaskId(snapshot.tasks[0].id);
-    }
-  }, [trackerTaskId, snapshot.tasks]);
-
-  useEffect(() => {
-    if (!trackerRunning) return;
-    const id = window.setInterval(() => setTrackerSeconds((s) => s + 1), 1000);
-    return () => window.clearInterval(id);
-  }, [trackerRunning]);
-
-  const activeBoard = teamBoards[boardIndex % Math.max(1, teamBoards.length)] ?? {
+  const safeBoardIndex = teamBoards.length > 0 ? boardIndex % teamBoards.length : 0;
+  const activeBoard = teamBoards[safeBoardIndex] ?? {
     id: 'board-workspace',
     name: snapshot.projects[0]?.name ?? 'Core Team',
     subtitle: 'Workspace members',
     memberIds: snapshot.members.map((m) => m.id),
     accentStyle: 'peach',
   };
+
+  const boardMemberSet = useMemo(() => new Set(activeBoard.memberIds), [activeBoard.memberIds]);
+  const scopedMembers = useMemo(
+    () =>
+      boardScopeOnly && activeBoard.memberIds.length > 0
+        ? snapshot.members.filter((m) => boardMemberSet.has(m.id))
+        : snapshot.members,
+    [boardScopeOnly, activeBoard.memberIds.length, snapshot.members, boardMemberSet]
+  );
+  const scopedTasks = useMemo(
+    () =>
+      boardScopeOnly && activeBoard.memberIds.length > 0
+        ? snapshot.tasks.filter((t) => boardMemberSet.has(t.assigneeId))
+        : snapshot.tasks,
+    [boardScopeOnly, activeBoard.memberIds.length, snapshot.tasks, boardMemberSet]
+  );
 
   const SCHEDULE_DAYS = useMemo(() => {
     const base = new Date();
@@ -92,10 +115,32 @@ export const TeamPage: React.FC = () => {
     });
   }, [chartPeriod, snapshot.updates, snapshot.tokenEvents]);
 
-  const totalHours = useMemo(
-    () => snapshot.tasks.reduce((s, t) => s + (t.estimatedHours ?? 0), 0),
-    [snapshot.tasks]
+  const taskHourStats = useMemo(() => {
+    const inWork = scopedTasks
+      .filter((t) => t.status !== 'done')
+      .reduce((s, t) => s + (t.estimatedHours ?? 8), 0);
+    const completed = scopedTasks
+      .filter((t) => t.status === 'done')
+      .reduce((s, t) => s + (t.estimatedHours ?? 8), 0);
+    const total = inWork + completed;
+    const inWorkPct = total > 0 ? Math.round((inWork / total) * 100) : 0;
+    const completedPct = total > 0 ? 100 - inWorkPct : 0;
+    return { inWork, completed, total, inWorkPct, completedPct };
+  }, [scopedTasks]);
+
+  const latestInsightMeeting = useMemo(
+    () =>
+      snapshot.meetings.find((m) => m.status === 'past') ??
+      snapshot.meetings[0] ??
+      null,
+    [snapshot.meetings]
   );
+
+  const openActionItemsCount = useMemo(() => {
+    if (!latestInsightMeeting) return 0;
+    const doneCount = latestInsightMeeting.completedActionItems?.length ?? 0;
+    return Math.max(0, latestInsightMeeting.actionItems.length - doneCount);
+  }, [latestInsightMeeting]);
 
   const workedDays = useMemo(() => {
     const targetDate = new Date();
@@ -112,20 +157,61 @@ export const TeamPage: React.FC = () => {
   }, [historyMemberId, historyMonthOffset, snapshot.updates, snapshot.tokenEvents]);
 
   const trackedTask = snapshot.tasks.find((t) => t.id === trackerTaskId) ?? snapshot.tasks[0];
-  const trackedProject = snapshot.projects.find((p) => p.id === trackedTask?.projectId);
+  const trackedProject = snapshot.projects.find((p) => p.id === trackedTask?.projectId) ?? snapshot.projects[0];
 
-  const handleCreateBoard = (e: React.FormEvent) => {
+  const handleSaveBoard = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!newBoardName.trim()) return;
-    void createTeamBoard({
-      name: newBoardName.trim(),
-      subtitle: 'Custom squad',
-      memberIds: snapshot.members.slice(0, 4).map((m) => m.id),
-      accentStyle: 'lime',
-    });
+    const chosenMembers =
+      newBoardMembers.length > 0
+        ? newBoardMembers
+        : snapshot.members.slice(0, 4).map((m) => m.id);
+    if (editingBoardId) {
+      await updateTeamBoard(editingBoardId, {
+        name: newBoardName.trim(),
+        subtitle: newBoardSubtitle.trim() || 'Custom squad',
+        memberIds: chosenMembers,
+      });
+    } else {
+      await createTeamBoard({
+        name: newBoardName.trim(),
+        subtitle: newBoardSubtitle.trim() || 'Custom squad',
+        memberIds: chosenMembers,
+        accentStyle: 'lime',
+      });
+      setBoardIndex(teamBoards.length);
+    }
     setNewBoardName('');
+    setNewBoardSubtitle('Custom squad');
+    setNewBoardMembers([]);
+    setEditingBoardId(null);
     setNewBoardOpen(false);
-    setBoardIndex(teamBoards.length);
+  };
+
+  const openCreateBoard = () => {
+    setEditingBoardId(null);
+    setNewBoardName('');
+    setNewBoardSubtitle('Custom squad');
+    setNewBoardMembers(snapshot.members.slice(0, 4).map((m) => m.id));
+    setNewBoardOpen(true);
+  };
+
+  const openEditBoard = () => {
+    setEditingBoardId(activeBoard.id);
+    setNewBoardName(activeBoard.name);
+    setNewBoardSubtitle(activeBoard.subtitle);
+    setNewBoardMembers(activeBoard.memberIds);
+    setNewBoardOpen(true);
+  };
+
+  const handleNextBoard = () => {
+    if (teamBoards.length <= 1) return;
+    setBoardIndex((i) => (i + 1) % teamBoards.length);
+  };
+
+  const handlePrevBoard = () => {
+    if (teamBoards.length <= 1) return;
+    setBoardIndex((i) => (i - 1 + teamBoards.length) % teamBoards.length);
   };
 
   return (
@@ -177,91 +263,173 @@ export const TeamPage: React.FC = () => {
                   </Link>
                 </div>
                 <div className="font-heading text-3xl font-bold my-2 text-[var(--text-primary)]">
-                  {totalHours},4 h
+                  {taskHourStats.total} h
                 </div>
                 <div className="space-y-2">
                   <div className="h-2 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden flex">
-                    <div className="h-full bg-[var(--accent)]" style={{ width: '42%' }} />
-                    <div className="h-full bg-[var(--text-primary)]" style={{ width: '58%' }} />
+                    <div className="h-full bg-[var(--accent)]" style={{ width: `${taskHourStats.inWorkPct}%` }} />
+                    <div className="h-full bg-[var(--text-primary)]" style={{ width: `${taskHourStats.completedPct}%` }} />
                   </div>
                   <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
-                    <span>● In work 43 h</span>
-                    <span>● Completed 62 h</span>
+                    <span>● In work {taskHourStats.inWork} h</span>
+                    <span>● Completed {taskHourStats.completed} h</span>
                   </div>
                 </div>
               </div>
 
               {/* 2. Flippable Team Board Card */}
-              <div className="tandeo-warm-card p-5 flex flex-col justify-between min-h-[168px]">
-                <div className="flex items-start justify-between">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-full tandeo-pill-active flex items-center justify-center">
+              <div className="tandeo-warm-card p-5 flex flex-col justify-between min-h-[184px]">
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="w-8 h-8 rounded-full tandeo-pill-active flex items-center justify-center shrink-0">
                       <Users className="w-4 h-4" />
                     </div>
-                    <div>
-                      <div className="font-heading font-semibold text-sm">{activeBoard.name}</div>
-                      <div className="text-[11px] opacity-75">{activeBoard.subtitle}</div>
+                    <div className="min-w-0">
+                      <div className="font-heading font-semibold text-sm truncate">{activeBoard.name}</div>
+                      <div className="text-[11px] opacity-75 truncate">{activeBoard.subtitle}</div>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1">
+                  <div className="flex items-center gap-1 shrink-0">
                     <button
                       type="button"
-                      onClick={() => setBoardIndex((i) => (i - 1 + teamBoards.length) % Math.max(1, teamBoards.length))}
-                      className="p-1 rounded-full hover:bg-black/10"
+                      onClick={handlePrevBoard}
+                      disabled={teamBoards.length <= 1}
+                      title="Previous board"
+                      className="p-1 rounded-full hover:bg-black/10 disabled:opacity-40"
                     >
                       <ChevronLeft className="w-3.5 h-3.5" />
                     </button>
                     <button
                       type="button"
-                      onClick={() => setBoardIndex((i) => (i + 1) % Math.max(1, teamBoards.length))}
-                      className="p-1 rounded-full hover:bg-black/10"
+                      onClick={handleNextBoard}
+                      disabled={teamBoards.length <= 1}
+                      title="Next board"
+                      className="p-1 rounded-full hover:bg-black/10 disabled:opacity-40"
                     >
                       <ChevronRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <div className="text-xs font-medium">{activeBoard.memberIds.length} Members</div>
-                  <div className="flex items-center -space-x-2">
-                    {activeBoard.memberIds.slice(0, 3).map((id) => {
-                      const m = snapshot.members.find((x) => x.id === id);
-                      return (
-                        <div
-                          key={id}
-                          className="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-[10px] font-bold text-zinc-900"
-                          style={{ backgroundColor: m?.accentColor ?? '#a3e635' }}
-                        >
-                          {m?.avatarInitials ?? 'TM'}
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between text-xs font-medium">
+                    <span>
+                      {activeBoard.memberIds.length} Members · Board {safeBoardIndex + 1}/{Math.max(1, teamBoards.length)}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setBoardScopeOnly((v) => !v)}
+                      className="px-2 py-0.5 rounded-full bg-black/10 text-[10px] font-semibold hover:bg-black/15"
+                    >
+                      {boardScopeOnly ? 'Scoped' : 'All'}
+                    </button>
+                  </div>
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center -space-x-2">
+                      {activeBoard.memberIds.slice(0, 4).map((id) => {
+                        const m = snapshot.members.find((x) => x.id === id);
+                        return (
+                          <div
+                            key={id}
+                            title={m?.name ?? id}
+                            className="w-8 h-8 rounded-full border-2 border-white flex items-center justify-center text-[10px] font-bold text-zinc-900"
+                            style={{ backgroundColor: m?.accentColor ?? '#a3e635' }}
+                          >
+                            {m?.avatarInitials ?? 'TM'}
+                          </div>
+                        );
+                      })}
+                      {activeBoard.memberIds.length > 4 && (
+                        <div className="w-8 h-8 rounded-full border-2 border-white tandeo-pill-active flex items-center justify-center text-[10px] font-bold">
+                          +{activeBoard.memberIds.length - 4}
                         </div>
-                      );
-                    })}
-                    {activeBoard.memberIds.length > 3 && (
-                      <div className="w-8 h-8 rounded-full border-2 border-white tandeo-pill-active flex items-center justify-center text-[10px] font-bold">
-                        +{activeBoard.memberIds.length - 3}
-                      </div>
-                    )}
+                      )}
+                    </div>
+                    <div className="flex items-center gap-1">
+                      {teamBoards.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={openEditBoard}
+                          title="Edit board"
+                          className="p-1.5 rounded-full bg-black/10 hover:bg-black/20"
+                        >
+                          <Pencil className="w-3 h-3" />
+                        </button>
+                      )}
+                      {teamBoards.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            void deleteTeamBoard(activeBoard.id);
+                            setBoardIndex(0);
+                          }}
+                          title="Delete board"
+                          className="p-1.5 rounded-full bg-black/10 hover:bg-rose-500/20"
+                        >
+                          <Trash2 className="w-3 h-3" />
+                        </button>
+                      )}
+                      {teamBoards.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={handleNextBoard}
+                          className="px-2.5 py-1 rounded-full tandeo-pill-active text-[10px] font-semibold"
+                        >
+                          Next board
+                        </button>
+                      )}
+                    </div>
                   </div>
                 </div>
               </div>
 
-              {/* 3. Add New Board */}
-              <div className="glass-panel p-4 flex flex-col items-center justify-center text-center min-h-[168px]">
+              {/* 3. Add / Edit Board */}
+              <div className="glass-panel p-4 flex flex-col items-center justify-center text-center min-h-[184px]">
                 {newBoardOpen ? (
-                  <form onSubmit={handleCreateBoard} className="w-full space-y-2.5">
+                  <form onSubmit={handleSaveBoard} className="w-full space-y-2 text-left">
                     <input
                       autoFocus
                       value={newBoardName}
                       onChange={(e) => setNewBoardName(e.target.value)}
                       placeholder="Board name..."
-                      className="w-full px-3 py-2 rounded-xl glass-panel-subtle text-xs outline-none text-[var(--text-primary)]"
+                      className="w-full px-3 py-1.5 rounded-xl glass-panel-subtle text-xs outline-none text-[var(--text-primary)]"
                     />
+                    <input
+                      value={newBoardSubtitle}
+                      onChange={(e) => setNewBoardSubtitle(e.target.value)}
+                      placeholder="Subtitle (e.g. Core Squad)"
+                      className="w-full px-3 py-1.5 rounded-xl glass-panel-subtle text-[11px] outline-none text-[var(--text-primary)]"
+                    />
+                    <div className="flex flex-wrap gap-1 max-h-14 overflow-y-auto">
+                      {snapshot.members.map((m) => {
+                        const selected = newBoardMembers.includes(m.id);
+                        return (
+                          <button
+                            key={m.id}
+                            type="button"
+                            onClick={() =>
+                              setNewBoardMembers((prev) =>
+                                prev.includes(m.id) ? prev.filter((id) => id !== m.id) : [...prev, m.id]
+                              )
+                            }
+                            className={`px-2 py-0.5 rounded-full text-[10px] font-semibold transition ${
+                              selected ? 'tandeo-pill-active' : 'glass-panel-subtle text-[var(--text-muted)]'
+                            }`}
+                          >
+                            {m.avatarInitials}
+                          </button>
+                        );
+                      })}
+                    </div>
                     <div className="flex items-center gap-2">
                       <button type="submit" className="flex-1 py-1.5 rounded-full tandeo-pill-active text-xs font-semibold">
-                        Create
+                        {editingBoardId ? 'Save' : 'Create'}
                       </button>
                       <button
                         type="button"
-                        onClick={() => setNewBoardOpen(false)}
+                        onClick={() => {
+                          setNewBoardOpen(false);
+                          setEditingBoardId(null);
+                        }}
                         className="px-3 py-1.5 rounded-full glass-panel-subtle text-xs"
                       >
                         Cancel
@@ -271,7 +439,7 @@ export const TeamPage: React.FC = () => {
                 ) : (
                   <button
                     type="button"
-                    onClick={() => setNewBoardOpen(true)}
+                    onClick={openCreateBoard}
                     className="w-32 h-32 rounded-full border border-dashed border-[var(--text-muted)]/35 flex flex-col items-center justify-center gap-2 hover:border-[var(--accent-strong)] transition"
                   >
                     <span className="text-xs font-semibold text-[var(--text-primary)]">Add New Board</span>
@@ -332,20 +500,22 @@ export const TeamPage: React.FC = () => {
                 <div className="space-y-2.5">
                   <div className="p-2.5 rounded-xl bg-zinc-100 flex items-center justify-between">
                     <div>
-                      <div className="text-xs font-semibold">Productivity</div>
-                      <div className="text-[10px] text-zinc-500">this week</div>
+                      <div className="text-xs font-semibold">Tasks</div>
+                      <div className="text-[10px] text-zinc-500">completion</div>
                     </div>
                     <span className="px-2.5 py-0.5 rounded-full bg-zinc-900 text-white text-[11px] font-bold">
-                      -8%
+                      {scopedTasks.length > 0
+                        ? `${Math.round((scopedTasks.filter((t) => t.status === 'done').length / scopedTasks.length) * 100)}%`
+                        : '0%'}
                     </span>
                   </div>
                   <div className="p-2.5 rounded-xl bg-zinc-100 flex items-center justify-between">
                     <div>
-                      <div className="text-xs font-semibold">Productivity</div>
-                      <div className="text-[10px] text-zinc-500">this month</div>
+                      <div className="text-xs font-semibold">Updates</div>
+                      <div className="text-[10px] text-zinc-500">logged events</div>
                     </div>
                     <span className="px-2.5 py-0.5 rounded-full tandeo-warm-card text-[11px] font-bold">
-                      +13%
+                      {snapshot.updates.length}
                     </span>
                   </div>
                 </div>
@@ -407,12 +577,16 @@ export const TeamPage: React.FC = () => {
                 <div className="md:col-span-4 space-y-3">
                   <div className="p-3.5 rounded-2xl glass-panel-subtle">
                     <div className="font-heading text-lg font-bold text-[var(--text-primary)]">
-                      {snapshot.tasks.length} Upcoming
+                      {scopedTasks.length} Tasks
                     </div>
-                    <div className="text-[11px] text-[var(--text-muted)]">Tasks in two weeks</div>
+                    <div className="text-[11px] text-[var(--text-muted)]">
+                      {boardScopeOnly ? `Scoped to ${activeBoard.name}` : 'Across all boards'}
+                    </div>
                   </div>
                   <div className="p-3.5 rounded-2xl tandeo-warm-card space-y-2">
-                    <div className="text-xs font-bold">Process · Card controls API</div>
+                    <div className="text-xs font-bold truncate">
+                      Process · {snapshot.workspaceContext?.features[0]?.title ?? snapshot.projects[0]?.name ?? 'Active Spec'}
+                    </div>
                     {['Drafted', 'In review', 'Approved', 'Shipped'].map((stage, i) => (
                       <button
                         key={stage}
@@ -498,7 +672,7 @@ export const TeamPage: React.FC = () => {
                     Team Insights
                   </div>
                   <div className="text-[11px] text-[var(--text-muted)] truncate max-w-[210px]">
-                    Pulse patient interviews: synthesis
+                    {latestInsightMeeting ? latestInsightMeeting.title : 'No recorded sessions yet'}
                   </div>
                 </div>
                 <Link to="/meetings" className="text-[11px] font-medium text-[var(--text-secondary)] hover:underline">
@@ -524,11 +698,13 @@ export const TeamPage: React.FC = () => {
                     />
                   ))}
                 </div>
-                <span className="text-[10px] font-mono text-[var(--text-muted)]">55:20</span>
+                <span className="text-[10px] font-mono text-[var(--text-muted)]">
+                  {latestInsightMeeting ? `${latestInsightMeeting.durationMin}:00` : '00:00'}
+                </span>
               </div>
               <div className="flex items-center justify-between text-[11px] text-[var(--text-muted)]">
                 <div className="flex -space-x-1.5">
-                  {snapshot.members.slice(0, 3).map((m) => (
+                  {scopedMembers.slice(0, 3).map((m) => (
                     <div
                       key={m.id}
                       className="w-6 h-6 rounded-full border border-white dark:border-zinc-900 flex items-center justify-center text-[8px] font-bold text-zinc-900"
@@ -538,7 +714,7 @@ export const TeamPage: React.FC = () => {
                     </div>
                   ))}
                 </div>
-                <span>2 open action items</span>
+                <span>{openActionItemsCount} open action items</span>
               </div>
             </div>
 
@@ -548,7 +724,7 @@ export const TeamPage: React.FC = () => {
                 <div>
                   <div className="font-heading font-semibold text-sm">History</div>
                   <div className="text-[11px] opacity-75">
-                    Working days · {historyMemberId === 'mem-2' ? '118 h' : '84 h'}
+                    Active days · {workedDays.size} this month
                   </div>
                 </div>
                 <Link to="/calendar" className="w-7 h-7 rounded-full bg-white/50 flex items-center justify-center">
@@ -643,13 +819,20 @@ export const TeamPage: React.FC = () => {
                 <select
                   value={trackerTaskId}
                   onChange={(e) => setTrackerTaskId(e.target.value)}
-                  className="px-3 py-1 rounded-full bg-white/10 text-xs outline-none max-w-[140px]"
+                  className="px-3 py-1 rounded-full bg-white/10 text-xs outline-none max-w-[160px]"
+                  aria-label="Select task to track"
                 >
-                  {snapshot.tasks.slice(0, 6).map((t) => (
-                    <option key={t.id} value={t.id} className="text-zinc-900">
-                      {t.title}
+                  {snapshot.tasks.length === 0 ? (
+                    <option value="" className="text-zinc-900">
+                      Workspace session
                     </option>
-                  ))}
+                  ) : (
+                    snapshot.tasks.map((t) => (
+                      <option key={t.id} value={t.id} className="text-zinc-900">
+                        {t.title}
+                      </option>
+                    ))
+                  )}
                 </select>
               </div>
 
@@ -660,21 +843,18 @@ export const TeamPage: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    onClick={() => setTrackerRunning((r) => !r)}
+                    onClick={toggleTracker}
                     className="w-10 h-10 rounded-full lime-glow-btn flex items-center justify-center shadow-md"
+                    title={trackerRunning ? 'Pause timer' : 'Start timer'}
                   >
                     {trackerRunning ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
                   </button>
                   <button
                     type="button"
-                    onClick={() => {
-                      if (trackerSeconds > 0 && trackedProject) {
-                        logTrackedTime(trackedProject.id, trackerSeconds);
-                      }
-                      setTrackerRunning(false);
-                      setTrackerSeconds(0);
-                    }}
-                    className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center"
+                    disabled={trackerSeconds === 0 && !trackerRunning}
+                    onClick={stopAndLogTracker}
+                    className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 disabled:opacity-40 flex items-center justify-center"
+                    title="Stop & log time"
                   >
                     <Square className="w-4 h-4" />
                   </button>
@@ -684,11 +864,16 @@ export const TeamPage: React.FC = () => {
               <div className="text-xs opacity-80 flex items-center gap-2">
                 <span
                   className={`w-2 h-2 rounded-full ${
-                    trackerRunning ? 'bg-rose-400 animate-pulse' : 'bg-zinc-400'
+                    trackerRunning
+                      ? 'bg-rose-400 animate-pulse'
+                      : trackerSeconds > 0
+                        ? 'bg-amber-400'
+                        : 'bg-zinc-400'
                   }`}
                 />
                 <span>
-                  {trackerRunning ? 'Recording time' : 'Paused'} · {trackedProject?.name ?? 'Studio'}
+                  {trackerRunning ? 'Recording time' : trackerSeconds > 0 ? 'Paused' : 'Ready'} ·{' '}
+                  {trackedProject?.name ?? 'Studio'}
                 </span>
               </div>
             </div>
@@ -699,18 +884,38 @@ export const TeamPage: React.FC = () => {
       {/* MEMBERS TAB */}
       {tab === 'members' && (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {snapshot.members.map((m) => (
+          {scopedMembers.map((m) => (
             <div key={m.id} className="glass-panel p-5 space-y-3">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <div
                   className="w-11 h-11 rounded-full flex items-center justify-center text-sm font-bold text-zinc-900"
                   style={{ backgroundColor: m.accentColor }}
                 >
                   {m.avatarInitials}
                 </div>
-                <span className="px-2.5 py-0.5 rounded-full glass-panel-subtle text-[10px] font-semibold capitalize">
-                  {m.status}
-                </span>
+                <div className="flex items-center gap-1.5">
+                  <select
+                    value={m.status}
+                    onChange={(e) =>
+                      void updateMember(m.id, { status: e.target.value as 'online' | 'focus' | 'offline' })
+                    }
+                    className="px-2 py-0.5 rounded-full glass-panel-subtle text-[10px] font-semibold capitalize outline-none text-[var(--text-primary)]"
+                  >
+                    <option value="online">online</option>
+                    <option value="focus">focus</option>
+                    <option value="offline">offline</option>
+                  </select>
+                  {m.id !== 'mem-lead' && (
+                    <button
+                      type="button"
+                      onClick={() => void deleteMember(m.id)}
+                      title="Remove member"
+                      className="p-1 rounded-full glass-panel-subtle text-[var(--text-muted)] hover:text-rose-500"
+                    >
+                      <Trash2 className="w-3 h-3" />
+                    </button>
+                  )}
+                </div>
               </div>
               <div>
                 <div className="font-heading font-semibold text-base text-[var(--text-primary)] flex items-center gap-1.5">
@@ -720,9 +925,9 @@ export const TeamPage: React.FC = () => {
                 <div className="text-xs text-[var(--text-muted)]">{m.role}</div>
               </div>
               <div className="pt-2 border-t border-[var(--glass-border)] flex items-center justify-between text-xs">
-                <span className="text-[var(--text-muted)]">Weekly logged</span>
+                <span className="text-[var(--text-muted)]">Assigned tasks</span>
                 <span className="font-mono font-semibold text-[var(--text-primary)]">
-                  {m.loggedHours ?? 32}h / {m.weeklyCapacityHours ?? 40}h
+                  {snapshot.tasks.filter((t) => t.assigneeId === m.id).length} tasks
                 </span>
               </div>
             </div>
@@ -737,9 +942,10 @@ export const TeamPage: React.FC = () => {
             Studio capacity &amp; workload
           </h2>
           <div className="space-y-4">
-            {snapshot.members.map((m) => {
+            {scopedMembers.map((m) => {
               const cap = m.weeklyCapacityHours ?? 40;
-              const logged = m.loggedHours ?? 28;
+              const memberTasks = snapshot.tasks.filter((t) => t.assigneeId === m.id);
+              const logged = m.loggedHours ?? memberTasks.reduce((s, t) => s + (t.estimatedHours ?? 4), 0);
               const pct = Math.min(100, Math.round((logged / cap) * 100));
               return (
                 <div key={m.id} className="space-y-1.5">

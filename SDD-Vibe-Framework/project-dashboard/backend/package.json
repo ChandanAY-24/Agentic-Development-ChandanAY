@@ -8,9 +8,9 @@
   },
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "tsc",
+    "build": "tsc && node -e \"const fs=require('fs'),p=require('path');fs.mkdirSync('dist/db',{recursive:true});for(const f of['schema.sql','schema.pg.sql'])fs.copyFileSync(p.join('src/db',f),p.join('dist/db',f))\"",
     "start": "node dist/server.js",
-    "test": "tsx --test tests/telemetry.test.ts tests/api.test.ts"
+    "test": "tsx --test tests/telemetry.test.ts tests/api.test.ts tests/chat.test.ts"
   },
   "dependencies": {
     "@fastify/cors": "^10.0.1",

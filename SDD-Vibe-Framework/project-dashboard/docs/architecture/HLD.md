@@ -30,7 +30,7 @@ flowchart TB
 | **Appearance & Theme** | Live CSS variable engine (Light/Dark, 5 palettes, custom colours, glass/solid, roundness, density, calmer motion) | TypeScript + CSS Custom Properties (`tokens.css`) |
 | **API Gateway / Transport** | Schema validation, CORS, route handlers (`/api/v1/*`), request logging | Fastify (Node.js >= 18) |
 | **Domain Services** | Token cost calculation (`input`, `output`, `cached`), Dual-Budget tier classification, project update aggregation | TypeScript pure service modules |
-| **Persistence Adapter** | Unified `DbAdapter` interface abstracting SQL dialects, transactions, and migrations | `better-sqlite3` (default) or `pg` |
+| **Persistence Adapter** | Unified `DbAdapter` interface abstracting SQL dialects, transactions, and migrations | `node:sqlite` (default) or `pg` |
 
 ## 4. Non-Functional Requirements
 

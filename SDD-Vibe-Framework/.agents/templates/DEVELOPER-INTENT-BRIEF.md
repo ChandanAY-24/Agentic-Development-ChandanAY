@@ -11,6 +11,8 @@
 | Lifecycle Track | SDLC \| ADLC \| HYBRID |
 | FDE Overlay | No \| Yes (FDE-###) |
 | Owner | [Developer Name] |
+| Chat Thread ID | [main \| FEAT-###] |
+| Intent Gate Confirmed | No \| Yes (Option ID) |
 
 ## 1. Exact Vision (In Developer's Own Words)
 

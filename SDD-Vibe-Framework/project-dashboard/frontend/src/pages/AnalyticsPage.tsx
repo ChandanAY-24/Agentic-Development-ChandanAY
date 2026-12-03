@@ -1,12 +1,32 @@
-import React, { useState } from 'react';
-import { Download } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { Download, Plus, X } from 'lucide-react';
 import { useWorkspace } from '../context/WorkspaceContext';
 import { formatTokens, TierBadge } from '../components/ui/Badges';
+import { TokenTier } from '../types';
 
 export const AnalyticsPage: React.FC = () => {
-  const { snapshot, telemetryTotals } = useWorkspace();
+  const { snapshot, telemetryTotals, logTokenEvent } = useWorkspace();
   const [tab, setTab] = useState<'productivity' | 'time' | 'reports'>('productivity');
   const [range, setRange] = useState<'daily' | 'week' | 'month' | 'year'>('daily');
+  const [logOpen, setLogOpen] = useState(false);
+  const [tokModel, setTokModel] = useState(snapshot.settings.modelPricing[0]?.model ?? 'gemini-3.0-flash');
+  const [tokTier, setTokTier] = useState<TokenTier>('standard');
+  const [tokCommand, setTokCommand] = useState('/implement-ca-agent');
+  const [tokInput, setTokInput] = useState(12000);
+  const [tokOutput, setTokOutput] = useState(3200);
+  const [tokCached, setTokCached] = useState(2000);
+
+  const commandBreakdown = useMemo(() => {
+    const map = new Map<string, { command: string; tokens: number; costUsd: number; runs: number }>();
+    for (const e of snapshot.tokenEvents) {
+      const cur = map.get(e.command) ?? { command: e.command, tokens: 0, costUsd: 0, runs: 0 };
+      cur.tokens += e.inputTokens + e.outputTokens;
+      cur.costUsd += e.costUsd;
+      cur.runs += 1;
+      map.set(e.command, cur);
+    }
+    return Array.from(map.values()).sort((a, b) => b.tokens - a.tokens).slice(0, 6);
+  }, [snapshot.tokenEvents]);
 
   const shippedCount = snapshot.tasks.filter((t) => t.status === 'done').length;
   const totalTasksCount = snapshot.tasks.length;
@@ -97,19 +117,29 @@ export const AnalyticsPage: React.FC = () => {
   return (
     <div className="space-y-5">
       {/* Header Tabs */}
-      <div className="inline-flex items-center p-1 rounded-full glass-panel !rounded-full">
-        {(['productivity', 'time', 'reports'] as const).map((t) => (
-          <button
-            key={t}
-            type="button"
-            onClick={() => setTab(t)}
-            className={`px-4 py-1.5 rounded-full text-xs font-semibold capitalize transition ${
-              tab === t ? 'tandeo-pill-active' : 'text-[var(--text-secondary)]'
-            }`}
-          >
-            {t}
-          </button>
-        ))}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="inline-flex items-center p-1 rounded-full glass-panel !rounded-full">
+          {(['productivity', 'time', 'reports'] as const).map((t) => (
+            <button
+              key={t}
+              type="button"
+              onClick={() => setTab(t)}
+              className={`px-4 py-1.5 rounded-full text-xs font-semibold capitalize transition ${
+                tab === t ? 'tandeo-pill-active' : 'text-[var(--text-secondary)]'
+              }`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => setLogOpen(true)}
+          className="px-4 py-2 rounded-full tandeo-pill-active text-xs font-semibold flex items-center gap-1.5"
+        >
+          <Plus className="w-3.5 h-3.5" />
+          Log Token Event
+        </button>
       </div>
 
       {/* PRODUCTIVITY TAB */}
@@ -357,49 +387,182 @@ export const AnalyticsPage: React.FC = () => {
 
       {/* REPORTS TAB */}
       {tab === 'reports' && (
-        <div className="glass-panel p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className="font-heading font-semibold text-base text-[var(--text-primary)]">
-                Studio &amp; Telemetry Reports
-              </h3>
-              <p className="text-xs text-[var(--text-muted)]">Per-command model usage and USD cost breakdown</p>
+        <div className="space-y-5">
+          {commandBreakdown.length > 0 && (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {commandBreakdown.map((item) => (
+                <div key={item.command} className="glass-panel p-4 space-y-1">
+                  <div className="flex items-center justify-between text-xs">
+                    <span className="font-mono font-bold text-[var(--text-primary)]">{item.command}</span>
+                    <span className="text-[10px] text-[var(--text-muted)]">{item.runs} runs</span>
+                  </div>
+                  <div className="font-heading text-xl font-bold text-[var(--text-primary)]">
+                    {formatTokens(item.tokens)} tok
+                  </div>
+                  <div className="text-[11px] font-mono text-[var(--text-muted)]">
+                    ${item.costUsd.toFixed(4)} USD
+                  </div>
+                </div>
+              ))}
             </div>
-            <button
-              type="button"
-              onClick={exportCsv}
-              className="px-4 py-2 rounded-full tandeo-pill-active text-xs font-semibold flex items-center gap-1.5"
-            >
-              <Download className="w-3.5 h-3.5" />
-              Export CSV
-            </button>
-          </div>
-          <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs">
-              <thead>
-                <tr className="border-b border-[var(--glass-border)] text-[var(--text-muted)]">
-                  <th className="py-2.5 px-3">Command</th>
-                  <th className="py-2.5 px-3">Model</th>
-                  <th className="py-2.5 px-3">Tier</th>
-                  <th className="py-2.5 px-3 text-right">Input</th>
-                  <th className="py-2.5 px-3 text-right">Output</th>
-                  <th className="py-2.5 px-3 text-right">Cost</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--glass-border)]">
-                {snapshot.tokenEvents.map((e) => (
-                  <tr key={e.id}>
-                    <td className="py-3 px-3 font-mono font-semibold text-[var(--text-primary)]">{e.command}</td>
-                    <td className="py-3 px-3 text-[var(--text-secondary)]">{e.model}</td>
-                    <td className="py-3 px-3"><TierBadge tier={e.tier} /></td>
-                    <td className="py-3 px-3 text-right font-mono">{formatTokens(e.inputTokens)}</td>
-                    <td className="py-3 px-3 text-right font-mono">{formatTokens(e.outputTokens)}</td>
-                    <td className="py-3 px-3 text-right font-mono font-semibold">${e.costUsd.toFixed(4)}</td>
+          )}
+
+          <div className="glass-panel p-5 space-y-4">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="font-heading font-semibold text-base text-[var(--text-primary)]">
+                  Studio &amp; Telemetry Reports
+                </h3>
+                <p className="text-xs text-[var(--text-muted)]">Per-command model usage and USD cost breakdown</p>
+              </div>
+              <button
+                type="button"
+                onClick={exportCsv}
+                className="px-4 py-2 rounded-full tandeo-pill-active text-xs font-semibold flex items-center gap-1.5"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Export CSV
+              </button>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr className="border-b border-[var(--glass-border)] text-[var(--text-muted)]">
+                    <th className="py-2.5 px-3">Command</th>
+                    <th className="py-2.5 px-3">Model</th>
+                    <th className="py-2.5 px-3">Tier</th>
+                    <th className="py-2.5 px-3 text-right">Input</th>
+                    <th className="py-2.5 px-3 text-right">Output</th>
+                    <th className="py-2.5 px-3 text-right">Cost</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-[var(--glass-border)]">
+                  {snapshot.tokenEvents.map((e) => (
+                    <tr key={e.id}>
+                      <td className="py-3 px-3 font-mono font-semibold text-[var(--text-primary)]">{e.command}</td>
+                      <td className="py-3 px-3 text-[var(--text-secondary)]">{e.model}</td>
+                      <td className="py-3 px-3"><TierBadge tier={e.tier} /></td>
+                      <td className="py-3 px-3 text-right font-mono">{formatTokens(e.inputTokens)}</td>
+                      <td className="py-3 px-3 text-right font-mono">{formatTokens(e.outputTokens)}</td>
+                      <td className="py-3 px-3 text-right font-mono font-semibold">${e.costUsd.toFixed(4)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
+        </div>
+      )}
+
+      {/* Log Token Event Modal */}
+      {logOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+          onClick={() => setLogOpen(false)}
+        >
+          <form
+            onClick={(e) => e.stopPropagation()}
+            onSubmit={async (e) => {
+              e.preventDefault();
+              await logTokenEvent({
+                projectId: snapshot.projects[0]?.id ?? 'proj-workspace',
+                memberId: snapshot.members[0]?.id ?? 'mem-lead',
+                model: tokModel,
+                tier: tokTier,
+                command: tokCommand.trim() || '/implement-ca-agent',
+                inputTokens: Number(tokInput) || 0,
+                outputTokens: Number(tokOutput) || 0,
+                cachedTokens: Number(tokCached) || 0,
+              });
+              setLogOpen(false);
+            }}
+            className="glass-panel w-full max-w-md p-6 space-y-4 shadow-2xl"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="font-heading text-lg font-bold text-[var(--text-primary)]">Log Token Event</h3>
+              <button type="button" onClick={() => setLogOpen(false)} className="p-1 rounded-full glass-panel-subtle">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="space-y-3 text-xs">
+              <div className="space-y-1">
+                <label className="font-medium text-[var(--text-secondary)]">Model</label>
+                <select
+                  value={tokModel}
+                  onChange={(e) => {
+                    const m = e.target.value;
+                    setTokModel(m);
+                    const rule = snapshot.settings.modelPricing.find((p) => p.model === m);
+                    if (rule) setTokTier(rule.tier);
+                  }}
+                  className="w-full px-3 py-2 rounded-xl glass-panel-subtle outline-none text-[var(--text-primary)]"
+                >
+                  {snapshot.settings.modelPricing.map((p) => (
+                    <option key={p.model} value={p.model}>
+                      {p.model} ({p.tier})
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div className="space-y-1">
+                  <label className="font-medium text-[var(--text-secondary)]">Tier</label>
+                  <select
+                    value={tokTier}
+                    onChange={(e) => setTokTier(e.target.value as TokenTier)}
+                    className="w-full px-3 py-2 rounded-xl glass-panel-subtle outline-none text-[var(--text-primary)]"
+                  >
+                    <option value="lean">lean</option>
+                    <option value="standard">standard</option>
+                    <option value="full">full</option>
+                  </select>
+                </div>
+                <div className="space-y-1">
+                  <label className="font-medium text-[var(--text-secondary)]">Command</label>
+                  <input
+                    value={tokCommand}
+                    onChange={(e) => setTokCommand(e.target.value)}
+                    className="w-full px-3 py-2 rounded-xl glass-panel-subtle font-mono outline-none text-[var(--text-primary)]"
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                <div className="space-y-1">
+                  <label className="font-medium text-[var(--text-secondary)]">Input</label>
+                  <input
+                    type="number"
+                    min={0}
+                    value={tokInput}
+                    onChange={(e) => setTokInput(Number(e.target.value))}
+                    className="w-full px-3 py-2 rounded-xl glass-panel-subtle font-mono outline-none text-[var(--text-primary)]"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="font-medium text-[var(--text-secondary)]">Output</label>
+                  <input
+                    type="number"
+                    min={0}
+                    value={tokOutput}
+                    onChange={(e) => setTokOutput(Number(e.target.value))}
+                    className="w-full px-3 py-2 rounded-xl glass-panel-subtle font-mono outline-none text-[var(--text-primary)]"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <label className="font-medium text-[var(--text-secondary)]">Cached</label>
+                  <input
+                    type="number"
+                    min={0}
+                    value={tokCached}
+                    onChange={(e) => setTokCached(Number(e.target.value))}
+                    className="w-full px-3 py-2 rounded-xl glass-panel-subtle font-mono outline-none text-[var(--text-primary)]"
+                  />
+                </div>
+              </div>
+            </div>
+            <button type="submit" className="w-full py-2.5 rounded-full tandeo-pill-active text-xs font-semibold">
+              Save Telemetry Event
+            </button>
+          </form>
         </div>
       )}
     </div>

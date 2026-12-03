@@ -13,6 +13,13 @@ import { writeLog } from '../services/logger.js';
 import { resolveWorkspaceRoot, scanWorkspace, WorkspaceScanResult } from '../services/workspaceScanner.js';
 import { startWorkspaceWatcher, syncWorkspaceToDb } from '../services/workspaceSync.js';
 import {
+  getMeetingProviderStatuses,
+  normalizeMeetingInput,
+  parseProvider,
+  provisionMeetingLink,
+  sanitizeUrl,
+} from '../services/meetingProviders.js';
+import {
   dispatchToLocalAgentCli,
   InboxStatus,
   queueDashboardRequest,
@@ -20,6 +27,13 @@ import {
   syncTaskToDocs,
   updateInboxStatus,
 } from '../services/agentBridge.js';
+import {
+  ChatEnginePreference,
+  getAvailableProviders,
+  IntentGatePayload,
+  orchestrateChatMessage,
+} from '../services/chatOrchestrator.js';
+import { getRemoteOriginUrl } from '../services/contextGraph.js';
 
 function parseJson<T>(raw: unknown, fallback: T): T {
   if (typeof raw !== 'string') return (raw as T) ?? fallback;
@@ -43,7 +57,14 @@ function asBody(raw: unknown): Record<string, unknown> {
   return raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
 }
 
-async function getSettings(db: DbAdapter) {
+async function getSettings(db: DbAdapter): Promise<
+  typeof DEFAULT_SETTINGS & {
+    chatEngineMode?: ChatEnginePreference;
+    chatLlmProvider?: string;
+    chatLlmModel?: string;
+    chatContextBudget?: number;
+  }
+> {
   const rows = await db.query<{ payload: string }>('SELECT payload FROM settings WHERE id = ?', ['default']);
   return rows[0] ? parseJson(rows[0].payload, DEFAULT_SETTINGS) : DEFAULT_SETTINGS;
 }
@@ -56,6 +77,30 @@ async function resolveDefaultProjectId(db: DbAdapter): Promise<string> {
 async function resolveDefaultMemberId(db: DbAdapter): Promise<string> {
   const rows = await db.query<{ id: string }>('SELECT id FROM members LIMIT 1');
   return rows[0]?.id ?? 'mem-lead';
+}
+
+function mapMeetingRow(m: Record<string, unknown>) {
+  return {
+    id: String(m.id ?? ''),
+    projectId: String(m.project_id ?? ''),
+    title: String(m.title ?? ''),
+    scheduledAt: String(m.scheduled_at ?? ''),
+    durationMin: Number(m.duration_min),
+    status: String(m.status ?? 'upcoming'),
+    agenda: String(m.agenda ?? ''),
+    attendeeIds: parseJson<string[]>(m.attendee_ids, []),
+    sessionTokens: Number(m.session_tokens),
+    actionItems: parseJson<string[]>(m.action_items, []),
+    completedActionItems: parseJson<number[]>(m.completed_action_items, []),
+    provider: parseProvider(m.provider),
+    meetingUrl: String(m.meeting_url ?? ''),
+    externalMeetingId: String(m.external_meeting_id ?? ''),
+    passcode: String(m.passcode ?? ''),
+    locationLabel: String(m.location_label ?? 'Video call'),
+    recordingUrl: String(m.recording_url ?? ''),
+    embeddable: Boolean(m.embeddable),
+    presentationMode: Boolean(m.presentation_mode),
+  };
 }
 
 async function buildBootstrapPayload(db: DbAdapter, scan?: WorkspaceScanResult) {
@@ -107,19 +152,7 @@ async function buildBootstrapPayload(db: DbAdapter, scan?: WorkspaceScanResult) 
       estimatedTokens: Number(t.estimated_tokens),
       tier: t.tier,
     })),
-    meetings: meetings.map((m) => ({
-      id: m.id,
-      projectId: m.project_id,
-      title: m.title,
-      scheduledAt: m.scheduled_at,
-      durationMin: Number(m.duration_min),
-      status: m.status,
-      agenda: m.agenda,
-      attendeeIds: parseJson<string[]>(m.attendee_ids, []),
-      sessionTokens: Number(m.session_tokens),
-      actionItems: parseJson<string[]>(m.action_items, []),
-      completedActionItems: parseJson<number[]>(m.completed_action_items, []),
-    })),
+    meetings: meetings.map(mapMeetingRow),
     members: members.map((m) => ({
       id: m.id,
       name: m.name,
@@ -151,6 +184,12 @@ async function buildBootstrapPayload(db: DbAdapter, scan?: WorkspaceScanResult) 
       content: c.content,
       kind: c.kind,
       durationSec: Number(c.duration_sec ?? 0),
+      threadId: c.thread_id ? String(c.thread_id) : 'main',
+      targetAgent: c.target_agent ? String(c.target_agent) : undefined,
+      mode: c.mode ? String(c.mode) : 'deterministic',
+      citations: c.citations_json ? parseJson(c.citations_json, []) : [],
+      intentGate: c.intent_gate_json ? parseJson(c.intent_gate_json, undefined) : undefined,
+      tokensUsed: Number(c.tokens_used ?? 0),
       createdAt: c.created_at,
     })),
     teamBoards: teamBoards.map((b) => ({
@@ -169,6 +208,10 @@ async function buildBootstrapPayload(db: DbAdapter, scan?: WorkspaceScanResult) 
       features: activeScan.features,
       commands: activeScan.commands,
       decisions: activeScan.decisions,
+      adrs: activeScan.adrs,
+      changeRequests: activeScan.changeRequests,
+      approvals: activeScan.approvals,
+      trackers: activeScan.trackers,
       logs: activeScan.logs,
       inbox: activeScan.inbox,
       skillTriggersAvailable: activeScan.skillTriggersAvailable,
@@ -212,7 +255,13 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
 
   app.get('/api/v1/health', async () => {
     const ping = await db.ping();
-    return { ok: ping.ok, dbProvider: db.provider, latencyMs: ping.latencyMs, timestamp: new Date().toISOString() };
+    return {
+      ok: ping.ok,
+      dbProvider: db.provider,
+      latencyMs: ping.latencyMs,
+      authRequired: Boolean(process.env.DASHBOARD_API_TOKEN?.trim()),
+      timestamp: new Date().toISOString(),
+    };
   });
 
   app.get('/api/v1/workspace/events', async (req, reply) => {
@@ -354,6 +403,89 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
     return reply.code(500).send({ error: 'Python runtime not found on PATH' });
   });
 
+  app.get('/api/v1/workspace/doc', async (req, reply) => {
+    const query = (req.query ?? {}) as { path?: string };
+    const rel = String(query.path ?? '').trim().replace(/\\/g, '/').replace(/^\/+/, '');
+    if (!rel) return reply.code(400).send({ error: 'path query parameter is required' });
+    const settings = await getSettings(db);
+    const root = path.resolve(resolveWorkspaceRoot(settings.workspaceRoot));
+    const resolved = path.resolve(root, rel);
+    const allowedRoots = [
+      path.resolve(root, 'docs'),
+      path.resolve(root, 'logs'),
+      path.resolve(root, 'project-dashboard', 'docs'),
+      path.resolve(root, 'project-dashboard', 'logs'),
+    ];
+    const isAllowed = allowedRoots.some((base) => {
+      const prefix = base.endsWith(path.sep) ? base : `${base}${path.sep}`;
+      return resolved === base || resolved.startsWith(prefix);
+    });
+    if (!isAllowed) {
+      return reply.code(403).send({ error: 'Access denied: path must reside inside docs/ or logs/' });
+    }
+    if (!fs.existsSync(resolved) || !fs.statSync(resolved).isFile()) {
+      return reply.code(404).send({ error: 'Document not found' });
+    }
+    const stat = fs.statSync(resolved);
+    const content = fs.readFileSync(resolved, 'utf8');
+    return {
+      path: rel,
+      content,
+      bytes: stat.size,
+      updatedAt: stat.mtime.toISOString(),
+    };
+  });
+
+  app.patch('/api/v1/workspace/features/:id', async (req, reply) => {
+    const { id } = req.params as { id: string };
+    const body = asBody(req.body);
+    const nextStatus = String(body.status ?? '').trim().toUpperCase();
+    const allowed = new Set(['PROTOTYPE', 'DRAFT', 'IN REVIEW', 'IN_REVIEW', 'APPROVED']);
+    if (!allowed.has(nextStatus)) {
+      return reply.code(400).send({ error: 'Invalid feature status' });
+    }
+    const normalizedStatus = nextStatus === 'IN_REVIEW' ? 'IN REVIEW' : nextStatus;
+    const settings = await getSettings(db);
+    const root = resolveWorkspaceRoot(settings.workspaceRoot);
+    const specPath = path.join(root, 'docs', 'spec.md');
+    let updated = false;
+
+    if (fs.existsSync(specPath)) {
+      const lines = fs.readFileSync(specPath, 'utf8').split(/\r?\n/);
+      const nextLines = lines.map((line) => {
+        if (!line.startsWith('|')) return line;
+        const cells = line.split('|').slice(1, -1).map((c) => c.trim());
+        if (cells.length >= 6 && cells[0].toLowerCase() === id.toLowerCase()) {
+          cells[3] = normalizedStatus;
+          if (normalizedStatus === 'APPROVED') {
+            cells[4] = 'Approved';
+            cells[5] = new Date().toISOString().slice(0, 10);
+          }
+          updated = true;
+          return `| ${cells.join(' | ')} |`;
+        }
+        return line;
+      });
+      if (updated) {
+        fs.writeFileSync(specPath, nextLines.join('\n'), 'utf8');
+      }
+    }
+
+    if (!updated) {
+      return reply.code(404).send({ error: `Feature ${id} not found in docs/spec.md` });
+    }
+
+    const now = new Date().toISOString();
+    await db.execute(
+      `INSERT INTO project_updates (id, project_id, author_id, update_type, summary, commit_ref, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [newId('upd'), await resolveDefaultProjectId(db), await resolveDefaultMemberId(db), 'spec', `${id} transitioned to ${normalizedStatus}`, id, now]
+    );
+    await syncWorkspaceToDb(db, root);
+    broadcast('workspace-updated', { reason: 'feature-status-updated', timestamp: now });
+    return { id, status: normalizedStatus, updatedAt: now };
+  });
+
   app.post('/api/v1/workspace/reset', async () => {
     await db.execute('DELETE FROM project_updates');
     await db.execute('DELETE FROM tasks');
@@ -423,6 +555,20 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
       progress: Number(p.progress),
       updatedAt: p.updated_at,
     };
+  });
+
+  app.delete('/api/v1/projects/:id', async (req, reply) => {
+    const { id } = req.params as { id: string };
+    if (id === 'proj-workspace') {
+      return reply.code(400).send({ error: 'Cannot delete primary synced workspace project' });
+    }
+    const existing = await db.query<{ id: string }>('SELECT id FROM projects WHERE id = ?', [id]);
+    if (!existing[0]) return reply.code(404).send({ error: 'Project not found' });
+    await db.execute('DELETE FROM tasks WHERE project_id = ?', [id]);
+    await db.execute('DELETE FROM project_updates WHERE project_id = ?', [id]);
+    await db.execute('DELETE FROM projects WHERE id = ?', [id]);
+    broadcast('workspace-updated', { reason: 'project-deleted', timestamp: new Date().toISOString() });
+    return { ok: true, id };
   });
 
   app.post('/api/v1/projects/:id/updates', async (req, reply) => {
@@ -524,32 +670,164 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
     };
   });
 
+  app.delete('/api/v1/tasks/:id', async (req, reply) => {
+    const { id } = req.params as { id: string };
+    const existing = await db.query<{ id: string }>('SELECT id FROM tasks WHERE id = ?', [id]);
+    if (!existing[0]) return reply.code(404).send({ error: 'Task not found' });
+    await db.execute('DELETE FROM tasks WHERE id = ?', [id]);
+    broadcast('workspace-updated', { reason: 'task-deleted', timestamp: new Date().toISOString() });
+    return { ok: true, id };
+  });
+
+  app.get('/api/v1/meetings/providers', async () => {
+    const settings = await getSettings(db);
+    return {
+      meetingsEnabled: Boolean(settings.meetingsEnabled),
+      customMeetBaseUrl: String(settings.customMeetBaseUrl ?? ''),
+      providers: getMeetingProviderStatuses(
+        typeof settings.customMeetBaseUrl === 'string' ? settings.customMeetBaseUrl : undefined
+      ),
+    };
+  });
+
   app.post('/api/v1/meetings', async (req, reply) => {
+    const settings = await getSettings(db);
+    if (!settings.meetingsEnabled) {
+      return reply.code(403).send({ error: 'Meeting features are disabled. Enable them in Meetings or Settings.' });
+    }
     const body = asBody(req.body);
     const id = newId('meet');
     const projectId = body.projectId ? String(body.projectId) : await resolveDefaultProjectId(db);
+    const title = String(body.title ?? '');
+    const scheduledAt = String(body.scheduledAt ?? new Date().toISOString());
+    const durationMin = finiteNumber(body.durationMin, 30);
+
+    let normalized;
+    try {
+      normalized = normalizeMeetingInput({
+        provider: body.provider,
+        meetingUrl: body.meetingUrl,
+        externalMeetingId: body.externalMeetingId,
+        passcode: body.passcode,
+        locationLabel: body.locationLabel,
+        recordingUrl: body.recordingUrl,
+        embeddable: body.embeddable,
+        presentationMode: body.presentationMode,
+      });
+    } catch (err) {
+      return reply.code(400).send({ error: err instanceof Error ? err.message : 'Invalid meeting input' });
+    }
+
+    if (body.autoProvision === true && !normalized.meetingUrl) {
+      try {
+        const provisioned = await provisionMeetingLink({
+          provider: normalized.provider,
+          title,
+          scheduledAt,
+          durationMin,
+          customMeetBaseUrl: typeof settings.customMeetBaseUrl === 'string' ? settings.customMeetBaseUrl : undefined,
+          presentationMode: normalized.presentationMode,
+        });
+        normalized = {
+          ...normalized,
+          ...provisioned,
+        };
+      } catch (err) {
+        return reply.code(400).send({ error: err instanceof Error ? err.message : 'Meeting provisioning failed' });
+      }
+    }
+
     await db.execute(
-      `INSERT INTO meetings (id, project_id, title, scheduled_at, duration_min, status, agenda, attendee_ids, session_tokens, action_items)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      `INSERT INTO meetings (
+         id, project_id, title, scheduled_at, duration_min, status, agenda, attendee_ids, session_tokens, action_items,
+         provider, meeting_url, external_meeting_id, passcode, location_label, recording_url, embeddable, presentation_mode
+       )
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         id,
         projectId,
-        String(body.title ?? ''),
-        String(body.scheduledAt ?? new Date().toISOString()),
-        finiteNumber(body.durationMin, 30),
+        title,
+        scheduledAt,
+        durationMin,
         String(body.status ?? 'upcoming'),
         String(body.agenda ?? ''),
         JSON.stringify(Array.isArray(body.attendeeIds) ? body.attendeeIds : []),
         finiteNumber(body.sessionTokens, 0),
         JSON.stringify(Array.isArray(body.actionItems) ? body.actionItems : []),
+        normalized.provider,
+        normalized.meetingUrl,
+        normalized.externalMeetingId,
+        normalized.passcode,
+        normalized.locationLabel,
+        normalized.recordingUrl,
+        db.provider === 'postgres' ? normalized.embeddable : normalized.embeddable ? 1 : 0,
+        db.provider === 'postgres' ? normalized.presentationMode : normalized.presentationMode ? 1 : 0,
       ]
     );
-    return reply.code(201).send({ id, projectId, ...body });
+    const rows = await db.query<Record<string, unknown>>('SELECT * FROM meetings WHERE id = ?', [id]);
+    return reply.code(201).send(rows[0] ? mapMeetingRow(rows[0]) : { id, projectId, ...body, ...normalized });
+  });
+
+  app.post('/api/v1/meetings/:id/provision', async (req, reply) => {
+    const settings = await getSettings(db);
+    if (!settings.meetingsEnabled) {
+      return reply.code(403).send({ error: 'Meeting features are disabled. Enable them in Meetings or Settings.' });
+    }
+    const { id } = req.params as { id: string };
+    const rows = await db.query<Record<string, unknown>>('SELECT * FROM meetings WHERE id = ?', [id]);
+    if (!rows[0]) return reply.code(404).send({ error: 'Meeting not found' });
+    const existing = mapMeetingRow(rows[0]);
+    const body = asBody(req.body);
+    const provider = body.provider ? parseProvider(body.provider) : existing.provider;
+    const presentationMode =
+      body.presentationMode !== undefined ? Boolean(body.presentationMode) : existing.presentationMode;
+
+    try {
+      const provisioned = await provisionMeetingLink({
+        provider,
+        title: existing.title,
+        scheduledAt: existing.scheduledAt,
+        durationMin: existing.durationMin,
+        customMeetBaseUrl: typeof settings.customMeetBaseUrl === 'string' ? settings.customMeetBaseUrl : undefined,
+        presentationMode,
+      });
+      await db.execute(
+        `UPDATE meetings
+         SET provider = ?, meeting_url = ?, external_meeting_id = ?, passcode = ?, location_label = ?, embeddable = ?, presentation_mode = ?
+         WHERE id = ?`,
+        [
+          provisioned.provider,
+          provisioned.meetingUrl,
+          provisioned.externalMeetingId,
+          provisioned.passcode,
+          provisioned.locationLabel,
+          db.provider === 'postgres' ? provisioned.embeddable : provisioned.embeddable ? 1 : 0,
+          db.provider === 'postgres' ? presentationMode : presentationMode ? 1 : 0,
+          id,
+        ]
+      );
+      const updated = await db.query<Record<string, unknown>>('SELECT * FROM meetings WHERE id = ?', [id]);
+      return mapMeetingRow(updated[0]);
+    } catch (err) {
+      return reply.code(400).send({ error: err instanceof Error ? err.message : 'Provisioning failed' });
+    }
   });
 
   app.patch('/api/v1/meetings/:id', async (req, reply) => {
     const { id } = req.params as { id: string };
-    const body = asBody(req.body) as { status?: string; actionItems?: string[]; completedActionItems?: number[] };
+    const body = asBody(req.body) as {
+      status?: string;
+      actionItems?: string[];
+      completedActionItems?: number[];
+      provider?: string;
+      meetingUrl?: string;
+      externalMeetingId?: string;
+      passcode?: string;
+      locationLabel?: string;
+      recordingUrl?: string;
+      embeddable?: boolean;
+      presentationMode?: boolean;
+    };
     const sets: string[] = [];
     const params: unknown[] = [];
     if (body.status !== undefined) { sets.push('status = ?'); params.push(String(body.status)); }
@@ -561,37 +839,142 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
       sets.push('completed_action_items = ?');
       params.push(JSON.stringify(clean));
     }
+    if (
+      body.provider !== undefined ||
+      body.meetingUrl !== undefined ||
+      body.externalMeetingId !== undefined ||
+      body.passcode !== undefined ||
+      body.locationLabel !== undefined ||
+      body.recordingUrl !== undefined ||
+      body.embeddable !== undefined ||
+      body.presentationMode !== undefined
+    ) {
+      const existingRows = await db.query<Record<string, unknown>>('SELECT * FROM meetings WHERE id = ?', [id]);
+      if (!existingRows[0]) return reply.code(404).send({ error: 'Meeting not found' });
+      const cur = mapMeetingRow(existingRows[0]);
+      let normalized;
+      try {
+        normalized = normalizeMeetingInput({
+          provider: body.provider ?? cur.provider,
+          meetingUrl: body.meetingUrl ?? cur.meetingUrl,
+          externalMeetingId: body.externalMeetingId ?? cur.externalMeetingId,
+          passcode: body.passcode ?? cur.passcode,
+          locationLabel: body.locationLabel ?? cur.locationLabel,
+          recordingUrl: body.recordingUrl ?? cur.recordingUrl,
+          embeddable: body.embeddable ?? cur.embeddable,
+          presentationMode: body.presentationMode ?? cur.presentationMode,
+        });
+      } catch (err) {
+        return reply.code(400).send({ error: err instanceof Error ? err.message : 'Invalid meeting input' });
+      }
+      sets.push(
+        'provider = ?',
+        'meeting_url = ?',
+        'external_meeting_id = ?',
+        'passcode = ?',
+        'location_label = ?',
+        'recording_url = ?',
+        'embeddable = ?',
+        'presentation_mode = ?'
+      );
+      params.push(
+        normalized.provider,
+        normalized.meetingUrl,
+        normalized.externalMeetingId,
+        normalized.passcode,
+        normalized.locationLabel,
+        normalized.recordingUrl,
+        db.provider === 'postgres' ? normalized.embeddable : normalized.embeddable ? 1 : 0,
+        db.provider === 'postgres' ? normalized.presentationMode : normalized.presentationMode ? 1 : 0
+      );
+    }
     if (sets.length === 0) return reply.code(400).send({ error: 'No meeting fields provided' });
     params.push(id);
     await db.execute(`UPDATE meetings SET ${sets.join(', ')} WHERE id = ?`, params);
     const rows = await db.query<Record<string, unknown>>('SELECT * FROM meetings WHERE id = ?', [id]);
     if (!rows[0]) return reply.code(404).send({ error: 'Meeting not found' });
-    const m = rows[0];
-    return {
-      id: m.id,
-      projectId: m.project_id,
-      title: m.title,
-      scheduledAt: m.scheduled_at,
-      durationMin: Number(m.duration_min),
-      status: m.status,
-      agenda: m.agenda,
-      attendeeIds: parseJson<string[]>(m.attendee_ids, []),
-      sessionTokens: Number(m.session_tokens),
-      actionItems: parseJson<string[]>(m.action_items, []),
-      completedActionItems: parseJson<number[]>(m.completed_action_items, []),
-    };
+    return mapMeetingRow(rows[0]);
   });
 
-  app.get('/api/v1/chat', async () => {
-    const rows = await db.query<Record<string, unknown>>('SELECT * FROM chat_messages ORDER BY created_at ASC');
+  app.delete('/api/v1/meetings/:id', async (req, reply) => {
+    const { id } = req.params as { id: string };
+    const existing = await db.query<{ id: string }>('SELECT id FROM meetings WHERE id = ?', [id]);
+    if (!existing[0]) return reply.code(404).send({ error: 'Meeting not found' });
+    await db.execute('DELETE FROM meetings WHERE id = ?', [id]);
+    broadcast('workspace-updated', { reason: 'meeting-deleted', timestamp: new Date().toISOString() });
+    return { ok: true, id };
+  });
+
+  app.get('/api/v1/chat', async (req) => {
+    const query = req.query as { threadId?: string };
+    const rows = query.threadId
+      ? await db.query<Record<string, unknown>>(
+          'SELECT * FROM chat_messages WHERE thread_id = ? ORDER BY created_at ASC',
+          [query.threadId]
+        )
+      : await db.query<Record<string, unknown>>('SELECT * FROM chat_messages ORDER BY created_at ASC');
     return rows.map((c) => ({
       id: c.id,
       senderId: c.sender_id,
       content: c.content,
       kind: c.kind,
       durationSec: Number(c.duration_sec ?? 0),
+      threadId: c.thread_id ? String(c.thread_id) : 'main',
+      targetAgent: c.target_agent ? String(c.target_agent) : undefined,
+      mode: c.mode ? String(c.mode) : 'deterministic',
+      citations: c.citations_json ? parseJson(c.citations_json, []) : [],
+      intentGate: c.intent_gate_json ? parseJson(c.intent_gate_json, undefined) : undefined,
+      tokensUsed: Number(c.tokens_used ?? 0),
       createdAt: c.created_at,
     }));
+  });
+
+  app.get('/api/v1/chat/context', async (req) => {
+    const query = req.query as { projectRoot?: string };
+    const settings = await getSettings(db);
+    const root = resolveWorkspaceRoot(query.projectRoot || settings.workspaceRoot);
+    const scan = scanWorkspace(root);
+    const pendingInboxCount = scan.inbox.filter((i) => i.status !== 'DONE').length;
+    const isSddVibe =
+      fs.existsSync(path.join(root, 'docs', 'spec.md')) ||
+      fs.existsSync(path.join(root, '.agents'));
+    return {
+      projectName: scan.projectName,
+      projectRoot: scan.workspaceRoot,
+      branch: scan.gitBranch,
+      specStatus: scan.specStatus,
+      dirtyCount: scan.gitDirtyCount,
+      pendingInboxCount,
+      featuresCount: scan.features.length,
+      isSddVibe,
+      remoteOriginUrl: getRemoteOriginUrl(scan.workspaceRoot),
+      engineMode: (settings.chatEngineMode as ChatEnginePreference) ?? 'hybrid',
+      availableProviders: getAvailableProviders(),
+    };
+  });
+
+  app.get('/api/v1/workspace/file', async (req, reply) => {
+    const query = req.query as { path?: string; line?: string; projectRoot?: string };
+    const relPath = String(query.path ?? '').trim();
+    if (!relPath) return reply.code(400).send({ error: 'path is required' });
+    const settings = await getSettings(db);
+    const root = path.resolve(resolveWorkspaceRoot(query.projectRoot || settings.workspaceRoot));
+    const target = path.resolve(root, relPath);
+    if (!target.startsWith(root) || !fs.existsSync(target) || fs.statSync(target).isDirectory()) {
+      return reply.code(404).send({ error: 'File not found in workspace' });
+    }
+    const lines = fs.readFileSync(target, 'utf8').split(/\r?\n/);
+    const focusLine = Math.max(1, Number(query.line ?? 1) || 1);
+    const startLine = Math.max(1, focusLine - 25);
+    const endLine = Math.min(lines.length, startLine + 119);
+    return {
+      path: path.relative(root, target).replace(/\\/g, '/'),
+      focusLine,
+      startLine,
+      endLine,
+      totalLines: lines.length,
+      content: lines.slice(startLine - 1, endLine).join('\n'),
+    };
   });
 
   app.post('/api/v1/chat', async (req, reply) => {
@@ -602,88 +985,93 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
     const content = String(body.content ?? '').trim();
     const kind = String(body.kind ?? 'text');
     const durationSec = finiteNumber(body.durationSec, 0);
+    const threadId = body.threadId ? String(body.threadId) : 'main';
 
     await db.execute(
-      `INSERT INTO chat_messages (id, sender_id, content, kind, duration_sec, created_at) VALUES (?, ?, ?, ?, ?, ?)`,
-      [id, senderId, content, kind, durationSec, createdAt]
+      `INSERT INTO chat_messages (id, sender_id, content, kind, duration_sec, thread_id, mode, tokens_used, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [id, senderId, content, kind, durationSec, threadId, 'deterministic', 0, createdAt]
     );
 
     let agentReply: Record<string, unknown> | null = null;
-    if (content.startsWith('/')) {
+    if (kind === 'text' && content.length > 0) {
       const settings = await getSettings(db);
-      const scan = scanWorkspace(settings.workspaceRoot);
-      const [cmdRaw, ...restParts] = content.split(/\s+/);
-      const cmd = cmdRaw.toLowerCase();
-      const argText = restParts.join(' ').trim();
-      let replyText = '';
-
-      if (cmd === '/status') {
-        const dbTasks = await db.query<{ status: string }>('SELECT status FROM tasks');
-        const done = dbTasks.filter((t) => t.status === 'done').length;
-        replyText = `${scan.projectName} · branch ${scan.gitBranch} (${scan.gitDirtyCount} modified) · ${scan.features.length} specs (${scan.specStatus}) · ${done}/${dbTasks.length} tasks done.`;
-      } else if (cmd === '/specs') {
-        replyText =
-          scan.features.length > 0
-            ? scan.features.map((f) => `${f.id} (${f.status}): ${f.title}`).join(' | ')
-            : 'No feature specs indexed in docs/spec.md yet.';
-      } else if (cmd === '/tasks') {
-        const dbTasks = await db.query<{ title: string; status: string }>('SELECT title, status FROM tasks LIMIT 6');
-        replyText =
-          dbTasks.length > 0
-            ? dbTasks.map((t) => `[${t.status}] ${t.title}`).join(' | ')
-            : 'No tasks yet. Use /task <title> to create one.';
-      } else if (cmd === '/git') {
-        replyText =
-          scan.gitDirtyFiles.length > 0
-            ? `Modified (${scan.gitDirtyCount}): ${scan.gitDirtyFiles.slice(0, 6).join(', ')}`
-            : `Branch ${scan.gitBranch} is clean.`;
-      } else if (cmd === '/commands') {
-        const wfCount = scan.commands.filter((c) => c.category === 'workflow').length;
-        const tmCount = scan.commands.filter((c) => c.category === 'team').length;
-        replyText =
-          scan.commands.length > 0
-            ? `Available SDD-Vibe commands (${scan.commands.length}: ${wfCount} workflow + ${tmCount} team): ${scan.commands.slice(0, 10).map((c) => c.command).join(', ')}`
-            : 'No .agents/commands/*-ca-agent.md found.';
-      } else if (cmd === '/sync') {
-        await syncWorkspaceToDb(db, settings.workspaceRoot);
-        replyText = `Synced ${scan.projectName} (${scan.features.length} specs, ${scan.recentCommits.length} commits).`;
-      } else if (cmd === '/task' && argText) {
-        const projectId = await resolveDefaultProjectId(db);
-        const taskId = newId('task');
-        await db.execute(
-          `INSERT INTO tasks (id, project_id, assignee_id, title, status, priority, due_date, estimated_tokens, tier)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-          [taskId, projectId, senderId, argText, 'backlog', 'medium', new Date().toISOString().slice(0, 10), 0, 'standard']
-        );
-        syncTaskToDocs(scan.workspaceRoot, { id: taskId, title: argText, status: 'backlog', priority: 'medium' });
-        queueDashboardRequest(scan.workspaceRoot, { kind: 'task', target: taskId, instruction: `Develop task ${taskId}: ${argText}` });
-        replyText = `Created task "${argText}" in Backlog & queued for agent.`;
-      } else if (cmd === '/develop' && argText) {
-        const item = queueDashboardRequest(scan.workspaceRoot, {
-          kind: 'feature',
-          target: scan.projectName,
-          instruction: argText,
-        });
-        const cliTriggered = dispatchToLocalAgentCli(scan.workspaceRoot, argText);
-        replyText = item
-          ? `Queued ${item.id} in docs/dashboard-inbox.md${cliTriggered ? ' & dispatched to AGENT_CLI_CMD' : ''}: "${argText}"`
-          : 'Could not queue request (docs/ not found).';
-      } else {
-        replyText = 'Commands: /status, /specs, /tasks, /git, /commands, /sync, /task <title>, /develop <instruction>';
-      }
+      const targetRoot = resolveWorkspaceRoot(
+        typeof body.projectRoot === 'string' && body.projectRoot.trim()
+          ? body.projectRoot
+          : settings.workspaceRoot
+      );
+      const orchestrated = await orchestrateChatMessage({
+        db,
+        projectRoot: targetRoot,
+        senderId,
+        content,
+        threadId,
+        enginePreference:
+          (body.engineMode as ChatEnginePreference | undefined) ??
+          (settings.chatEngineMode as ChatEnginePreference | undefined) ??
+          'hybrid',
+        llmProvider: settings.chatLlmProvider as 'gemini' | 'openai' | 'anthropic' | 'ollama' | undefined,
+        llmModel: typeof settings.chatLlmModel === 'string' ? settings.chatLlmModel : undefined,
+        includeLogs: body.includeLogs !== false,
+        contextBudget: finiteNumber(settings.chatContextBudget, 8000),
+      });
 
       const replyId = newId('chat-agent');
       const replyCreatedAt = new Date().toISOString();
       await db.execute(
-        `INSERT INTO chat_messages (id, sender_id, content, kind, duration_sec, created_at) VALUES (?, ?, ?, ?, ?, ?)`,
-        [replyId, 'mem-agent-sdd', replyText, 'text', 0, replyCreatedAt]
+        `INSERT INTO chat_messages (id, sender_id, content, kind, duration_sec, thread_id, target_agent, mode, citations_json, intent_gate_json, tokens_used, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          replyId,
+          orchestrated.senderId,
+          orchestrated.content,
+          orchestrated.kind,
+          0,
+          threadId,
+          orchestrated.targetAgent,
+          orchestrated.mode,
+          JSON.stringify(orchestrated.citations),
+          orchestrated.intentGate ? JSON.stringify(orchestrated.intentGate) : null,
+          orchestrated.tokensUsed,
+          replyCreatedAt,
+        ]
       );
+
+      if (orchestrated.tokensUsed > 0) {
+        const projectId = await resolveDefaultProjectId(db);
+        await db.execute(
+          `INSERT INTO token_events (id, project_id, task_id, member_id, model, tier, command, input_tokens, output_tokens, cached_tokens, cost_usd, created_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [
+            newId('tok'),
+            projectId,
+            null,
+            orchestrated.senderId,
+            String(settings.chatLlmModel || 'chat-llm'),
+            'standard',
+            `/chat @${orchestrated.targetAgent}`,
+            Math.floor(orchestrated.tokensUsed * 0.7),
+            Math.ceil(orchestrated.tokensUsed * 0.3),
+            0,
+            0,
+            replyCreatedAt,
+          ]
+        );
+      }
+
       agentReply = {
         id: replyId,
-        senderId: 'mem-agent-sdd',
-        content: replyText,
-        kind: 'text',
+        senderId: orchestrated.senderId,
+        content: orchestrated.content,
+        kind: orchestrated.kind,
         durationSec: 0,
+        threadId,
+        targetAgent: orchestrated.targetAgent,
+        mode: orchestrated.mode,
+        citations: orchestrated.citations,
+        intentGate: orchestrated.intentGate,
+        tokensUsed: orchestrated.tokensUsed,
         createdAt: replyCreatedAt,
       };
     }
@@ -695,9 +1083,80 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
       content,
       kind,
       durationSec,
+      threadId,
       createdAt,
       reply: agentReply,
     });
+  });
+
+  app.post('/api/v1/chat/intent-confirm', async (req, reply) => {
+    const body = asBody(req.body);
+    const messageId = String(body.messageId ?? '').trim();
+    const optionId = String(body.optionId ?? '').trim();
+    if (!messageId || !optionId) {
+      return reply.code(400).send({ error: 'messageId and optionId are required' });
+    }
+    const rows = await db.query<Record<string, unknown>>('SELECT * FROM chat_messages WHERE id = ?', [messageId]);
+    const row = rows[0];
+    if (!row) return reply.code(404).send({ error: 'Chat message not found' });
+
+    const gate = parseJson<IntentGatePayload | null>(row.intent_gate_json, null);
+    if (!gate) return reply.code(400).send({ error: 'Message does not contain an intent gate' });
+
+    const selected = gate.options.find((o) => o.id === optionId) ?? gate.options[0];
+    const updatedGate: IntentGatePayload = {
+      ...gate,
+      status: 'confirmed',
+      selectedOptionId: selected?.id ?? optionId,
+    };
+    await db.execute('UPDATE chat_messages SET intent_gate_json = ? WHERE id = ?', [
+      JSON.stringify(updatedGate),
+      messageId,
+    ]);
+
+    const settings = await getSettings(db);
+    const root = resolveWorkspaceRoot(
+      typeof body.projectRoot === 'string' && body.projectRoot.trim()
+        ? body.projectRoot
+        : settings.workspaceRoot
+    );
+    const scan = scanWorkspace(root);
+    const instruction = `[${selected?.label ?? optionId}] ${gate.originalInstruction}`;
+    const inboxItem = queueDashboardRequest(root, {
+      kind: 'feature',
+      target: scan.projectName,
+      instruction,
+    });
+    const cliTriggered = dispatchToLocalAgentCli(root, instruction);
+
+    const confirmId = newId('chat-agent');
+    const confirmAt = new Date().toISOString();
+    const confirmText = inboxItem
+      ? `Confirmed **${selected?.label ?? optionId}** — queued **${inboxItem.id}** in [docs/dashboard-inbox.md](/api/v1/workspace/file?path=docs%2Fdashboard-inbox.md)${cliTriggered ? ' & dispatched to `AGENT_CLI_CMD`' : ''}.`
+      : `Confirmed **${selected?.label ?? optionId}** for "${gate.originalInstruction}".`;
+
+    await db.execute(
+      `INSERT INTO chat_messages (id, sender_id, content, kind, duration_sec, thread_id, target_agent, mode, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [confirmId, 'mem-agent-sdd', confirmText, 'text', 0, String(row.thread_id ?? 'main'), 'sdd', 'deterministic', confirmAt]
+    );
+
+    broadcast('workspace-updated', { reason: 'chat-intent-confirmed', timestamp: confirmAt });
+    return {
+      ok: true,
+      intentGate: updatedGate,
+      reply: {
+        id: confirmId,
+        senderId: 'mem-agent-sdd',
+        content: confirmText,
+        kind: 'text',
+        durationSec: 0,
+        threadId: String(row.thread_id ?? 'main'),
+        targetAgent: 'sdd',
+        mode: 'deterministic',
+        createdAt: confirmAt,
+      },
+    };
   });
 
   app.delete('/api/v1/chat', async () => {
@@ -728,7 +1187,42 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
       `INSERT INTO team_boards (id, name, subtitle, member_ids, accent_style) VALUES (?, ?, ?, ?, ?)`,
       [id, name, subtitle, JSON.stringify(memberIds), accentStyle]
     );
+    broadcast('workspace-updated', { reason: 'board-created', timestamp: new Date().toISOString() });
     return reply.code(201).send({ id, name, subtitle, memberIds, accentStyle });
+  });
+
+  app.patch('/api/v1/boards/:id', async (req, reply) => {
+    const { id } = req.params as { id: string };
+    const body = asBody(req.body);
+    const sets: string[] = [];
+    const params: unknown[] = [];
+    if (body.name !== undefined) { sets.push('name = ?'); params.push(String(body.name)); }
+    if (body.subtitle !== undefined) { sets.push('subtitle = ?'); params.push(String(body.subtitle)); }
+    if (Array.isArray(body.memberIds)) { sets.push('member_ids = ?'); params.push(JSON.stringify(body.memberIds)); }
+    if (body.accentStyle !== undefined) { sets.push('accent_style = ?'); params.push(String(body.accentStyle)); }
+    if (sets.length === 0) return reply.code(400).send({ error: 'No board fields provided' });
+    params.push(id);
+    await db.execute(`UPDATE team_boards SET ${sets.join(', ')} WHERE id = ?`, params);
+    const rows = await db.query<Record<string, unknown>>('SELECT * FROM team_boards WHERE id = ?', [id]);
+    if (!rows[0]) return reply.code(404).send({ error: 'Board not found' });
+    const b = rows[0];
+    broadcast('workspace-updated', { reason: 'board-updated', timestamp: new Date().toISOString() });
+    return {
+      id: b.id,
+      name: b.name,
+      subtitle: b.subtitle,
+      memberIds: parseJson<string[]>(b.member_ids, []),
+      accentStyle: b.accent_style,
+    };
+  });
+
+  app.delete('/api/v1/boards/:id', async (req, reply) => {
+    const { id } = req.params as { id: string };
+    const existing = await db.query<{ id: string }>('SELECT id FROM team_boards WHERE id = ?', [id]);
+    if (!existing[0]) return reply.code(404).send({ error: 'Board not found' });
+    await db.execute('DELETE FROM team_boards WHERE id = ?', [id]);
+    broadcast('workspace-updated', { reason: 'board-deleted', timestamp: new Date().toISOString() });
+    return { ok: true, id };
   });
 
   app.post('/api/v1/members', async (req, reply) => {
@@ -762,6 +1256,45 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
       accentColor,
       defaultTier: defaultTier ?? undefined,
     });
+  });
+
+  app.patch('/api/v1/members/:id', async (req, reply) => {
+    const { id } = req.params as { id: string };
+    const body = asBody(req.body);
+    const sets: string[] = [];
+    const params: unknown[] = [];
+    if (body.status !== undefined) { sets.push('status = ?'); params.push(String(body.status)); }
+    if (body.role !== undefined) { sets.push('role = ?'); params.push(String(body.role)); }
+    if (body.defaultTier !== undefined) { sets.push('default_tier = ?'); params.push(body.defaultTier ? String(body.defaultTier) : null); }
+    if (sets.length === 0) return reply.code(400).send({ error: 'No member fields provided' });
+    params.push(id);
+    await db.execute(`UPDATE members SET ${sets.join(', ')} WHERE id = ?`, params);
+    const rows = await db.query<Record<string, unknown>>('SELECT * FROM members WHERE id = ?', [id]);
+    if (!rows[0]) return reply.code(404).send({ error: 'Member not found' });
+    const m = rows[0];
+    broadcast('workspace-updated', { reason: 'member-updated', timestamp: new Date().toISOString() });
+    return {
+      id: m.id,
+      name: m.name,
+      role: m.role,
+      kind: m.kind,
+      status: m.status,
+      avatarInitials: m.avatar_initials,
+      accentColor: m.accent_color,
+      defaultTier: m.default_tier ?? undefined,
+    };
+  });
+
+  app.delete('/api/v1/members/:id', async (req, reply) => {
+    const { id } = req.params as { id: string };
+    if (id === 'mem-lead') {
+      return reply.code(400).send({ error: 'Cannot delete primary workspace developer' });
+    }
+    const existing = await db.query<{ id: string }>('SELECT id FROM members WHERE id = ?', [id]);
+    if (!existing[0]) return reply.code(404).send({ error: 'Member not found' });
+    await db.execute('DELETE FROM members WHERE id = ?', [id]);
+    broadcast('workspace-updated', { reason: 'member-deleted', timestamp: new Date().toISOString() });
+    return { ok: true, id };
   });
 
   app.post('/api/v1/telemetry/events', async (req, reply) => {
@@ -846,6 +1379,18 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
           ? current.modelPricing
           : DEFAULT_SETTINGS.modelPricing,
     };
+    if (typeof incoming.customMeetBaseUrl === 'string') {
+      const trimmed = incoming.customMeetBaseUrl.trim();
+      if (trimmed) {
+        try {
+          merged.customMeetBaseUrl = sanitizeUrl(trimmed, false);
+        } catch (err) {
+          return reply.code(400).send({ error: err instanceof Error ? err.message : 'Invalid customMeetBaseUrl' });
+        }
+      } else {
+        merged.customMeetBaseUrl = '';
+      }
+    }
     if (typeof incoming.workspaceRoot === 'string' && incoming.workspaceRoot.trim()) {
       const candidate = path.resolve(incoming.workspaceRoot.trim());
       if (!fs.existsSync(candidate) || !fs.statSync(candidate).isDirectory()) {

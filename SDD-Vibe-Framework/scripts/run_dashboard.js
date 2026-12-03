@@ -14,7 +14,7 @@
  *   npm run project-dashboard
  */
 
-const { spawn } = require("node:child_process");
+const { spawn, spawnSync } = require("node:child_process");
 const fs = require("node:fs");
 const path = require("node:path");
 
@@ -34,9 +34,9 @@ const npmCmd = isWindows ? "npm.cmd" : "npm";
 const FRONTEND_PORT = process.env.FRONTEND_PORT || "3000";
 const BACKEND_PORT = process.env.PORT || "4000";
 const targetPath = chartsMode ? "/analytics" : "/home";
-const frontendUrl = `http://localhost:${FRONTEND_PORT}${targetPath}`;
-const chartsUrl = `http://localhost:${FRONTEND_PORT}/analytics`;
-const backendHealthUrl = `http://localhost:${BACKEND_PORT}/api/v1/health`;
+const frontendUrl = `http://127.0.0.1:${FRONTEND_PORT}${targetPath}`;
+const chartsUrl = `http://127.0.0.1:${FRONTEND_PORT}/analytics`;
+const backendHealthUrl = `http://127.0.0.1:${BACKEND_PORT}/api/v1/health`;
 
 function ensureDependencies(dir, label) {
   const nodeModules = path.join(dir, "node_modules");
@@ -113,7 +113,13 @@ function main() {
     for (const child of children) {
       if (child && !child.killed) {
         try {
-          child.kill("SIGTERM");
+          if (isWindows && child.pid) {
+            spawnSync("taskkill", ["/pid", String(child.pid), "/T", "/F"], {
+              stdio: "ignore",
+            });
+          } else {
+            child.kill("SIGTERM");
+          }
         } catch {
           // ignore
         }
@@ -156,10 +162,35 @@ function main() {
   frontend.on("exit", onChildExit("frontend"));
 
   if (shouldOpen) {
-    setTimeout(() => {
-      console.log(`[dashboard] Opening browser at ${frontendUrl}`);
-      openBrowser(frontendUrl);
-    }, 2500);
+    const waitAndOpen = async () => {
+      const http = require("node:http");
+      const checkReady = (url) =>
+        new Promise((resolve) => {
+          const req = http.get(url, (res) => {
+            res.resume();
+            resolve(res.statusCode && res.statusCode < 500);
+          });
+          req.on("error", () => resolve(false));
+          req.setTimeout(1000, () => {
+            req.destroy();
+            resolve(false);
+          });
+        });
+
+      for (let i = 0; i < 30 && !shuttingDown; i++) {
+        if (await checkReady(frontendUrl)) {
+          console.log(`[dashboard] Opening browser at ${frontendUrl}`);
+          openBrowser(frontendUrl);
+          return;
+        }
+        await new Promise((r) => setTimeout(r, 500));
+      }
+      if (!shuttingDown) {
+        console.log(`[dashboard] Opening browser at ${frontendUrl}`);
+        openBrowser(frontendUrl);
+      }
+    };
+    void waitAndOpen();
   }
 }
 

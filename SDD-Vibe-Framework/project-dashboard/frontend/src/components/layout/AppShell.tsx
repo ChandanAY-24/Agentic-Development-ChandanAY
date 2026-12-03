@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   BarChart3,
@@ -12,10 +12,7 @@ import {
   Menu,
   MessageSquare,
   Moon,
-  Pause,
-  Play,
   Search,
-  Send,
   Settings,
   Sun,
   Undo2,
@@ -27,6 +24,7 @@ import { useWorkspace } from '../../context/WorkspaceContext';
 import { useAppearance } from '../../context/AppearanceContext';
 import { QuickActionModal } from '../modals/QuickActionModal';
 import { CommandFinderModal } from '../modals/CommandFinderModal';
+import { ProjectChatPanel } from '../chat/ProjectChatPanel';
 
 const NAV_ITEMS = [
   { to: '/home', label: 'Home', icon: Home },
@@ -60,10 +58,8 @@ export const AppShell: React.FC = () => {
   const { pathname } = useLocation();
   const {
     snapshot,
+    telemetryTotals,
     chatMessages,
-    typingMember,
-    sendChatMessage,
-    clearChat,
     undoToast,
     dismissUndo,
     errorToast,
@@ -76,25 +72,30 @@ export const AppShell: React.FC = () => {
   const [modalOpen, setModalOpen] = useState(false);
   const [finderOpen, setFinderOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
-  const [chatInput, setChatInput] = useState('');
-  const [playingVoiceId, setPlayingVoiceId] = useState<string | null>(null);
-  const chatEndRef = useRef<HTMLDivElement | null>(null);
+  const [notifReadAt, setNotifReadAt] = useState<number>(0);
+  const [chatVisible, setChatVisible] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('sdd-vibe-chat-visible') !== 'false';
+    } catch {
+      return true;
+    }
+  });
+  const [chatExpanded, setChatExpanded] = useState(false);
 
-  useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [chatMessages.length]);
-
-  const selfMemberId = useMemo(
-    () => snapshot.members.find((m) => m.kind === 'human')?.id ?? snapshot.members[0]?.id ?? 'mem-lead',
-    [snapshot.members]
-  );
+  const toggleChatVisible = (next: boolean) => {
+    setChatVisible(next);
+    if (!next) setChatExpanded(false);
+    try {
+      localStorage.setItem('sdd-vibe-chat-visible', String(next));
+    } catch {
+      // ignore storage errors
+    }
+  };
   const [now, setNow] = useState(() => new Date());
-  const [countdownSec, setCountdownSec] = useState(4497); // 01:14:57 live tick
 
   useEffect(() => {
     const id = window.setInterval(() => {
       setNow(new Date());
-      setCountdownSec((prev) => (prev > 0 ? prev - 1 : 4497));
     }, 1000);
     return () => window.clearInterval(id);
   }, []);
@@ -137,12 +138,48 @@ export const AppShell: React.FC = () => {
     [snapshot.meetings]
   );
 
-  const handleChatSend = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!chatInput.trim()) return;
-    void sendChatMessage(chatInput);
-    setChatInput('');
-  };
+  const countdownSec = useMemo(() => {
+    if (!nextMeeting?.scheduledAt) return 0;
+    const diff = Math.floor((new Date(nextMeeting.scheduledAt).getTime() - now.getTime()) / 1000);
+    return Number.isFinite(diff) ? Math.max(0, diff) : 0;
+  }, [nextMeeting, now]);
+
+  const notifications = useMemo(() => {
+    const list: Array<{ id: string; title: string; meta: string; createdAtMs: number }> = [];
+    const pendingInbox = (snapshot.workspaceContext?.inbox ?? []).filter((i) => i.status !== 'DONE');
+    for (const item of pendingInbox.slice(0, 3)) {
+      list.push({
+        id: `inbox-${item.id}`,
+        title: `${item.id}: ${item.instruction}`,
+        meta: `Agent Inbox · ${item.status}`,
+        createdAtMs: new Date(item.createdAt).getTime() || Date.now(),
+      });
+    }
+    if (telemetryTotals.budgetUsedPct >= 80 && (snapshot.settings.notifications?.budgetAlerts ?? true)) {
+      list.push({
+        id: 'budget-alert',
+        title: `Token budget at ${telemetryTotals.budgetUsedPct}% of daily cap`,
+        meta: `${telemetryTotals.totalTokens.toLocaleString()} tokens used`,
+        createdAtMs: Date.now(),
+      });
+    }
+    for (const u of snapshot.updates.slice(0, 4)) {
+      list.push({
+        id: u.id,
+        title: u.summary,
+        meta: `${u.updateType} · ${u.commitRef ?? 'recent'}`,
+        createdAtMs: new Date(u.createdAt).getTime() || 0,
+      });
+    }
+    return list.slice(0, 6);
+  }, [snapshot.workspaceContext?.inbox, snapshot.updates, snapshot.settings.notifications?.budgetAlerts, telemetryTotals]);
+
+  const unreadCount = useMemo(
+    () => notifications.filter((n) => n.createdAtMs > notifReadAt).length,
+    [notifications, notifReadAt]
+  );
+
+
 
   const formattedTime = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
   const formattedDate = now.toLocaleDateString([], { day: 'numeric', month: 'short', weekday: 'short' });
@@ -206,139 +243,14 @@ export const AppShell: React.FC = () => {
             ))}
           </nav>
 
-          {/* Embedded Studio Chat Widget */}
-          <div className="glass-panel-subtle rounded-2xl p-3 space-y-2.5">
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-[var(--text-primary)]">
-                  <MessageSquare className="w-3.5 h-3.5" />
-                  Project Chat
-                </div>
-                <div className="text-[10px] text-[var(--text-muted)]">{onlineCount} active · /help for commands</div>
-              </div>
-              <div className="flex items-center gap-1">
-                {chatMessages.length > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => void clearChat()}
-                    className="text-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)] px-1.5 py-0.5"
-                    title="Clear chat"
-                  >
-                    Clear
-                  </button>
-                )}
-                <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold tandeo-warm-card">
-                  {chatMessages.length}
-                </span>
-              </div>
-            </div>
-
-            <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
-              {chatMessages.length === 0 && (
-                <div className="text-[11px] text-[var(--text-muted)] py-2 space-y-1.5">
-                  <div>Post a team note or run a live project command:</div>
-                  <div className="flex flex-wrap gap-1">
-                    {['/status', '/specs', '/tasks', '/git'].map((cmd) => (
-                      <button
-                        key={cmd}
-                        type="button"
-                        onClick={() => void sendChatMessage(cmd)}
-                        className="px-2 py-0.5 rounded-full glass-panel-subtle text-[10px] font-mono text-[var(--text-primary)] hover:border-[var(--glass-border-hover)]"
-                      >
-                        {cmd}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {chatMessages.map((msg) => {
-                const isSelf = msg.senderId === selfMemberId;
-                const sender = snapshot.members.find((m) => m.id === msg.senderId);
-                if (msg.kind === 'voice') {
-                  const playing = playingVoiceId === msg.id;
-                  return (
-                    <div key={msg.id} className="flex items-center gap-2">
-                      <div
-                        className="w-6 h-6 rounded-full shrink-0 flex items-center justify-center text-[10px] font-bold text-zinc-900"
-                        style={{ backgroundColor: sender?.accentColor ?? '#a3e635' }}
-                      >
-                        {sender?.avatarInitials ?? 'TV'}
-                      </div>
-                      <div className="flex-1 flex items-center gap-1.5 px-2 py-1.5 rounded-xl glass-panel-subtle">
-                        <button
-                          type="button"
-                          onClick={() => setPlayingVoiceId(playing ? null : msg.id)}
-                          className="w-5 h-5 rounded-full tandeo-pill-active flex items-center justify-center shrink-0"
-                        >
-                          {playing ? <Pause className="w-2.5 h-2.5" /> : <Play className="w-2.5 h-2.5 ml-0.5" />}
-                        </button>
-                        <div className="flex-1 flex items-center gap-0.5 h-3">
-                          {[3, 6, 4, 8, 5, 9, 4, 7, 5, 3, 6, 4].map((h, i) => (
-                            <span
-                              key={i}
-                              className={`flex-1 rounded-full transition-all ${
-                                playing ? 'bg-[var(--accent-strong)] animate-pulse' : 'bg-[var(--text-muted)]/40'
-                              }`}
-                              style={{ height: `${h * 1.2}px` }}
-                            />
-                          ))}
-                        </div>
-                        <span className="text-[9px] font-mono text-[var(--text-muted)]">
-                          0:{String(msg.durationSec ?? 9).padStart(2, '0')}
-                        </span>
-                      </div>
-                    </div>
-                  );
-                }
-
-                return (
-                  <div
-                    key={msg.id}
-                    className={`flex items-end gap-1.5 ${isSelf ? 'justify-end' : 'justify-start'}`}
-                  >
-                    {!isSelf && (
-                      <div
-                        className="w-5 h-5 rounded-full shrink-0 flex items-center justify-center text-[9px] font-bold text-zinc-900"
-                        style={{ backgroundColor: sender?.accentColor ?? '#f5c6a5' }}
-                      >
-                        {sender?.avatarInitials ?? 'TM'}
-                      </div>
-                    )}
-                    <div
-                      className={`px-2.5 py-1.5 rounded-xl text-[11px] leading-snug max-w-[85%] ${
-                        isSelf
-                          ? 'tandeo-warm-card font-medium'
-                          : 'glass-panel-subtle text-[var(--text-primary)]'
-                      }`}
-                    >
-                      {msg.content}
-                    </div>
-                  </div>
-                );
-              })}
-
-              {typingMember && (
-                <div className="text-[10px] italic text-[var(--text-muted)] px-1">{typingMember}...</div>
-              )}
-              <div ref={chatEndRef} />
-            </div>
-
-            <form onSubmit={handleChatSend} className="flex items-center gap-1.5 pt-1">
-              <input
-                value={chatInput}
-                onChange={(e) => setChatInput(e.target.value)}
-                placeholder="Note or /develop, /status, /task..."
-                className="flex-1 min-w-0 px-2.5 py-1.5 rounded-full glass-panel-subtle text-[11px] outline-none text-[var(--text-primary)] placeholder:text-[var(--text-muted)]"
-              />
-              <button
-                type="submit"
-                aria-label="Send message"
-                className="w-7 h-7 rounded-full tandeo-pill-active flex items-center justify-center shrink-0"
-              >
-                <Send className="w-3 h-3" />
-              </button>
-            </form>
-          </div>
+          {/* Embedded Project Chat Widget (Hideable & Expandable) */}
+          <ProjectChatPanel
+            visible={chatVisible}
+            onHide={() => toggleChatVisible(false)}
+            expanded={chatExpanded}
+            onToggleExpand={() => setChatExpanded((v) => !v)}
+            onlineCount={onlineCount}
+          />
         </div>
 
         {/* Bottom Log Out */}
@@ -375,6 +287,23 @@ export const AppShell: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            {/* Show Project Chat Pill (when hidden) */}
+            {!chatVisible && (
+              <button
+                type="button"
+                onClick={() => toggleChatVisible(true)}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-panel !rounded-full text-xs text-[var(--text-primary)] hover:border-[var(--glass-border-hover)] transition"
+                title="Show Project Chat"
+              >
+                <MessageSquare className="w-3.5 h-3.5 text-[var(--accent-strong)]" />
+                <span className="hidden sm:inline">Show Chat</span>
+                {chatMessages.length > 0 && (
+                  <span className="px-1.5 py-0.2 rounded-full text-[9px] font-bold tandeo-warm-card">
+                    {chatMessages.length}
+                  </span>
+                )}
+              </button>
+            )}
             {/* Cmd+K Search Pill */}
             <button
               type="button"
@@ -394,19 +323,36 @@ export const AppShell: React.FC = () => {
                 className="relative w-9 h-9 rounded-full glass-panel !rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 <Bell className="w-4 h-4" />
-                <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full tandeo-warm-card text-[9px] font-bold flex items-center justify-center">
-                  3
-                </span>
+                {unreadCount > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full tandeo-warm-card text-[9px] font-bold flex items-center justify-center">
+                    {unreadCount}
+                  </span>
+                )}
               </button>
               {notifOpen && (
                 <div className="absolute right-0 mt-2 w-72 glass-panel p-3 space-y-2 z-50">
-                  <div className="text-xs font-semibold text-[var(--text-primary)]">Notifications</div>
-                  {snapshot.updates.slice(0, 3).map((u) => (
-                    <div key={u.id} className="p-2 rounded-xl glass-panel-subtle text-[11px] space-y-0.5">
-                      <div className="font-medium text-[var(--text-primary)]">{u.summary}</div>
-                      <div className="text-[10px] text-[var(--text-muted)]">{u.updateType} · {u.commitRef ?? 'recent'}</div>
-                    </div>
-                  ))}
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold text-[var(--text-primary)]">Notifications</span>
+                    {unreadCount > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setNotifReadAt(Date.now())}
+                        className="text-[10px] text-[var(--text-muted)] hover:text-[var(--text-primary)] underline"
+                      >
+                        Mark all read
+                      </button>
+                    )}
+                  </div>
+                  {notifications.length === 0 ? (
+                    <div className="py-3 text-center text-[11px] text-[var(--text-muted)]">All caught up.</div>
+                  ) : (
+                    notifications.map((n) => (
+                      <div key={n.id} className="p-2 rounded-xl glass-panel-subtle text-[11px] space-y-0.5">
+                        <div className="font-medium text-[var(--text-primary)] line-clamp-2">{n.title}</div>
+                        <div className="text-[10px] text-[var(--text-muted)]">{n.meta}</div>
+                      </div>
+                    ))
+                  )}
                 </div>
               )}
             </div>
@@ -420,12 +366,18 @@ export const AppShell: React.FC = () => {
               </div>
             </div>
 
-            {/* Weather Pill */}
+            {/* Workspace DB & Git Status Pill */}
             <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel !rounded-full text-xs">
-              <Cloud className="w-3.5 h-3.5 text-[var(--text-muted)]" />
+              <Cloud className="w-3.5 h-3.5 text-[var(--accent-strong)]" />
               <div className="leading-tight">
-                <div className="font-semibold text-[11px] text-[var(--text-primary)]">17°C</div>
-                <div className="text-[9px] text-[var(--text-muted)]">Cloudy</div>
+                <div className="font-semibold text-[11px] text-[var(--text-primary)] uppercase">
+                  {snapshot.settings.dbProvider}
+                </div>
+                <div className="text-[9px] text-[var(--text-muted)]">
+                  {snapshot.workspaceContext?.gitDirtyCount
+                    ? `${snapshot.workspaceContext.gitDirtyCount} modified`
+                    : 'Git clean'}
+                </div>
               </div>
             </div>
 

@@ -2,11 +2,13 @@ import React, { useMemo, useState } from 'react';
 import {
   ArrowUpDown,
   Calendar,
+  FileText,
   FolderPlus,
   Play,
   Plus,
   Search,
   ShieldCheck,
+  Trash2,
   X,
 } from 'lucide-react';
 import { useWorkspace } from '../context/WorkspaceContext';
@@ -29,8 +31,30 @@ const PRIORITY_STYLE: Record<Priority, string> = {
 };
 
 export const ProjectsPage: React.FC = () => {
-  const { snapshot, moveTaskStatus, updateProject, refresh } = useWorkspace();
+  const {
+    snapshot,
+    moveTaskStatus,
+    deleteTask,
+    updateProject,
+    deleteProject,
+    updateFeatureStatus,
+    refresh,
+  } = useWorkspace();
   const [tab, setTab] = useState<'board' | 'tasks' | 'timeline' | 'sdd'>('board');
+  const [docModal, setDocModal] = useState<{ path: string; content: string; updatedAt: string } | null>(null);
+  const [docLoading, setDocLoading] = useState(false);
+
+  const openDocViewer = async (filePath: string) => {
+    setDocLoading(true);
+    try {
+      const res = await api.getWorkspaceDoc(filePath);
+      setDocModal({ path: res.path, content: res.content, updatedAt: res.updatedAt });
+    } catch {
+      setDocModal({ path: filePath, content: 'Unable to load document.', updatedAt: '' });
+    } finally {
+      setDocLoading(false);
+    }
+  };
   const [checkResult, setCheckResult] = useState<WorkspaceCheckResult | null>(null);
   const [checking, setChecking] = useState(false);
   const [cmdFilter, setCmdFilter] = useState<'all' | 'workflow' | 'team'>('all');
@@ -187,7 +211,7 @@ export const ProjectsPage: React.FC = () => {
                   </div>
                   <button
                     type="button"
-                    onClick={() => setModalOpen(true)}
+                    onClick={() => { setModalMode('task'); setModalOpen(true); }}
                     className="p-1 rounded-lg text-[var(--text-muted)] hover:text-[var(--text-primary)]"
                   >
                     <Plus className="w-3.5 h-3.5" />
@@ -298,6 +322,7 @@ export const ProjectsPage: React.FC = () => {
                   <th className="py-2.5 px-3 font-medium">Assignee</th>
                   <th className="py-2.5 px-3 font-medium">Due</th>
                   <th className="py-2.5 px-3 font-medium text-right">Est.</th>
+                  <th className="py-2.5 px-3 font-medium text-right">Actions</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--glass-border)]">
@@ -327,6 +352,16 @@ export const ProjectsPage: React.FC = () => {
                       <td className="py-3 px-3">{member?.name}</td>
                       <td className="py-3 px-3 font-mono text-[var(--text-muted)]">{t.dueDate}</td>
                       <td className="py-3 px-3 text-right font-mono">{t.estimatedHours ?? 8}h</td>
+                      <td className="py-3 px-3 text-right">
+                        <button
+                          type="button"
+                          onClick={() => void deleteTask(t.id)}
+                          title="Delete task"
+                          className="p-1.5 rounded-full glass-panel-subtle text-[var(--text-muted)] hover:text-rose-500"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </td>
                     </tr>
                   );
                 })}
@@ -674,15 +709,27 @@ export const ProjectsPage: React.FC = () => {
               <div className="space-y-2">
                 {(snapshot.workspaceContext?.features ?? []).map((f) => (
                   <div key={f.id} className="p-3 rounded-xl glass-panel-subtle flex items-center justify-between gap-2 text-xs">
-                    <div className="min-w-0">
-                      <div className="font-semibold text-[var(--text-primary)] truncate">
+                    <button
+                      type="button"
+                      onClick={() => void openDocViewer(f.filePath)}
+                      className="min-w-0 text-left hover:underline"
+                    >
+                      <div className="font-semibold text-[var(--text-primary)] truncate flex items-center gap-1.5">
+                        <FileText className="w-3.5 h-3.5 shrink-0 text-[var(--accent-strong)]" />
                         {f.id} · {f.title}
                       </div>
                       <div className="text-[10px] font-mono text-[var(--text-muted)] truncate">{f.filePath} · v{f.version}</div>
-                    </div>
-                    <span className="px-2 py-0.5 rounded-full bg-black/10 dark:bg-white/10 font-mono text-[10px] shrink-0">
-                      {f.status}
-                    </span>
+                    </button>
+                    <select
+                      value={f.status.toUpperCase()}
+                      onChange={(e) => void updateFeatureStatus(f.id, e.target.value)}
+                      className="px-2 py-1 rounded-full bg-black/10 dark:bg-white/10 font-mono text-[10px] shrink-0 outline-none text-[var(--text-primary)]"
+                    >
+                      <option value="PROTOTYPE">PROTOTYPE</option>
+                      <option value="DRAFT">DRAFT</option>
+                      <option value="IN REVIEW">IN REVIEW</option>
+                      <option value="APPROVED">APPROVED</option>
+                    </select>
                   </div>
                 ))}
                 {(snapshot.workspaceContext?.features.length ?? 0) === 0 && (
@@ -711,7 +758,12 @@ export const ProjectsPage: React.FC = () => {
               </div>
               <div className="space-y-2 max-h-44 overflow-y-auto">
                 {(snapshot.workspaceContext?.logs ?? []).map((l) => (
-                  <div key={l.file} className="p-2.5 rounded-xl glass-panel-subtle text-[11px]">
+                  <button
+                    key={l.file}
+                    type="button"
+                    onClick={() => void openDocViewer(l.file)}
+                    className="w-full text-left p-2.5 rounded-xl glass-panel-subtle text-[11px] hover:border-[var(--glass-border-hover)] transition"
+                  >
                     <div className="flex justify-between font-mono font-semibold text-[var(--text-primary)]">
                       <span>{l.file}</span>
                       <span>{l.lines} lines</span>
@@ -721,9 +773,91 @@ export const ProjectsPage: React.FC = () => {
                         {l.tailLines[l.tailLines.length - 1]}
                       </div>
                     )}
-                  </div>
+                  </button>
                 ))}
               </div>
+            </div>
+          </div>
+
+          {/* Governance: ADRs, Change Requests, Approvals & Error/Risk Trackers */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="glass-panel p-5 space-y-2.5">
+              <div className="text-sm font-heading font-semibold text-[var(--text-primary)]">
+                ADRs ({snapshot.workspaceContext?.adrs?.length ?? 0})
+              </div>
+              <div className="space-y-1.5 max-h-40 overflow-y-auto">
+                {(snapshot.workspaceContext?.adrs ?? []).map((a) => (
+                  <button
+                    key={a.id}
+                    type="button"
+                    onClick={() => void openDocViewer(a.filePath)}
+                    className="w-full text-left p-2.5 rounded-xl glass-panel-subtle text-xs hover:border-[var(--glass-border-hover)]"
+                  >
+                    <div className="font-semibold text-[var(--text-primary)] truncate">{a.title}</div>
+                    <div className="text-[10px] font-mono text-[var(--text-muted)]">{a.id} · {a.status}</div>
+                  </button>
+                ))}
+                {(snapshot.workspaceContext?.adrs?.length ?? 0) === 0 && (
+                  <div className="text-xs text-[var(--text-muted)]">No ADRs found in docs/adrs/.</div>
+                )}
+              </div>
+            </div>
+
+            <div className="glass-panel p-5 space-y-2.5">
+              <div className="text-sm font-heading font-semibold text-[var(--text-primary)]">
+                Approvals &amp; Changes ({(snapshot.workspaceContext?.approvals?.length ?? 0) + (snapshot.workspaceContext?.changeRequests?.length ?? 0)})
+              </div>
+              <div className="space-y-1.5 max-h-40 overflow-y-auto">
+                {[...(snapshot.workspaceContext?.approvals ?? []), ...(snapshot.workspaceContext?.changeRequests ?? [])].map((doc) => (
+                  <button
+                    key={doc.filePath}
+                    type="button"
+                    onClick={() => void openDocViewer(doc.filePath)}
+                    className="w-full text-left p-2.5 rounded-xl glass-panel-subtle text-xs hover:border-[var(--glass-border-hover)]"
+                  >
+                    <div className="font-semibold text-[var(--text-primary)] truncate">{doc.title}</div>
+                    <div className="text-[10px] font-mono text-[var(--text-muted)]">{doc.id} · {doc.status}</div>
+                  </button>
+                ))}
+                {(snapshot.workspaceContext?.approvals?.length ?? 0) + (snapshot.workspaceContext?.changeRequests?.length ?? 0) === 0 && (
+                  <div className="text-xs text-[var(--text-muted)]">No approvals or change requests yet.</div>
+                )}
+              </div>
+            </div>
+
+            <div className="glass-panel p-5 space-y-2.5">
+              <div className="text-sm font-heading font-semibold text-[var(--text-primary)]">
+                Error &amp; Risk Trackers
+              </div>
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <button
+                  type="button"
+                  onClick={() => void openDocViewer('docs/error-tracker.md')}
+                  className="p-3 rounded-xl glass-panel-subtle text-left hover:border-[var(--glass-border-hover)]"
+                >
+                  <div className="font-heading text-lg font-bold text-[var(--text-primary)]">
+                    {snapshot.workspaceContext?.trackers?.errorsOpen ?? 0}
+                  </div>
+                  <div className="text-[10px] text-[var(--text-muted)]">Open errors</div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void openDocViewer('docs/risk-register.md')}
+                  className="p-3 rounded-xl glass-panel-subtle text-left hover:border-[var(--glass-border-hover)]"
+                >
+                  <div className="font-heading text-lg font-bold text-[var(--text-primary)]">
+                    {snapshot.workspaceContext?.trackers?.risksOpen ?? 0}
+                  </div>
+                  <div className="text-[10px] text-[var(--text-muted)]">Open risks</div>
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={() => void openDocViewer('docs/release-checklist.md')}
+                className="w-full py-1.5 rounded-full glass-panel-subtle text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+              >
+                View Release Checklist
+              </button>
             </div>
           </div>
         </div>
@@ -788,30 +922,32 @@ export const ProjectsPage: React.FC = () => {
               </div>
 
               {/* Hours Budget */}
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="text-[var(--text-muted)]">Hours</span>
-                  <span className="font-mono font-semibold text-[var(--text-primary)]">
-                    {activeDrawerProject.loggedHours ?? 420} h of {activeDrawerProject.budgetHours ?? 600} h budget
-                  </span>
-                </div>
-                <div className="h-2.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
-                  <div
-                    className="h-full rounded-full"
-                    style={{
-                      width: `${Math.min(
-                        100,
-                        Math.round(
-                          ((activeDrawerProject.loggedHours ?? 420) /
-                            (activeDrawerProject.budgetHours ?? 600)) *
-                            100
-                        )
-                      )}%`,
-                      backgroundColor: activeDrawerProject.color ?? 'var(--accent-strong)',
-                    }}
-                  />
-                </div>
-              </div>
+              {(() => {
+                const projTasks = snapshot.tasks.filter((t) => t.projectId === activeDrawerProject.id);
+                const estTotal = projTasks.reduce((s, t) => s + (t.estimatedHours ?? 8), 0);
+                const loggedH = activeDrawerProject.loggedHours ?? 0;
+                const budgetH = activeDrawerProject.budgetHours ?? Math.max(8, estTotal);
+                const pct = Math.min(100, Math.round((loggedH / Math.max(1, budgetH)) * 100));
+                return (
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-[var(--text-muted)]">Hours</span>
+                      <span className="font-mono font-semibold text-[var(--text-primary)]">
+                        {loggedH} h of {budgetH} h budget
+                      </span>
+                    </div>
+                    <div className="h-2.5 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                      <div
+                        className="h-full rounded-full"
+                        style={{
+                          width: `${pct}%`,
+                          backgroundColor: activeDrawerProject.color ?? 'var(--accent-strong)',
+                        }}
+                      />
+                    </div>
+                  </div>
+                );
+              })()}
 
               {/* Deadline & People */}
               <div className="space-y-1.5">
@@ -856,18 +992,69 @@ export const ProjectsPage: React.FC = () => {
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                setModalMode('task');
-                setDrawerProject(null);
-                setModalOpen(true);
-              }}
-              className="w-full py-3 rounded-full tandeo-pill-active text-xs font-semibold flex items-center justify-center gap-2"
-            >
-              <Plus className="w-4 h-4" />
-              Add a task to {activeDrawerProject.name}
-            </button>
+            <div className="space-y-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setModalMode('task');
+                  setDrawerProject(null);
+                  setModalOpen(true);
+                }}
+                className="w-full py-3 rounded-full tandeo-pill-active text-xs font-semibold flex items-center justify-center gap-2"
+              >
+                <Plus className="w-4 h-4" />
+                Add a task to {activeDrawerProject.name}
+              </button>
+              {activeDrawerProject.id !== 'proj-workspace' && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    void deleteProject(activeDrawerProject.id);
+                    setDrawerProject(null);
+                  }}
+                  className="w-full py-2.5 rounded-full glass-panel-subtle text-xs font-semibold text-rose-500 flex items-center justify-center gap-1.5"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  Delete Project
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Workspace Document & Log Viewer Modal */}
+      {(docModal || docLoading) && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+          onClick={() => setDocModal(null)}
+        >
+          <div
+            className="glass-panel w-full max-w-3xl max-h-[85vh] p-6 flex flex-col gap-3 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <div>
+                <div className="font-mono text-sm font-bold text-[var(--text-primary)]">
+                  {docLoading ? 'Loading document...' : docModal?.path}
+                </div>
+                {docModal?.updatedAt && (
+                  <div className="text-[10px] text-[var(--text-muted)]">
+                    Updated {new Date(docModal.updatedAt).toLocaleString()}
+                  </div>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setDocModal(null)}
+                className="p-1.5 rounded-full glass-panel-subtle text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <pre className="flex-1 overflow-auto p-4 rounded-2xl bg-black/15 dark:bg-black/35 text-[11px] font-mono whitespace-pre-wrap text-[var(--text-primary)]">
+              {docLoading ? 'Fetching file contents...' : docModal?.content}
+            </pre>
           </div>
         </div>
       )}

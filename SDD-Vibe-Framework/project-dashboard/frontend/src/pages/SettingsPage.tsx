@@ -3,7 +3,7 @@ import { CheckCircle2, Database, HelpCircle, Palette, RotateCcw, Save } from 'lu
 import { PALETTES, useAppearance } from '../context/AppearanceContext';
 import { useWorkspace } from '../context/WorkspaceContext';
 import { api } from '../services/api';
-import { PaletteId } from '../types';
+import { PaletteId, WorkspaceSettings } from '../types';
 
 export const SettingsPage: React.FC = () => {
   const { appearance, updateAppearance, resetAppearance } = useAppearance();
@@ -17,12 +17,12 @@ export const SettingsPage: React.FC = () => {
     setForm(snapshot.settings);
   }, [snapshot.settings]);
 
-  const [notifs, setNotifs] = useState({
+  const notifs = form.notifications ?? {
     mentions: true,
     meetingReminders: true,
     budgetAlerts: true,
     weeklyDigest: false,
-  });
+  };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -369,6 +369,93 @@ export const SettingsPage: React.FC = () => {
                 </div>
                 {dbTestMsg && <div className="text-xs text-[var(--accent-strong)]">{dbTestMsg}</div>}
               </div>
+
+              <div className="pt-3 border-t border-[var(--glass-border)] space-y-3">
+                <label className="flex items-center justify-between cursor-pointer">
+                  <div>
+                    <div className="text-xs font-semibold text-[var(--text-primary)]">
+                      Meeting Features (Video &amp; Presentation)
+                    </div>
+                    <div className="text-[11px] text-[var(--text-muted)]">
+                      Disabled by default. Enable to schedule/join Google Meet, Zoom, Cisco Webex, or Custom Meet rooms.
+                    </div>
+                  </div>
+                  <input
+                    type="checkbox"
+                    checked={Boolean(form.meetingsEnabled)}
+                    onChange={(e) => setForm({ ...form, meetingsEnabled: e.target.checked })}
+                    className="w-4 h-4 accent-[var(--accent-strong)]"
+                  />
+                </label>
+
+                {form.meetingsEnabled && (
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-medium text-[var(--text-secondary)]">
+                      System-Defined Custom Meet Base URL (optional, HTTPS)
+                    </label>
+                    <input
+                      value={form.customMeetBaseUrl ?? ''}
+                      onChange={(e) => setForm({ ...form, customMeetBaseUrl: e.target.value })}
+                      placeholder="https://meet.yourdomain.internal"
+                      className="w-full px-3.5 py-2.5 rounded-xl glass-panel-subtle text-sm font-mono outline-none"
+                    />
+                  </div>
+                )}
+
+                {/* Project Chat Engine */}
+                <div className="pt-4 border-t border-[var(--glass-border)] space-y-3">
+                  <div>
+                    <div className="text-xs font-semibold text-[var(--text-primary)]">Project Chat Engine</div>
+                    <div className="text-[11px] text-[var(--text-muted)]">
+                      API keys are read strictly from backend environment variables (GEMINI_API_KEY, OPENAI_API_KEY, ANTHROPIC_API_KEY, OLLAMA_BASE_URL).
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div className="space-y-1">
+                      <label className="text-[11px] font-medium text-[var(--text-secondary)]">Engine Mode</label>
+                      <select
+                        value={form.chatEngineMode ?? 'hybrid'}
+                        onChange={(e) =>
+                          setForm({ ...form, chatEngineMode: e.target.value as WorkspaceSettings['chatEngineMode'] })
+                        }
+                        className="w-full px-3 py-2 rounded-xl glass-panel-subtle text-xs outline-none"
+                      >
+                        <option value="hybrid">Hybrid (Auto)</option>
+                        <option value="deterministic">Deterministic Local Only</option>
+                        <option value="cli">Local CLI (AGENT_CLI_CMD)</option>
+                        <option value="llm">LLM API</option>
+                      </select>
+                    </div>
+                    <div className="space-y-1">
+                      <label className="text-[11px] font-medium text-[var(--text-secondary)]">LLM Provider</label>
+                      <select
+                        value={form.chatLlmProvider ?? 'gemini'}
+                        onChange={(e) =>
+                          setForm({
+                            ...form,
+                            chatLlmProvider: e.target.value as WorkspaceSettings['chatLlmProvider'],
+                          })
+                        }
+                        className="w-full px-3 py-2 rounded-xl glass-panel-subtle text-xs outline-none"
+                      >
+                        <option value="gemini">Gemini</option>
+                        <option value="openai">OpenAI</option>
+                        <option value="anthropic">Anthropic</option>
+                        <option value="ollama">Ollama (Local)</option>
+                      </select>
+                    </div>
+                    <div className="space-y-1">
+                      <label className="text-[11px] font-medium text-[var(--text-secondary)]">Model (Optional)</label>
+                      <input
+                        value={form.chatLlmModel ?? ''}
+                        onChange={(e) => setForm({ ...form, chatLlmModel: e.target.value })}
+                        placeholder="e.g. gemini-2.5-flash"
+                        className="w-full px-3 py-2 rounded-xl glass-panel-subtle text-xs font-mono outline-none"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           )}
 
@@ -407,7 +494,14 @@ export const SettingsPage: React.FC = () => {
               <input
                 type="checkbox"
                 checked={notifs[key]}
-                onChange={(e) => setNotifs({ ...notifs, [key]: e.target.checked })}
+                onChange={(e) => {
+                  const next = {
+                    ...form,
+                    notifications: { ...notifs, [key]: e.target.checked },
+                  };
+                  setForm(next);
+                  void updateSettings(next);
+                }}
                 className="w-4 h-4 accent-[var(--accent-strong)]"
               />
             </label>

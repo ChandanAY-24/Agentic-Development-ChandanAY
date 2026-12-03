@@ -67,6 +67,15 @@ export interface Task {
   estimatedHours?: number;
 }
 
+export type MeetingProvider = 'google_meet' | 'zoom' | 'webex' | 'custom';
+
+export interface MeetingProviderStatus {
+  provider: MeetingProvider;
+  label: string;
+  configured: boolean;
+  supportsEmbed: boolean;
+}
+
 export interface Meeting {
   id: string;
   projectId: string;
@@ -81,6 +90,13 @@ export interface Meeting {
   completedActionItems?: number[];
   recordingDurationSec?: number;
   locationLabel?: string;
+  provider?: MeetingProvider;
+  meetingUrl?: string;
+  externalMeetingId?: string;
+  passcode?: string;
+  recordingUrl?: string;
+  embeddable?: boolean;
+  presentationMode?: boolean;
 }
 
 export interface Member {
@@ -96,13 +112,66 @@ export interface Member {
   loggedHours?: number;
 }
 
+export type ChatExecutionMode = 'deterministic' | 'cli' | 'llm';
+export type ChatEnginePreference = 'hybrid' | 'deterministic' | 'cli' | 'llm';
+
+export interface ChatCitation {
+  path: string;
+  lineRange?: string;
+  label: string;
+  verified: boolean;
+  targetType?: 'file' | 'commit' | 'route' | 'external';
+  href?: string;
+}
+
+export interface IntentGateOption {
+  id: string;
+  label: string;
+  description?: string;
+}
+
+export interface IntentGatePayload {
+  status: 'needs_clarification' | 'confirmed';
+  question: string;
+  dimension: 'scope' | 'architecture' | 'spec' | 'security' | 'non_goals';
+  options: IntentGateOption[];
+  originalInstruction: string;
+  selectedOptionId?: string;
+}
+
 export interface ChatMessage {
   id: string;
   senderId: string;
   content: string;
-  kind: 'text' | 'voice';
+  kind: 'text' | 'voice' | 'intent_gate';
   durationSec?: number;
+  threadId?: string;
+  targetAgent?: string;
+  mode?: ChatExecutionMode;
+  citations?: ChatCitation[];
+  intentGate?: IntentGatePayload;
+  tokensUsed?: number;
   createdAt: string;
+}
+
+export interface ChatContextSummary {
+  projectName: string;
+  projectRoot: string;
+  branch: string;
+  specStatus: SpecStatus;
+  dirtyCount: number;
+  pendingInboxCount: number;
+  featuresCount: number;
+  isSddVibe: boolean;
+  remoteOriginUrl?: string;
+  engineMode: ChatEnginePreference;
+  availableProviders: {
+    cli: boolean;
+    gemini: boolean;
+    openai: boolean;
+    anthropic: boolean;
+    ollama: boolean;
+  };
 }
 
 export interface TeamBoard {
@@ -136,6 +205,13 @@ export interface ModelPricing {
   cachedPer1M: number;
 }
 
+export interface NotificationPreferences {
+  mentions: boolean;
+  meetingReminders: boolean;
+  budgetAlerts: boolean;
+  weeklyDigest: boolean;
+}
+
 export interface WorkspaceSettings {
   developerName: string;
   developerRole: string;
@@ -147,6 +223,13 @@ export interface WorkspaceSettings {
   monthlyUsdBudget: number;
   leanTargetPct: number;
   glassBlurIntensity: 'subtle' | 'medium' | 'high';
+  meetingsEnabled?: boolean;
+  customMeetBaseUrl?: string;
+  notifications?: NotificationPreferences;
+  chatEngineMode?: ChatEnginePreference;
+  chatLlmProvider?: 'gemini' | 'openai' | 'anthropic' | 'ollama';
+  chatLlmModel?: string;
+  chatContextBudget?: number;
   modelPricing: ModelPricing[];
 }
 
@@ -192,6 +275,21 @@ export interface DashboardInboxItem {
   status: 'PENDING' | 'IN_PROGRESS' | 'DONE';
 }
 
+export interface WorkspaceDocEntry {
+  id: string;
+  title: string;
+  status: string;
+  date: string;
+  filePath: string;
+}
+
+export interface WorkspaceTrackerSummary {
+  errorsOpen: number;
+  risksOpen: number;
+  recentErrors: Array<{ id: string; summary: string; status: string }>;
+  recentRisks: Array<{ id: string; summary: string; status: string }>;
+}
+
 export interface WorkspaceContextInfo {
   workspaceRoot: string;
   gitBranch: string;
@@ -201,6 +299,10 @@ export interface WorkspaceContextInfo {
   features: WorkspaceFeature[];
   commands: WorkspaceCommand[];
   decisions: WorkspaceDecision[];
+  adrs?: WorkspaceDocEntry[];
+  changeRequests?: WorkspaceDocEntry[];
+  approvals?: WorkspaceDocEntry[];
+  trackers?: WorkspaceTrackerSummary;
   logs: WorkspaceLogSummary[];
   inbox?: DashboardInboxItem[];
   skillTriggersAvailable?: boolean;

@@ -20,6 +20,8 @@ export const EMPTY_SNAPSHOT: WorkspaceSnapshot = {
     monthlyUsdBudget: 45,
     leanTargetPct: 65,
     glassBlurIntensity: 'medium',
+    meetingsEnabled: false,
+    customMeetBaseUrl: '',
     modelPricing: [
       { model: 'gemini-2.5-flash-lite', tier: 'lean', inputPer1M: 0.1, outputPer1M: 0.4, cachedPer1M: 0.025 },
       { model: 'gemini-3.0-flash', tier: 'standard', inputPer1M: 0.5, outputPer1M: 2.0, cachedPer1M: 0.125 },

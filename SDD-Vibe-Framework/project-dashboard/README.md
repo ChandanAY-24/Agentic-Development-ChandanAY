@@ -11,7 +11,10 @@ A local-first, full-stack **Developer Project Update & Dual-Budget Token Telemet
   - `/team` — **Overview · Team**: Hybrid Human + AI Agent roster with workload and token attribution.
   - `/analytics` — **Productivity · Analytics**: Developer velocity + Dual-Budget Token Telemetry Hub (`Lean-Burn`, `Standard`, `Full-Potential` model tiers, input/output/cached tokens, per-command breakdown).
   - `/calendar` — **Month · Calendar**: Developer schedule with milestones, release dates, syncs, and daily token burn heatmap.
-  - `/settings` — **Profile · Settings**: Developer profile, model pricing table, Dual-Budget caps, and **selectable database adapter** (`SQLite` local default or `PostgreSQL`).
+  - `/settings` — **Profile · Settings**: Developer profile, model pricing table, Dual-Budget caps, Project Chat engine mode (`Hybrid`, `Deterministic`, `CLI`, `LLM`), and **selectable database adapter** (`SQLite` local default or `PostgreSQL`).
+- **Advanced Project Chat (Hideable & Expandable Studio Drawer)**:
+  - **Universal Project Q&A & Deep History**: Ask natural-language or `/history` / `/search` questions across *any* registered local repository (`repoPath`), including git commit/pickaxe history, `CHANGELOG.md`, `docs/decision-log.md`, and DB updates/meetings.
+  - **Accuracy & Hyperlinks**: Verifies `[VERIFIED: path#Lline]` citations on disk with clickable links (in-app File Preview Modal, remote commit URLs, and dashboard routes), `@agent` / `@team-1..14` routing, and interactive **Intent & Ambiguity Gate** cards before queueing to `docs/dashboard-inbox.md`.
 
 ## Directory Structure
 

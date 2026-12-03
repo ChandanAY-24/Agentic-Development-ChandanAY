@@ -26,12 +26,20 @@ def main() -> int:
 
     missing = [str(p.relative_to(ROOT)) for p in required if not p.exists()]
     adapters_synced = any((ROOT / d).exists() for d in (".claude", ".cursor", ".windsurf"))
+    inbox_file = ROOT / "docs" / "dashboard-inbox.md"
+    pending_inbox_count = 0
+    if inbox_file.exists():
+        for line in inbox_file.read_text(encoding="utf-8", errors="ignore").splitlines():
+            if line.startswith("| REQ-") and ("PENDING" in line or "IN_PROGRESS" in line):
+                pending_inbox_count += 1
     status = {
         "framework": framework,
         "root": str(ROOT),
         "git_present": (ROOT / ".git").exists(),
         "adapters_synced": adapters_synced,
         "memory_file": "docs/memory.md" if (ROOT / "docs" / "memory.md").exists() else None,
+        "pending_inbox_count": pending_inbox_count,
+        "intent_brief_present": (ROOT / ".agents" / "templates" / "DEVELOPER-INTENT-BRIEF.md").exists(),
         "missing": missing,
         "skill_resolver": "python scripts/resolve_skills.py --phase phase-0-intake --track SDLC",
     }
