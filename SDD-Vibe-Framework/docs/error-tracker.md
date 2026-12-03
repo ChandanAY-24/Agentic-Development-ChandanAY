@@ -5,9 +5,6 @@
 > **Guideline baseline:** 2.0.0  
 > **Status:** Active Standard
 
-<!-- SDD-VIBE-3D-DIAGRAM -->
-![3D Isometric Testing Pyramid & AC Traceability](diagrams/3d-testing-pyramid.svg)
-
 ## Purpose
 
 Systematic tracking, root cause analysis, regression prevention, and defect history.

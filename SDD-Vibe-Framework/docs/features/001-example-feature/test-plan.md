@@ -1,8 +1,5 @@
 # FEAT-001 Test Plan (SAMPLE)
 
-<!-- SDD-VIBE-3D-DIAGRAM -->
-![Feature Spec Lifecycle & Change Control](../../diagrams/flow-feature-lifecycle.svg)
-
 **Spec version:** 1.0.0 · **Status:** APPROVED (sample) · Header and history: [`feature.md`](feature.md)
 
 ## Verification mapping

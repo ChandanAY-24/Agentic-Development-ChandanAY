@@ -1,7 +1,7 @@
 # 03 — Group 3 Teams (Testing, Security, Review, QA, Ops, Maintenance)
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-![14-Team Agentic Ecosystem 3D Topology](../../../../docs/diagrams/3d-agentic-ecosystem.svg)
+![Defense-in-Depth Security 3D Stack](../../../../docs/diagrams/3d-security-defense.svg)
 
 ## Team 5 — Testing Team
 

@@ -29,45 +29,70 @@ SKIP_NAMES = {
     "PULL_REQUEST_TEMPLATE.md",
     "SOURCE-NOTES.md",
     "style-guide.md",
+    "decision-log.md",
+    "error-tracker.md",
+    "memory.md",
+    "dashboard-inbox.md",
+    "APR-SAMPLE-001.md",
+    "002-student-enrollment.md",
 }
+
+STRIP_DIR_PARTS = {"templates", "ISSUE_TEMPLATE", "001-example-feature"}
+
+
+def should_strip_diagram(rel_posix: str, name: str) -> bool:
+    """Return True if this file should not carry an embedded 3D/2D banner."""
+    if name in SKIP_NAMES or name.endswith("-TEMPLATE.md"):
+        return True
+    parts = set(rel_posix.split("/"))
+    return bool(parts & STRIP_DIR_PARTS)
+
+
+def strip_marker(text: str) -> str:
+    """Remove any existing <!-- SDD-VIBE-3D-DIAGRAM --> block cleanly."""
+    pattern = re.compile(rf"\n?{re.escape(MARKER)}\n!\[[^\]]*\]\([^\)]+\)\n?")
+    cleaned = pattern.sub("\n", text)
+    return re.sub(r"\n{3,}", "\n\n", cleaned).lstrip("\n")
 
 
 def pick_diagram(rel_posix: str) -> tuple[str, str]:
     """Return (svg_filename, caption) choosing Pure 3D vs Editorial 2D per domain."""
     p = rel_posix.lower()
+    tokens = set(re.split(r"[^a-z0-9]+", p))
+
     # Editorial 2D flows & workflows
-    if "dashboard" in p:
+    if "dashboard" in tokens:
         return "flow-mission-control-dashboard.svg", "In-IDE Project-Manager-Dashboard Architecture"
-    if "prompt" in p:
+    if tokens & {"prompt", "prompts"}:
         return "workflow-prompt-pipeline.svg", "SDD-Vibe Prompt Workflow (Stage A -> Stage B)"
-    if "traceability" in p or "spec-check" in p or p.endswith("docs/spec.md"):
+    if "traceability" in tokens or "spec-check" in p or p.endswith("docs/spec.md"):
         return "workflow-traceability-contract.svg", "Spec-to-Code Traceability Contract"
-    if "granular" in p or p.endswith("docs/design.md"):
+    if "granular" in tokens or "fidelity" in tokens or p.endswith("docs/design.md"):
         return "workflow-staged-web-dev.svg", "Staged Web App Development Pipeline"
-    if "rules.md" in p or "constitution.md" in p:
+    if p.endswith("rules.md") or p.endswith("constitution.md"):
         return "workflow-5step-cyclic-loop.svg", "5-Step Cyclic Loop & Spec-by-Spec Pacing"
-    if "devops" in p or "deploy" in p or "environment" in p or "release" in p or "ci" in p or "runbook" in p or "observability" in p or "performance" in p:
+    if tokens & {"security", "audit"}:
+        return "3d-security-defense.svg", "Defense-in-Depth Security 3D Stack"
+    if tokens & {"accessibility", "auditor", "architecture", "adr", "adrs", "dependencies"} or "tech-stack" in p:
+        return "3d-system-architecture.svg", "5-Tier System Architecture & Clean Layers 3D"
+    if tokens & {"devops", "deploy", "deployment", "environment", "environments", "release", "ci", "cicd", "runbook", "observability", "performance"}:
         return "flow-cicd-devops.svg", "CI/CD & Quality Gate Pipeline"
-    if "feature" in p or "spec" in p or "change" in p or "approval" in p or "prd" in p or "product" in p or "plan" in p or "task" in p or "phase" in p:
+    if tokens & {"feature", "features", "spec", "change", "changes", "approval", "approvals", "prd", "product", "plan", "task", "phase", "phases"}:
         return "flow-feature-lifecycle.svg", "Feature Spec Lifecycle & Change Control"
 
     # Pure 3D stacks, pyramids & spatial hubs
-    if "token" in p:
+    if "token" in tokens:
         return "3d-token-optimization.svg", "Dual-Budget Token Optimization 3D Stack"
-    if "team" in p or "ecosystem" in p or "hierarchy" in p:
+    if tokens & {"team", "ecosystem", "hierarchy"}:
         return "3d-agentic-ecosystem.svg", "14-Team Agentic Ecosystem 3D Topology"
-    if "activation" in p or "ide" in p or "claude.md" in p or "gemini.md" in p or "agents.md" in p or "hooks" in p or "plugins" in p or "connectors" in p:
+    if tokens & {"activation", "ide", "hooks", "plugins", "connectors"} or p.endswith(("claude.md", "gemini.md", "agents.md", "docs/agents.md", "model-compatibility.md")):
         return "3d-cross-ide-portability.svg", "Cross-IDE Portability Engine 3D Sync Hub"
-    if "test" in p or "tdd" in p or "acceptance" in p or "verify" in p or "error" in p or "debug" in p:
+    if tokens & {"test", "testing", "tdd", "acceptance", "verify", "error", "errorlogs", "debugging"}:
         return "3d-testing-pyramid.svg", "3D Isometric Testing Pyramid & AC Traceability"
-    if "security" in p or "audit" in p:
-        return "3d-security-defense.svg", "Defense-in-Depth Security 3D Stack"
-    if "database" in p or "migration" in p:
+    if tokens & {"database", "migration"}:
         return "3d-database-persistence.svg", "Persistence & Migration 3D Stack"
-    if "api" in p:
+    if tokens & {"api", "apis"}:
         return "3d-api-gateway.svg", "API Contract & Request Lifecycle 3D Stack"
-    if "architecture" in p or "adr" in p or "tech-stack" in p or "accessibility" in p:
-        return "3d-system-architecture.svg", "5-Tier System Architecture & Clean Layers 3D"
     return "3d-sdd-vibe-pipeline.svg", "SDD-Vibe 1-in-2 Single Workflow 3D Stack"
 
 
@@ -108,10 +133,14 @@ def embed_markdown() -> int:
         rel = md.relative_to(REPO_ROOT).as_posix()
         if any(part in rel.split("/") for part in ("node_modules", "examples", ".git", "fixtures")):
             continue
-        if md.name in SKIP_NAMES:
+        content = md.read_text(encoding="utf-8").replace("\r\n", "\n")
+        if should_strip_diagram(rel, md.name):
+            updated = strip_marker(content)
+            if updated != content:
+                md.write_text(updated, encoding="utf-8", newline="\n")
+                count += 1
             continue
 
-        content = md.read_text(encoding="utf-8").replace("\r\n", "\n")
         svg_name, caption = pick_diagram(rel)
         target_dir = FW_DIAGRAMS if md.is_relative_to(FW_ROOT) else REPO_DIAGRAMS
         svg_path = target_dir / svg_name
@@ -166,7 +195,7 @@ PLAYBOOK_SPECS: dict[str, tuple[str, list[str], str]] = {
     "08-Debugging.txt": (
         "2d",
         ["Read logs/*.log", "5-Whys Root Cause", "Write RED Test", "Fix & Verify GREEN"],
-        "3d-testing-pyramid.svg",
+        "3d-sdd-vibe-pipeline.svg",
     ),
     "09-Validation.txt": (
         "2d",
@@ -176,7 +205,7 @@ PLAYBOOK_SPECS: dict[str, tuple[str, list[str], str]] = {
     "10-Error-Handling.txt": (
         "2d",
         ["Capture ERR-###", "Link AC-FEAT###-##", "Add Regression Test", "Close in error-tracker"],
-        "3d-testing-pyramid.svg",
+        "3d-sdd-vibe-pipeline.svg",
     ),
     "11-Checklist.txt": (
         "2d",
@@ -187,23 +216,29 @@ PLAYBOOK_SPECS: dict[str, tuple[str, list[str], str]] = {
 
 
 def make_2d_flow_txt(steps: list[str], svg_ref: str) -> str:
-    # Render a clean 2-row or single-row aligned 2D Unicode flowchart (max ~84 chars wide)
-    boxes: list[list[str]] = []
-    for s in steps:
-        w = len(s) + 2
-        boxes.append([
-            f"┌{'─' * w}┐",
-            f"│ {s} │",
-            f"└{'─' * w}┘",
-        ])
-    row_top = "    ".join(b[0] for b in boxes)
-    row_mid = " ─► ".join(b[1] for b in boxes)
-    row_bot = "    ".join(b[2] for b in boxes)
+    # Render a clean aligned 2D Unicode flowchart; wrap into 2x2 rows if wider than 84 chars
+    def render_row(row_steps: list[str], trailing_arrow: bool = False) -> list[str]:
+        boxes = []
+        for s in row_steps:
+            w = len(s) + 2
+            boxes.append([f"┌{'─' * w}┐", f"│ {s} │", f"└{'─' * w}┘"])
+        top = "    ".join(b[0] for b in boxes)
+        mid = " ─► ".join(b[1] for b in boxes) + (" ─┐" if trailing_arrow else "")
+        bot = "    ".join(b[2] for b in boxes)
+        return [top, mid, bot]
+
+    single = render_row(steps)
+    if len(single[1]) <= 84 or len(steps) <= 2:
+        body = "\n".join(single)
+    else:
+        mid_idx = (len(steps) + 1) // 2
+        row1 = render_row(steps[:mid_idx], trailing_arrow=True)
+        row2 = render_row(steps[mid_idx:])
+        body = "\n".join(row1 + ["    │", "    ▼"] + row2)
+
     return (
         f"{TXT_MARKER_NEW}\n"
-        f"{row_top}\n"
-        f"{row_mid}\n"
-        f"{row_bot}\n"
+        f"{body}\n"
         f"Visual SVG: ../docs/diagrams/{svg_ref}\n"
     )
 

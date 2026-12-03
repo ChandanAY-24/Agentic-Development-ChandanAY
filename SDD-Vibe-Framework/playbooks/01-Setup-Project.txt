@@ -41,7 +41,12 @@ Required output:
 - MUST stop at missing approval, unresolved policy conflict, or unsafe credentials.
 
 === WORKFLOW DIAGRAM (diagram-design) ===
-┌───────────────────┐    ┌──────────────────────┐    ┌──────────────────────┐    ┌──────────────────┐
-│ 1. Copy Framework │ ─► │ 2. activate-ca-agent │ ─► │ 3. sync_ide_adapters │ ─► │ 4. check_docs.py │
-└───────────────────┘    └──────────────────────┘    └──────────────────────┘    └──────────────────┘
+┌───────────────────┐    ┌──────────────────────┐
+│ 1. Copy Framework │ ─► │ 2. activate-ca-agent │ ─┐
+└───────────────────┘    └──────────────────────┘
+    │
+    ▼
+┌──────────────────────┐    ┌──────────────────┐
+│ 3. sync_ide_adapters │ ─► │ 4. check_docs.py │
+└──────────────────────┘    └──────────────────┘
 Visual SVG: ../docs/diagrams/3d-cross-ide-portability.svg

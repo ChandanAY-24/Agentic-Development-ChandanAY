@@ -160,6 +160,8 @@ Resolve exact active skills anytime via `python scripts/resolve_skills.py --comm
 | **Phase 4: Audit & Ship** | `/review-ca-agent`, `/security-audit-ca-agent`, `/verify-ca-agent`, `/release-check-ca-agent`, `/handoff-ca-agent` | `code-reviewer`, `security-auditor`, `spec-validator`, `accessibility-auditor`, `performance-profiler`, `documentation-sync`, `release-validator`, `workflow-deployment-guider` | [references/quality-gates.md](references/quality-gates.md) |
 | **Multi-Team Scale (Optional)** | `/team-ecosystem-ca-agent`, 14-team orchestration | `agentic-team-ecosystem`, `workflow-deployment-guider` | [references/team-ecosystem.md](references/team-ecosystem.md) |
 
+> **Lean Solo / MVP Fast-Track (4 Core Commands):** For small prototypes or solo MVPs, run `/activate-ca-agent` → `/plan-ca-agent` → `/run-ca-agent` → `/tdd-ca-agent` + `/verify-ca-agent`, and scale up to the remaining commands or 14-team ecosystem only when needed.
+
 ## Step 3: Core Execution Rules
 
 1. **Auto-Effort & Telemetry:** When effort isn't pinned, use `low` (intake/dashboard/gitlogs/activate), `medium` (UI/feature coding), `high` (`/plan-ca-agent`, `/tdd-ca-agent`, `/security-audit-ca-agent`, `/verify-ca-agent`, `/errorlogs-ca-agent`). Log non-zero token usage via `scripts/log_telemetry.py` when present.
@@ -461,6 +463,14 @@ git --version
    - **Phase 3 (Spec Lock & TDD):** `/tdd-ca-agent` & `/implement-ca-agent` — Lock `docs/features/` and build backend/auth with Red-Green-Refactor.
    - **Phase 4 (Audit & Ship):** `/review-ca-agent`, `/security-audit-ca-agent`, `/verify-ca-agent`, `/release-check-ca-agent`.
 3. **Optional 14-Team Scale:** Invoke `/team-ecosystem-ca-agent` when orchestrating full multi-team SaaS, E-commerce, App, ML/DL, CV, or OS builds.
+
+### Lean Quick-Start Profile (Solo / MVP Fast-Track — 4 Core Commands)
+Building a solo MVP or rapid prototype? You do **not** need all 32 commands on day one. Run the entire 1-in-2 loop with just **4 core commands**:
+1. **`/activate-ca-agent`** — Bootstrap `.sdd-vibe`, `docs/`, `logs/`, and IDE adapters.
+2. **`/plan-ca-agent`** — Formulate system design + create 1 `PROTOTYPE` spec in `docs/features/`.
+3. **`/run-ca-agent`** — Build and visually verify the Stage A frontend-first sensory demo (`:3000`).
+4. **`/tdd-ca-agent`** → **`/verify-ca-agent`** — Lock the spec (`APPROVED`), run Red-Green-Refactor for backend/auth, and verify all `AC-*` gates.
+*(Scale up to `/dashboard-ca-agent`, `/security-audit-ca-agent`, or `/team-ecosystem-ca-agent` only when your project grows.)*
 
 ---
 

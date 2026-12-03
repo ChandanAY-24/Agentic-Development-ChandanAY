@@ -2,7 +2,7 @@
 ### Zero-Regression Automated Testing Architecture for SDD-Vibe
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-![3D Isometric Testing Pyramid & AC Traceability](../docs/diagrams/3d-testing-pyramid.svg)
+![SDD-Vibe 1-in-2 Single Workflow 3D Stack](../docs/diagrams/3d-sdd-vibe-pipeline.svg)
 
 <div align="center">
 

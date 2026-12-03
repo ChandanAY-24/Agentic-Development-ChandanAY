@@ -2,7 +2,7 @@
 ### Complete Parameter Matrix, Rank #1 Critical Selection, Multi-Use Tiers & 14-Team Mapping
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-![14-Team Agentic Ecosystem 3D Topology](../docs/diagrams/3d-agentic-ecosystem.svg)
+![SDD-Vibe 1-in-2 Single Workflow 3D Stack](../docs/diagrams/3d-sdd-vibe-pipeline.svg)
 
 <div align="center">
 

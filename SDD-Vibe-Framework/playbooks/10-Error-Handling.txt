@@ -25,7 +25,12 @@ Required output:
 - Verified error-path tests, sanitized error responses, and updated `docs/runbook.md` / `docs/error-tracker.md`.
 
 === WORKFLOW DIAGRAM (diagram-design) ===
-┌─────────────────┐    ┌────────────────────┐    ┌─────────────────────┐    ┌────────────────────────┐
-│ Capture ERR-### │ ─► │ Link AC-FEAT###-## │ ─► │ Add Regression Test │ ─► │ Close in error-tracker │
-└─────────────────┘    └────────────────────┘    └─────────────────────┘    └────────────────────────┘
-Visual SVG: ../docs/diagrams/3d-testing-pyramid.svg
+┌─────────────────┐    ┌────────────────────┐
+│ Capture ERR-### │ ─► │ Link AC-FEAT###-## │ ─┐
+└─────────────────┘    └────────────────────┘
+    │
+    ▼
+┌─────────────────────┐    ┌────────────────────────┐
+│ Add Regression Test │ ─► │ Close in error-tracker │
+└─────────────────────┘    └────────────────────────┘
+Visual SVG: ../docs/diagrams/3d-sdd-vibe-pipeline.svg

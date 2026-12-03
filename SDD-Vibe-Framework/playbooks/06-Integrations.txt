@@ -26,7 +26,12 @@ Required output:
 - Passing contract/integration tests, updated `docs/apis.md` / `docs/database.md`, and `check_docs.py` pass.
 
 === WORKFLOW DIAGRAM (diagram-design) ===
-┌──────────────┐    ┌────────────────────┐    ┌─────────────────┐    ┌───────────────────┐
-│ API Contract │ ─► │ Webhook Sig Verify │ ─► │ Idempotency Key │ ─► │ Error & Retry Log │
-└──────────────┘    └────────────────────┘    └─────────────────┘    └───────────────────┘
+┌──────────────┐    ┌────────────────────┐
+│ API Contract │ ─► │ Webhook Sig Verify │ ─┐
+└──────────────┘    └────────────────────┘
+    │
+    ▼
+┌─────────────────┐    ┌───────────────────┐
+│ Idempotency Key │ ─► │ Error & Retry Log │
+└─────────────────┘    └───────────────────┘
 Visual SVG: ../docs/diagrams/3d-api-gateway.svg

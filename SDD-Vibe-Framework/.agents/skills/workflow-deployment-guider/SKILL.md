@@ -6,7 +6,7 @@ description: "First-to-last Suggestion & Deployment Guidance Agent across Resear
 # Skill: workflow-deployment-guider
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-![SDD-Vibe 1-in-2 Single Workflow 3D Stack](../../../docs/diagrams/3d-sdd-vibe-pipeline.svg)
+![CI/CD & Quality Gate Pipeline](../../../docs/diagrams/flow-cicd-devops.svg)
 
 **Purpose:** Act as the **Single-Voice Suggestion & Guidance Agent** from first idea to live production deployment—capturing the developer's exact desired thoughts (`DEVELOPER-INTENT-BRIEF.md`), surfacing real pain points and problem-solving trade-offs at every phase, preventing intent drift, and guiding teams interactively through deployment.
 

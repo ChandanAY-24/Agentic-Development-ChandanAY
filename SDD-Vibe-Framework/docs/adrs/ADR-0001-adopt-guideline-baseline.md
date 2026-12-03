@@ -1,7 +1,7 @@
 # ADR-0001: Adopt the documentation guideline baseline (EXAMPLE)
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-![Cross-IDE Portability Engine 3D Sync Hub](../diagrams/3d-cross-ide-portability.svg)
+![5-Tier System Architecture & Clean Layers 3D](../diagrams/3d-system-architecture.svg)
 
 | Field | Value |
 |---|---|

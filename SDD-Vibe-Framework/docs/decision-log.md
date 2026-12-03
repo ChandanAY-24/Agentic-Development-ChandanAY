@@ -5,9 +5,6 @@
 > **Guideline baseline:** 1.0.0  
 > **Status:** Template; project-specific content requires review
 
-<!-- SDD-VIBE-3D-DIAGRAM -->
-![CI/CD & Quality Gate Pipeline](diagrams/flow-cicd-devops.svg)
-
 ## Purpose
 
 Business, product and delivery decisions.

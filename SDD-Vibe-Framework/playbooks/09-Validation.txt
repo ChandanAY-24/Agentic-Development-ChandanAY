@@ -26,7 +26,12 @@ Required output:
 - Zero errors from `check_docs.py` and `manifest.py --check`, passing CI/test evidence, and recorded approval.
 
 === WORKFLOW DIAGRAM (diagram-design) ===
-┌───────────────┐    ┌────────────────────┐    ┌──────────────────────┐    ┌──────────────────┐
-│ check_docs.py │ ─► │ manifest.py verify │ ─► │ run-tests.js (10/10) │ ─► │ /verify-ca-agent │
-└───────────────┘    └────────────────────┘    └──────────────────────┘    └──────────────────┘
+┌───────────────┐    ┌────────────────────┐
+│ check_docs.py │ ─► │ manifest.py verify │ ─┐
+└───────────────┘    └────────────────────┘
+    │
+    ▼
+┌──────────────────────┐    ┌──────────────────┐
+│ run-tests.js (10/10) │ ─► │ /verify-ca-agent │
+└──────────────────────┘    └──────────────────┘
 Visual SVG: ../docs/diagrams/flow-cicd-devops.svg

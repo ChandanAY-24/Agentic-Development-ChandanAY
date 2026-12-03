@@ -1,5 +1,8 @@
 # Project Dashboard — Universal Run Guide
 
+<!-- SDD-VIBE-3D-DIAGRAM -->
+![In-IDE Project-Manager-Dashboard Architecture](../docs/diagrams/flow-mission-control-dashboard.svg)
+
 This guide explains how to run **Project Dashboard** for **any** project using `SDD-Vibe-Framework` so it stays **live and automatically synchronized** with your repository, `docs/`, `.agents/commands/`, `git` history, and `logs/`.
 
 ---

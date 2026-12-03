@@ -38,7 +38,12 @@ Required output:
 - Validated feature spec in `docs/features/`, updated `docs/spec.md`, approval record `APR-###`.
 
 === WORKFLOW DIAGRAM (diagram-design) ===
-┌───────────┐    ┌──────────────┐    ┌─────────────────────────┐    ┌────────────────────┐
-│ PROTOTYPE │ ─► │ DRAFT (AC-*) │ ─► │ IN REVIEW (/spec-check) │ ─► │ APPROVED (APR-###) │
-└───────────┘    └──────────────┘    └─────────────────────────┘    └────────────────────┘
+┌───────────┐    ┌──────────────┐
+│ PROTOTYPE │ ─► │ DRAFT (AC-*) │ ─┐
+└───────────┘    └──────────────┘
+    │
+    ▼
+┌─────────────────────────┐    ┌────────────────────┐
+│ IN REVIEW (/spec-check) │ ─► │ APPROVED (APR-###) │
+└─────────────────────────┘    └────────────────────┘
 Visual SVG: ../docs/diagrams/flow-feature-lifecycle.svg

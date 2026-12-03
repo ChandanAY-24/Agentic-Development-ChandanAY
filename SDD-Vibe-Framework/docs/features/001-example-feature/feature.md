@@ -2,9 +2,6 @@
 
 > **Illustrative sample.** Demonstrates the modular format and an `APPROVED` header. It does **not** authorize implementation in your project until the project owner adopts it with a project-specific approval record.
 
-<!-- SDD-VIBE-3D-DIAGRAM -->
-![Feature Spec Lifecycle & Change Control](../../diagrams/flow-feature-lifecycle.svg)
-
 | Field | Value |
 |---|---|
 | Feature ID | FEAT-001 |

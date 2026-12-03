@@ -1,7 +1,7 @@
 # AI-Powered Project Development — 1-in-2 Single Workflow (`SDD-Vibe`) Reference Guide: EduSphere SMS
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-![Feature Spec Lifecycle & Change Control](../docs/diagrams/flow-feature-lifecycle.svg)
+![SDD-Vibe 1-in-2 Single Workflow 3D Stack](../docs/diagrams/3d-sdd-vibe-pipeline.svg)
 
 **Framework:** SDD-Vibe (1-in-2 Single Workflow)  
 **Author:** Chandan Adhikary  

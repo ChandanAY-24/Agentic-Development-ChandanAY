@@ -26,7 +26,12 @@ Required output:
 - Root cause summary, regression test evidence, and `docs/error-tracker.md` entry (if P0/P1 or recurring).
 
 === WORKFLOW DIAGRAM (diagram-design) ===
-┌─────────────────┐    ┌───────────────────┐    ┌────────────────┐    ┌────────────────────┐
-│ Read logs/*.log │ ─► │ 5-Whys Root Cause │ ─► │ Write RED Test │ ─► │ Fix & Verify GREEN │
-└─────────────────┘    └───────────────────┘    └────────────────┘    └────────────────────┘
-Visual SVG: ../docs/diagrams/3d-testing-pyramid.svg
+┌─────────────────┐    ┌───────────────────┐
+│ Read logs/*.log │ ─► │ 5-Whys Root Cause │ ─┐
+└─────────────────┘    └───────────────────┘
+    │
+    ▼
+┌────────────────┐    ┌────────────────────┐
+│ Write RED Test │ ─► │ Fix & Verify GREEN │
+└────────────────┘    └────────────────────┘
+Visual SVG: ../docs/diagrams/3d-sdd-vibe-pipeline.svg

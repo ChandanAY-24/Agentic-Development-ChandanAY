@@ -1,5 +1,8 @@
 # Data Flow Diagrams (DFD) — `project-dashboard`
 
+<!-- SDD-VIBE-3D-DIAGRAM -->
+![In-IDE Project-Manager-Dashboard Architecture](../../../docs/diagrams/flow-mission-control-dashboard.svg)
+
 ## Level 0 — Context Diagram
 
 ```mermaid

@@ -39,7 +39,12 @@ Required output:
 - MUST stop if tests are skipped, spec is unapproved, or scope drifts outside allowed files.
 
 === WORKFLOW DIAGRAM (diagram-design) ===
-┌───────────────────┐    ┌────────────────────┐    ┌────────────────────┐    ┌─────────────────┐
-│ 1. Plan & HLD/LLD │ ─► │ 2. UI Demo (:3000) │ ─► │ 3. Spec Lock + TDD │ ─► │ 4. Audit & Ship │
-└───────────────────┘    └────────────────────┘    └────────────────────┘    └─────────────────┘
+┌───────────────────┐    ┌────────────────────┐
+│ 1. Plan & HLD/LLD │ ─► │ 2. UI Demo (:3000) │ ─┐
+└───────────────────┘    └────────────────────┘
+    │
+    ▼
+┌────────────────────┐    ┌─────────────────┐
+│ 3. Spec Lock + TDD │ ─► │ 4. Audit & Ship │
+└────────────────────┘    └─────────────────┘
 Visual SVG: ../docs/diagrams/workflow-prompt-pipeline.svg

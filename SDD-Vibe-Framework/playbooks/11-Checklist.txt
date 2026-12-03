@@ -25,7 +25,12 @@ Required output:
 - Completed `/release-check-ca-agent` + `/handoff-ca-agent` evidence and human ship approval.
 
 === WORKFLOW DIAGRAM (diagram-design) ===
-┌────────────────────┐    ┌──────────────────┐    ┌──────────────────────┐    ┌──────────────────────┐
-│ All Specs APPROVED │ ─► │ Tests 100% GREEN │ ─► │ SAST & Secrets Clean │ ─► │ APR-### Release Ship │
-└────────────────────┘    └──────────────────┘    └──────────────────────┘    └──────────────────────┘
+┌────────────────────┐    ┌──────────────────┐
+│ All Specs APPROVED │ ─► │ Tests 100% GREEN │ ─┐
+└────────────────────┘    └──────────────────┘
+    │
+    ▼
+┌──────────────────────┐    ┌──────────────────────┐
+│ SAST & Secrets Clean │ ─► │ APR-### Release Ship │
+└──────────────────────┘    └──────────────────────┘
 Visual SVG: ../docs/diagrams/flow-cicd-devops.svg

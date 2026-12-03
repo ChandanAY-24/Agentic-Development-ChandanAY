@@ -26,7 +26,12 @@ Required output:
 - Updated `docs/connectors.md`, verified health/connectivity check, and explicit human approval for write/external actions.
 
 === WORKFLOW DIAGRAM (diagram-design) ===
-┌───────────────┐    ┌──────────────────────┐    ┌────────────────────┐    ┌──────────────────┐
-│ Agent Request │ ─► │ Policy & Scope Guard │ ─► │ Sandboxed MCP Tool │ ─► │ Sanitized Output │
-└───────────────┘    └──────────────────────┘    └────────────────────┘    └──────────────────┘
+┌───────────────┐    ┌──────────────────────┐
+│ Agent Request │ ─► │ Policy & Scope Guard │ ─┐
+└───────────────┘    └──────────────────────┘
+    │
+    ▼
+┌────────────────────┐    ┌──────────────────┐
+│ Sandboxed MCP Tool │ ─► │ Sanitized Output │
+└────────────────────┘    └──────────────────┘
 Visual SVG: ../docs/diagrams/3d-cross-ide-portability.svg

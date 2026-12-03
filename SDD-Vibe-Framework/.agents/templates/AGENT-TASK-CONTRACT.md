@@ -1,8 +1,5 @@
 # Agent Task Contract
 
-<!-- SDD-VIBE-3D-DIAGRAM -->
-![Feature Spec Lifecycle & Change Control](../../docs/diagrams/flow-feature-lifecycle.svg)
-
 TASK_ID: [ID]
 ROLE: [ROLE]
 OBJECTIVE: [OBJECTIVE]

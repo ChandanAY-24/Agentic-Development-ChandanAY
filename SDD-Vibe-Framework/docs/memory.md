@@ -5,9 +5,6 @@
 > **Guideline baseline:** 1.0.0  
 > **Status:** Template; project-specific content requires review
 
-<!-- SDD-VIBE-3D-DIAGRAM -->
-![SDD-Vibe 1-in-2 Single Workflow 3D Stack](diagrams/3d-sdd-vibe-pipeline.svg)
-
 ## Purpose
 
 Verified project-state recap, never source of new requirements.

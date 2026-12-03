@@ -1,5 +1,8 @@
 # Low-Level Design (LLD) — `project-dashboard`
 
+<!-- SDD-VIBE-3D-DIAGRAM -->
+![In-IDE Project-Manager-Dashboard Architecture](../../../docs/diagrams/flow-mission-control-dashboard.svg)
+
 ## 1. Entity-Relationship Diagram (ERD)
 
 ```mermaid

@@ -1,5 +1,8 @@
 # Use Case Diagram & Specifications — `project-dashboard`
 
+<!-- SDD-VIBE-3D-DIAGRAM -->
+![In-IDE Project-Manager-Dashboard Architecture](../../../docs/diagrams/flow-mission-control-dashboard.svg)
+
 ```mermaid
 flowchart LR
     Dev(["Developer"])

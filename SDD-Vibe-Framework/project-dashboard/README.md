@@ -1,5 +1,8 @@
 # Project Dashboard — Universal Developer Project & Token Telemetry Workspace
 
+<!-- SDD-VIBE-3D-DIAGRAM -->
+![In-IDE Project-Manager-Dashboard Architecture](../docs/diagrams/flow-mission-control-dashboard.svg)
+
 A local-first, full-stack **Developer Project Update & Dual-Budget Token Telemetry Dashboard** built inside `SDD-Vibe-Framework/project-dashboard`.
 
 ## Features

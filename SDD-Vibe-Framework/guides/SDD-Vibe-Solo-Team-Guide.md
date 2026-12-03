@@ -2,7 +2,7 @@
 ### One Unified Architecture, One Single Connection Point (`APPROVED FEAT-###` → `TASK-###`), Zero-Conflict Scaling
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-![SDD-Vibe 1-in-2 Single Workflow 3D Stack](../docs/diagrams/3d-sdd-vibe-pipeline.svg)
+![14-Team Agentic Ecosystem 3D Topology](../docs/diagrams/3d-agentic-ecosystem.svg)
 
 <div align="center">
 

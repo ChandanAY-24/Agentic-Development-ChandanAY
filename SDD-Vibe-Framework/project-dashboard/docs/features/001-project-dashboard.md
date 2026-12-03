@@ -3,7 +3,10 @@
 > **Feature ID:** FEAT-001  
 > **Version:** 1.1.0  
 > **Status:** APPROVED  
-> **Owner:** Project Dashboard Team  
+> **Owner:** Project Dashboard Team
+
+<!-- SDD-VIBE-3D-DIAGRAM -->
+![In-IDE Project-Manager-Dashboard Architecture](../../../docs/diagrams/flow-mission-control-dashboard.svg)
 
 ## Summary
 Local-first, full-stack SDD-Vibe developer command center with live workspace synchronization (`SSE` + file watcher), Kanban/Timeline project management, Team Board scoping, Dual-Budget Token Telemetry (`lean`, `standard`, `full`), Governance & Spec Viewer (`docs/spec.md`, `docs/adrs/`, `docs/changes/`, `docs/approvals/`, `docs/error-tracker.md`, `docs/risk-register.md`), and pluggable SQLite/PostgreSQL persistence.

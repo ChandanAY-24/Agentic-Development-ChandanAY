@@ -6,7 +6,7 @@ argument-hint: "[charts | analytics | open]"
 # /dashboard-ca-agent
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-![SDD-Vibe 1-in-2 Single Workflow 3D Stack](../../docs/diagrams/3d-sdd-vibe-pipeline.svg)
+![In-IDE Project-Manager-Dashboard Architecture](../../docs/diagrams/flow-mission-control-dashboard.svg)
 
 **Purpose:** Launch the live SDD-Vibe **Project Dashboard** (backend API on `:4000` + frontend UI & charts on `:3000`) in one step and report observed runtime URLs.
 

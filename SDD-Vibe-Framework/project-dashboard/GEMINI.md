@@ -2,6 +2,9 @@
 
 > **Scope:** Strictly scoped to `SDD-Vibe-Framework/project-dashboard/`. Do not modify parent framework files from this sub-project.
 
+<!-- SDD-VIBE-3D-DIAGRAM -->
+![In-IDE Project-Manager-Dashboard Architecture](../docs/diagrams/flow-mission-control-dashboard.svg)
+
 ## 1. Domain Concept
 `project-dashboard` is a local-first **Universal Developer Project & Token Telemetry Dashboard** designed for solo developers and hybrid human + AI agent teams. It tracks:
 1. **Universal Project Updates:** Local repositories, active branches, commit/update feeds, spec lifecycle (`PROTOTYPE` → `DRAFT` → `IN REVIEW` → `APPROVED`), Kanban tasks, dev syncs, and release milestones.

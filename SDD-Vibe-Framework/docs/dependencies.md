@@ -6,7 +6,7 @@
 > **Status:** Template; project-specific content requires review
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
-![CI/CD & Quality Gate Pipeline](diagrams/flow-cicd-devops.svg)
+![5-Tier System Architecture & Clean Layers 3D](diagrams/3d-system-architecture.svg)
 
 ## Purpose
 

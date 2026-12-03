@@ -2,6 +2,9 @@
 
 > **Principle:** *Never clash, always compose.* `SDD-Vibe` supports **SDLC** (deterministic software), **ADLC** (probabilistic AI agents), **HYBRID** (both together), and an optional **FDE** (Forward Deployed Engineering) overlay—without forcing ADLC or FDE overhead onto pure SDLC projects.
 
+<!-- SDD-VIBE-3D-DIAGRAM -->
+![SDD-Vibe 1-in-2 Single Workflow 3D Stack](../docs/diagrams/3d-sdd-vibe-pipeline.svg)
+
 ---
 
 ## 1. Why SDLC Alone Breaks on AI Agents (ADLC vs. SDLC)

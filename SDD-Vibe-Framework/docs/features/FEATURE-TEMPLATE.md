@@ -1,8 +1,5 @@
 # FEAT-[NNN]: [Feature name]
 
-<!-- SDD-VIBE-3D-DIAGRAM -->
-![Feature Spec Lifecycle & Change Control](../diagrams/flow-feature-lifecycle.svg)
-
 | Field | Value |
 |---|---|
 | Feature ID | FEAT-[NNN] |

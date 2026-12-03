@@ -1,5 +1,8 @@
 # High-Level Design (HLD) — `project-dashboard`
 
+<!-- SDD-VIBE-3D-DIAGRAM -->
+![In-IDE Project-Manager-Dashboard Architecture](../../../docs/diagrams/flow-mission-control-dashboard.svg)
+
 ## 1. System Overview
 
 `project-dashboard` is a local-first, single-developer and hybrid-team **Universal Project & Token Telemetry Workspace**. It unifies software project update tracking (repositories, branches, spec lifecycle, Kanban tasks, dev syncs, milestones) with **SDD-Vibe Dual-Budget Token Telemetry** (`Lean-Burn`, `Standard`, and `Full-Potential` model tiers).

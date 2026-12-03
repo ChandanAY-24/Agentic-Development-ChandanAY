@@ -1,8 +1,5 @@
 # Developer Intent Brief (Optional — Zero-Drift Anchor)
 
-<!-- SDD-VIBE-3D-DIAGRAM -->
-![SDD-Vibe 1-in-2 Single Workflow 3D Stack](../../docs/diagrams/3d-sdd-vibe-pipeline.svg)
-
 > **Purpose:** Capture the developer's exact mental model, core pain points, and non-negotiables in plain language *before* architecture or code—so Solo agents and 14-Team ecosystems build the exact desired product.
 
 | Field | Value |
