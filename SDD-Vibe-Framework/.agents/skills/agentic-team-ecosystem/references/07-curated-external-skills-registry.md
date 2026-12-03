@@ -124,6 +124,7 @@ Use this single table to know **with 0 confusion** which skill (Core, **Antigrav
 | Rank | Tool / Skill | Tier | Frequency | Trigger Intuition (Pick 1 per Sub-Need) |
 |---|---|---|---|---|
 | **#1** | `vercel-labs` skills / `modern-web-guidance` | Tier 1 | Every-Project Core | Official React/Next.js/Web best practices & performance |
+| **#1** | [`stitch-skills`](https://github.com/google-labs-code/stitch-skills) (`google-labs-code/stitch-skills`) | Tier 1 | Domain-Intuition (Step 3) | **Team 3:** Library of Agent Skills (open standard) designed for the Stitch MCP server; compatible with Antigravity, Gemini CLI, Claude Code & Cursor |
 | **#2** | `ui-ux-pro-max` / `impeccable` | Tier 3 | Domain-Intuition | High-craft UI/UX design system & polish rules |
 | **#3** | `emilkowalski` skill / `awesome-design-skill` | Tier 3 | Domain-Intuition | Micro-interactions, tactile UI feel, and curated design patterns |
 | **#3** | `unslop` (`heydamir/unslop`) | Tier 3 | Domain-Intuition | Redline UI & copy review that scrubs generic "AI slop" (purple gradients, boilerplate tags) from vibecoded interfaces |

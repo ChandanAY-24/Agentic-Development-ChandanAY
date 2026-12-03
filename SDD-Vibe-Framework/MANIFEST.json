@@ -188,7 +188,7 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md",
-      "sha256": "a22a5b7233f3540cb759e05d7b1a3b539aa05a3b42be8351faf695366ec6da29"
+      "sha256": "88a914c1e0ba2bedbed318e7c59ef17b529990009713d11202cd9c06e60433d3"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/08-production-security-geo-checklist.md",
@@ -880,7 +880,7 @@
     },
     {
       "path": "guides/SDD-Vibe-External-Skills-Guide.md",
-      "sha256": "458fb60a01fb4163cd4737fe381165f99698fdab79c7f262ee0d3fed3f7ea8a1"
+      "sha256": "1af2021e1d88dbcaf3dcb7642f0c6e218386fc2f6a2c7abd1c402fc53bfe9afa"
     },
     {
       "path": "guides/SDD-Vibe-Production-Guide-SMS.md",
