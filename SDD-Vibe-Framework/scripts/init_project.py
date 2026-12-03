@@ -79,6 +79,7 @@ def install_git_hooks(git_root: Path | None, dry_run: bool) -> None:
         "#!/bin/sh\n"
         f"{prefix}python scripts/check_docs.py || exit 1\n"
         f"{prefix}python scripts/manifest.py --check || exit 1\n"
+        f"{prefix}if [ -f scripts/ai_security_check.py ]; then python scripts/ai_security_check.py || exit 1; fi\n"
     )
     if dry_run:
         print(f"[dry-run] write {hook}")

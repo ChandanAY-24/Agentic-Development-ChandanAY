@@ -48,7 +48,7 @@ Security, privacy and legal applicability controls.
 
 ### 8. LLM risks
 
-- **MUST** — Where applicable enforce prompt-injection boundaries, output validation, tool permissions and private-data leakage safeguards.
+- **MUST** — Where applicable enforce prompt-injection boundaries, output validation, tool permissions, and private-data leakage safeguards per [`docs/ai-security.md`](ai-security.md).
 
 ### 9. Compliance
 

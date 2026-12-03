@@ -9,7 +9,10 @@ import sys
 BLOCKED_PATTERNS = [
     (re.compile(r"\bgit\s+commit\b.*--no-verify\b"), "Blocked: --no-verify bypasses required pre-commit checks."),
     (re.compile(r"\bgit\s+push\b.*--no-verify\b"), "Blocked: --no-verify bypasses required push checks."),
+    (re.compile(r"\bgit\s+push\b.*(?:--force|-f)\b.*\b(?:main|master)\b"), "Blocked: force-push to main/master is prohibited."),
     (re.compile(r"\brm\s+-rf\s+(/|~|\.\.)\b"), "Blocked: unsafe recursive delete target."),
+    (re.compile(r"\b(?:curl|wget)\b[^|]*\|\s*(?:sh|bash|zsh)\b"), "Blocked: piping remote scripts directly to shell is unsafe."),
+    (re.compile(r"NODE_TLS_REJECT_UNAUTHORIZED\s*=\s*['\"]?0\b"), "Blocked: disabling TLS certificate verification is prohibited."),
 ]
 
 

@@ -501,9 +501,14 @@ export const ProjectsPage: React.FC = () => {
                     check_aeo.py: {checkResult.aeoOk ? 'PASS' : 'FAIL'}
                   </span>
                 )}
+                {checkResult.aiSecurityOk !== undefined && (
+                  <span className={`px-2.5 py-0.5 rounded-full font-semibold ${checkResult.aiSecurityOk ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-500'}`}>
+                    ai_security_check.py: {checkResult.aiSecurityOk ? 'PASS' : 'FAIL'}
+                  </span>
+                )}
               </div>
               <pre className="p-3 rounded-xl bg-black/20 text-[11px] font-mono overflow-x-auto whitespace-pre-wrap">
-                {checkResult.docsOutput}{'\n'}{checkResult.manifestOutput}{checkResult.aeoOutput ? `\n${checkResult.aeoOutput}` : ''}
+                {checkResult.docsOutput}{'\n'}{checkResult.manifestOutput}{checkResult.aeoOutput ? `\n${checkResult.aeoOutput}` : ''}{checkResult.aiSecurityOutput ? `\n${checkResult.aiSecurityOutput}` : ''}
               </pre>
             </div>
           )}

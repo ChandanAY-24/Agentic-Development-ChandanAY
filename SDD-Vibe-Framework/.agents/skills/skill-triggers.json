@@ -131,7 +131,7 @@
       "phases": ["phase-4-audit-ship"],
       "commands": ["/security-audit-ca-agent"],
       "tracks": ["SDLC", "ADLC", "HYBRID"],
-      "file_globs": ["docs/security.md", ".env.example"],
+      "file_globs": ["docs/security.md", "docs/ai-security.md", "docs/llm-fine-tuning.md", "docs/feature-engineering.md", ".env.example"],
       "why_now": "Check for secret leaks, injection vectors, auth/RBAC gaps, and dependency CVEs."
     },
     "performance-profiler": {

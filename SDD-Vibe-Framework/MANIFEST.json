@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 551,
+  "file_count_excluding_manifest": 553,
   "files": [
     {
       "path": ".agents/README.md",
@@ -60,7 +60,7 @@
     },
     {
       "path": ".agents/commands/security-audit-ca-agent.md",
-      "sha256": "77e37b38019f2882fe99600dadc1ced03e134846f34a7f84062afc96a2629bfd"
+      "sha256": "68655f3f3514ee72fc3ab49dc56896f84696deeb4c9d031fc9b533ce4bcf8e5c"
     },
     {
       "path": ".agents/commands/spec-check-ca-agent.md",
@@ -244,11 +244,11 @@
     },
     {
       "path": ".agents/skills/security-auditor/SKILL.md",
-      "sha256": "6317d3cdab62c41c51f15108aed58a5a274bf2395cdc1b8e0af68057c84a4fa5"
+      "sha256": "906526e9b5cb82f8e6c454ccd20a8e7250b3599ca222886a36568f586ad2c122"
     },
     {
       "path": ".agents/skills/skill-triggers.json",
-      "sha256": "a59954ede49712b3de83a9410a3fa904d93fd56ebc30d4969e223de5df07b441"
+      "sha256": "a6cc290aec616b75180d0ee41d4541bbaafe34960dde459e116386e4859a5bd7"
     },
     {
       "path": ".agents/skills/spec-validator/SKILL.md",
@@ -352,7 +352,7 @@
     },
     {
       "path": ".agents/workflows/security-audit-ca-agent.md",
-      "sha256": "77e37b38019f2882fe99600dadc1ced03e134846f34a7f84062afc96a2629bfd"
+      "sha256": "68655f3f3514ee72fc3ab49dc56896f84696deeb4c9d031fc9b533ce4bcf8e5c"
     },
     {
       "path": ".agents/workflows/spec-check-ca-agent.md",
@@ -480,7 +480,7 @@
     },
     {
       "path": ".claude/commands/security-audit-ca-agent.md",
-      "sha256": "77e37b38019f2882fe99600dadc1ced03e134846f34a7f84062afc96a2629bfd"
+      "sha256": "68655f3f3514ee72fc3ab49dc56896f84696deeb4c9d031fc9b533ce4bcf8e5c"
     },
     {
       "path": ".claude/commands/spec-check-ca-agent.md",
@@ -660,7 +660,7 @@
     },
     {
       "path": ".claude/skills/security-auditor/SKILL.md",
-      "sha256": "6317d3cdab62c41c51f15108aed58a5a274bf2395cdc1b8e0af68057c84a4fa5"
+      "sha256": "906526e9b5cb82f8e6c454ccd20a8e7250b3599ca222886a36568f586ad2c122"
     },
     {
       "path": ".claude/skills/spec-validator/SKILL.md",
@@ -728,7 +728,7 @@
     },
     {
       "path": ".codex/prompts/security-audit-ca-agent.md",
-      "sha256": "77e37b38019f2882fe99600dadc1ced03e134846f34a7f84062afc96a2629bfd"
+      "sha256": "68655f3f3514ee72fc3ab49dc56896f84696deeb4c9d031fc9b533ce4bcf8e5c"
     },
     {
       "path": ".codex/prompts/spec-check-ca-agent.md",
@@ -904,7 +904,7 @@
     },
     {
       "path": ".codex/skills/security-auditor/SKILL.md",
-      "sha256": "6317d3cdab62c41c51f15108aed58a5a274bf2395cdc1b8e0af68057c84a4fa5"
+      "sha256": "906526e9b5cb82f8e6c454ccd20a8e7250b3599ca222886a36568f586ad2c122"
     },
     {
       "path": ".codex/skills/spec-validator/SKILL.md",
@@ -972,7 +972,7 @@
     },
     {
       "path": ".cursor/commands/security-audit-ca-agent.md",
-      "sha256": "77e37b38019f2882fe99600dadc1ced03e134846f34a7f84062afc96a2629bfd"
+      "sha256": "68655f3f3514ee72fc3ab49dc56896f84696deeb4c9d031fc9b533ce4bcf8e5c"
     },
     {
       "path": ".cursor/commands/spec-check-ca-agent.md",
@@ -1148,7 +1148,7 @@
     },
     {
       "path": ".github/prompts/security-audit-ca-agent.prompt.md",
-      "sha256": "77e37b38019f2882fe99600dadc1ced03e134846f34a7f84062afc96a2629bfd"
+      "sha256": "68655f3f3514ee72fc3ab49dc56896f84696deeb4c9d031fc9b533ce4bcf8e5c"
     },
     {
       "path": ".github/prompts/spec-check-ca-agent.prompt.md",
@@ -1304,7 +1304,7 @@
     },
     {
       "path": ".windsurf/workflows/security-audit-ca-agent.md",
-      "sha256": "77e37b38019f2882fe99600dadc1ced03e134846f34a7f84062afc96a2629bfd"
+      "sha256": "68655f3f3514ee72fc3ab49dc56896f84696deeb4c9d031fc9b533ce4bcf8e5c"
     },
     {
       "path": ".windsurf/workflows/spec-check-ca-agent.md",
@@ -1424,7 +1424,7 @@
     },
     {
       "path": "docs/INDEX.md",
-      "sha256": "ec250d5ec798439d27ba5b60dd36af2c237789b75cdf2bc3083adf4e5b9b079c"
+      "sha256": "08aed0c1a698d57d5de95dec5245f1d71270441cd623a220e0d2a7b6d6fec2bd"
     },
     {
       "path": "docs/acceptance-criteria.md",
@@ -1453,6 +1453,10 @@
     {
       "path": "docs/agents.md",
       "sha256": "a50a2f1a31d95b12ebe7bec736f5e33d56258ce5ff07945bec5680a885513cf6"
+    },
+    {
+      "path": "docs/ai-security.md",
+      "sha256": "dae8484aebee7549455c51f64fb929f6947843559e8dc0726b17110c7c84b9d9"
     },
     {
       "path": "docs/apis.md",
@@ -1720,7 +1724,7 @@
     },
     {
       "path": "docs/security.md",
-      "sha256": "4c155991d321e0a4c1785241a17a27c0d745a262e864518d5191fd1e4972758b"
+      "sha256": "917a045b148dfeb6f6f7c65f87ce0e7e79d4d2e34f30a15c64bc7d0321e1446e"
     },
     {
       "path": "docs/skills.md",
@@ -1904,7 +1908,7 @@
     },
     {
       "path": "project-dashboard/backend/src/routes/api.ts",
-      "sha256": "45cdd403020b7e6636ca10c3dcb9c4e51d51e86f6299a48d9f38a07709d800b0"
+      "sha256": "78f167df84c7a79a35cbac755ceacf1020425f8cb040540ef1d5562bcf0dd046"
     },
     {
       "path": "project-dashboard/backend/src/server.ts",
@@ -2084,7 +2088,7 @@
     },
     {
       "path": "project-dashboard/frontend/src/pages/ProjectsPage.tsx",
-      "sha256": "be46dbce84ecb520f18ad9377d663af79dcfe70e06a4cdea882a22d364dc8c22"
+      "sha256": "d16d59f336f775fff544e3cfa29fbd8065a31505ed29f544ea50d13ce72c5e4f"
     },
     {
       "path": "project-dashboard/frontend/src/pages/SettingsPage.tsx",
@@ -2108,7 +2112,7 @@
     },
     {
       "path": "project-dashboard/frontend/src/types/index.ts",
-      "sha256": "1a46d8831e18039e0a2fc4f73dfe3063125ee491d5df8b48b806e88d5012d617"
+      "sha256": "fe72319fed6361c5a806f457db3f4b3cfe619a05e8b3eb0efc373f710073841a"
     },
     {
       "path": "project-dashboard/frontend/tailwind.config.ts",
@@ -2131,8 +2135,12 @@
       "sha256": "5c778de94fb06193269f70bf944fb042783d11a0670733033dd2964f21b7a664"
     },
     {
+      "path": "scripts/ai_security_check.py",
+      "sha256": "0cb158b974e8ac3777c35fc39dd7e661ab0212b62bc0cb0759f1e1320f991ddc"
+    },
+    {
       "path": "scripts/build_plugin.py",
-      "sha256": "b65a8330d00394418e239cd27276f03ad237fcd11408a81e44ca90051a77d91b"
+      "sha256": "9cc6377db3d268fd1e1fe24046e980e609098db3e6548cae292ac2ca3bb2e156"
     },
     {
       "path": "scripts/check_aeo.py",
@@ -2156,7 +2164,7 @@
     },
     {
       "path": "scripts/hooks/pre_tool_guard.py",
-      "sha256": "1f6c7acd87b437ad43311764e3d5204b92aed6a7ee13108ddebe7d02108c67e7"
+      "sha256": "4f836c50aa3782d28b110909e815cd27d6ceb635396cbb7b7301991a727bde88"
     },
     {
       "path": "scripts/hooks/session_start.py",
@@ -2164,7 +2172,7 @@
     },
     {
       "path": "scripts/init_project.py",
-      "sha256": "cf6c39e5d818919b93b9ae91182b391c455be53db30a3caa51cb704eb7ad2d3e"
+      "sha256": "0df4f3adbb2c71216c5e184afaa6042d67cd145f68ef6872b71f25dfb8a5715a"
     },
     {
       "path": "scripts/log_telemetry.py",
@@ -2208,7 +2216,7 @@
     },
     {
       "path": "tests/test_framework_scripts.js",
-      "sha256": "8296e1ad513a5e70c1b0bcfd792d124c095dc2cfc132f0bdf151f9bc8be50860"
+      "sha256": "3cb7dc3c87b658f739ce207da82b08ad5d4915d8781b36bd045f91cd55ab9d57"
     }
   ]
 }

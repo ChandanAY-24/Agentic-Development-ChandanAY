@@ -314,9 +314,11 @@ export interface WorkspaceCheckResult {
   docsOk: boolean;
   manifestOk: boolean;
   aeoOk?: boolean;
+  aiSecurityOk?: boolean;
   docsOutput: string;
   manifestOutput: string;
   aeoOutput?: string;
+  aiSecurityOutput?: string;
   checkedAt: string;
 }
 

@@ -21,10 +21,11 @@ argument-hint: "[scope: path, service or dependency set]"
 
 ## Procedure
 
-1. **MUST** read `AGENTS.md` and the relevant `docs/` source of truth.
+1. **MUST** read `AGENTS.md`, `docs/security.md`, and `docs/ai-security.md` (for `agents`, `llm`, `aiml`, `genai`, `automation`, `cv`, or `HYBRID`/`ADLC` tracks).
 2. **MUST** inspect existing artifacts and identify missing approvals or conflicts.
 3. **MUST** perform only the approved operation: Perform approved scans/review, record vulnerabilities, severity and remediation.
    - **Skill Trigger:** Invoke `security-auditor` (`.agents/skills/security-auditor/SKILL.md`).
+   - **Automated Scanner:** Run `python scripts/ai_security_check.py` when present and pipe findings to `logs/test.log`.
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.
 

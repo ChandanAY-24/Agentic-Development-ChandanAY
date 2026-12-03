@@ -555,7 +555,7 @@ def build(out_dir: Path) -> None:
         shutil.copytree(tpl_src, tpl_dst)
 
     # Copy runtime helper scripts & skill trigger registry
-    for name in ("check_docs.py", "check_aeo.py", "log_telemetry.py", "resolve_skills.py", "sync_ide_adapters.py"):
+    for name in ("check_docs.py", "check_aeo.py", "ai_security_check.py", "log_telemetry.py", "resolve_skills.py", "sync_ide_adapters.py"):
         src = FRAMEWORK_ROOT / "scripts" / name
         if src.exists():
             shutil.copy2(src, skill_root / "scripts" / name)

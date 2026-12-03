@@ -357,20 +357,25 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
       return { ok: false, output: 'Python runtime not found on PATH' };
     };
 
-    const [docs, manifest, aeo] = await Promise.all([
+    const [docs, manifest, aeo, aiSecurity] = await Promise.all([
       runScript('scripts/check_docs.py'),
       runScript('scripts/manifest.py', ['--check']),
       fs.existsSync(path.join(root, 'scripts', 'check_aeo.py'))
         ? runScript('scripts/check_aeo.py', ['--check'])
         : Promise.resolve({ ok: true, output: 'check_aeo.py not present (skipped)' }),
+      fs.existsSync(path.join(root, 'scripts', 'ai_security_check.py'))
+        ? runScript('scripts/ai_security_check.py')
+        : Promise.resolve({ ok: true, output: 'ai_security_check.py not present (skipped)' }),
     ]);
     return {
       docsOk: docs.ok,
       manifestOk: manifest.ok,
       aeoOk: aeo.ok,
+      aiSecurityOk: aiSecurity.ok,
       docsOutput: docs.output,
       manifestOutput: manifest.output,
       aeoOutput: aeo.output,
+      aiSecurityOutput: aiSecurity.output,
       checkedAt: new Date().toISOString(),
     };
   });

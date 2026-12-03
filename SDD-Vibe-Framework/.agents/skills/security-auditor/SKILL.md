@@ -25,6 +25,7 @@ description: "Audit code, configuration and dependencies against docs/security.m
    - Admin 2FA/MFA enforcement, recovery-code rotation, and session invalidation edge cases.
    - File upload safety (reject deceptive double extensions like `.jpg.exe`, validate magic bytes, enforce size/storage isolation).
    - Payment webhook cryptographic signature verification and idempotency key enforcement.
+   - Universal AI Security (`docs/ai-security.md` & `python scripts/ai_security_check.py`): OWASP LLM/Agentic checks, `safetensors` (`weights_only=True`) instead of `pickle`, RAG tenant/ACL isolation, prompt-injection & tool-scope boundaries, and AI automation replay/HMAC guards.
 4. **MUST** flag conflicts, incomplete acceptance criteria or high-risk side effects.
 5. **MUST** produce findings, evidence links, blocking status and next approved step.
 ## Restrictions
