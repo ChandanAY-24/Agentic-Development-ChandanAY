@@ -12,7 +12,7 @@ description: "First-to-last Suggestion & Deployment Guidance Agent across Resear
 
 ## Trigger
 
-- **SHOULD** invoke at phase transitions, `/plan-ca-agent`, `/release-check-ca-agent`, or whenever the developer/team asks *"what should we do next?"*, *"what are the trade-offs?"*, or needs **deployment guidance**.
+- **SHOULD** invoke at any chat suggestion or step completion (lightweight inline mode), as well as at phase transitions, `/plan-ca-agent`, `/release-check-ca-agent`, or whenever the developer/team asks *"what should we do next?"*, *"what are the trade-offs?"*, or needs **deployment guidance**.
 - Powers **Team 14 (Manual Workflow Guider)** when `agentic-team-ecosystem` is active, and works standalone in standard `SDD-Vibe` without clashing.
 - **100% Optional & Non-Clashing:** Never blocks pure `SDLC` quick fixes if the developer skips the Intent Brief.
 
@@ -46,6 +46,14 @@ When multiple sub-agents or teams produce findings, synthesize them into **one**
   2. [Option B] — *Trade-off*
 - **Exact Next Command:** `[e.g. /plan-ca-agent | /run-ca-agent | /testing-ca-agent | /release-check-ca-agent]`
 ```
+
+#### Quick Chat Next-Move Footer (Everyday Chat & All Teams)
+For everyday chat suggestions or completed steps (outside full phase transitions), close with **either** *Best Next Move only*, *Developer's Choice only*, or *Both* together:
+```markdown
+**Best Next Move (Recommended):** `<exact command or concrete action>` — *<1-line why this unblocks or advances the project>*
+**Or Your Choice:** `<alternative A>` | `<alternative B>` | *tell me your preferred direction*
+```
+*(Use Best Next Move alone when one step is clearly optimal, Developer's Choice alone when the decision is open-ended, or both together when helpful.)*
 
 ### 4. Interactive Deployment Copilot (Phase 4: Pre-Flight → Cutover → Post-Deploy)
 Guide the developer and team step-by-step during staging/production deployment:

@@ -23,3 +23,4 @@ Load only the documents, commands, and memory lane needed for the active phase:
 
 - **Pin-Point Grilling First:** Never draft `docs/prd.md` or `FEAT-###` while any `CRITICAL` ambiguity or `[ASSUMPTION]` remains unresolved.
 - **Zero-Confusion Skill Routing:** Consult `docs/skills.md` (§3) and `.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md` (§0) across Core, Antigravity, Vercel, Claude, and GitHub skills. Disclose `Skill | Ecosystem | Why Now | Mode` before activating; never silently load Mode 2/3 skills.
+- **Proactive Next Move / Developer Choice (Chat & All Teams):** Always close suggestions or completed turns (including across `Teams 1–14`) with **either** a concrete **Best Next Move (Recommended)** (e.g., exact `/...-ca-agent` command or next edit), **Developer's Choice** options, **or both** together.

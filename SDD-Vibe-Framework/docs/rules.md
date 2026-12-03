@@ -78,6 +78,10 @@ Enforceable engineering and AI-agent process baseline.
 - **MUST** — For website and web application development, do not attempt to build all features at once.
 - **MUST** — Follow strict staged progression: first build the frontend (UI components, layouts, responsive design, mock/client state, interactive controls); verify design, functionalities, and features completely during a live demo run (`/run-ca-agent`); only after demo approval proceed to backend endpoints, persistent databases, security hardening, and maintenance.
 
+### 15. Proactive next-move suggestions
+
+- **SHOULD** — Whenever offering suggestions or concluding a task in chat (including across `Teams 1–14`), proactively provide **either** the **Best Next Move** for the project (concrete action/command and rationale), **Developer's Choice** alternatives, **or both** together so the developer retains full decision control.
+
 ## Evidence and change control
 
 - **MUST** record owner, revision/date, relevant approval reference, and traceable evidence in the applicable project instantiation.

@@ -124,7 +124,7 @@ flowchart TB
             Setup(["`**⚙️ Setup**
 Copy SDD-Vibe-Framework/`"]):::step
             CmdCheck["`**🔍 Verify Commands**
-Check 17 /-ca-agent Contracts`"]:::gate
+Check 18 /-ca-agent Contracts`"]:::gate
             Prompt1["`**💡 Prompt 1: Architecture**
 Plan Mode • HLD/LLD • Tokens`"]:::step
             HumanP1{"Design Approved?"}:::gate
@@ -346,13 +346,21 @@ Click **Use this template → Create a new repository** on GitHub *(enabled via 
 After renaming `SDD-Vibe-Framework/` to your project folder:
 1. **In AI Chat (Zero-Friction):** Type **`activate ca agents`** (or `/activate-ca-agent`) — runs `python scripts/init_project.py --ides all`, verifies `logs/`, `check_docs.py`, and `manifest.py --check`. *(Avoids bare `activate`, `start`, or `run` which conflict with Python `venv`, PowerShell `Start-Process`, and IDE built-ins.)*
 2. **In Terminal (Wrapper or `.py`):** Run `.\activate-ca-agents.bat` (Windows), `./activate-ca-agents` (macOS/Linux), or `python scripts/init_project.py --ides all`.
-3. **Chat Dropdown:** Focus your AI assistant chat box and type `/`. Verify all `17` `*-ca-agent` commands appear with descriptions.
+3. **Chat Dropdown:** Focus your AI assistant chat box and type `/`. Verify all `18` canonical `*-ca-agent` commands (plus `14` direct `/team-1-ca-agent` .. `/team-14-ca-agent` commands = `32` total) appear with descriptions.
+
+### Lean Quick-Start Profile (Solo / MVP Fast-Track — 4 Core Commands)
+Building a solo MVP or rapid prototype? You do **not** need all 32 commands on day one. Run the entire 1-in-2 loop with just **4 core commands**:
+1. **`/activate-ca-agent`** (or `activate ca agents`) — Sync IDE adapters and verify `logs/`.
+2. **`/plan-ca-agent`** — Formulate system design + create 1 `PROTOTYPE` spec in `docs/features/`.
+3. **`/run-ca-agent`** — Build and visually verify the Stage A frontend-first sensory demo (`:3000`).
+4. **`/tdd-ca-agent`** → **`/verify-ca-agent`** — Lock the spec (`APPROVED`), run Red-Green-Refactor for backend/auth, and verify all `AC-*` gates.
+*(Scale up to `/dashboard-ca-agent`, `/security-audit-ca-agent`, or `/team-ecosystem-ca-agent` only when your project grows.)*
 
 ---
 
-## 🛡️ The 17 Collision-Free Custom Slash Commands (`.agents/commands/`)
+## 🛡️ The 18 Canonical Collision-Free Custom Slash Commands (+ 14 Team Commands)
 
-All custom commands carry the `-ca-agent` namespace to guarantee zero collisions with IDE-reserved tokens:
+All custom commands carry the `-ca-agent` namespace to guarantee zero collisions with IDE-reserved tokens (`32` total in `.agents/commands/`: `18` canonical workflow commands + `14` direct `/team-1-ca-agent` .. `/team-14-ca-agent` commands):
 
 | Category | Slash Commands Available | Operational Scope |
 | :--- | :--- | :--- |
@@ -360,8 +368,8 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 | **Planning & Specs** | `/plan-ca-agent` · `/task-ca-agent` · `/spec-check-ca-agent` · `/change-request-ca-agent` | Discovery research, post-planning `docs/*.md` handoff, task harness initialization, spec validation, change impact assessment |
 | **Execution & TDD** | `/testing-ca-agent` · `/tdd-ca-agent` · `/implement-ca-agent` · `/run-ca-agent` | Failing test execution, Red-Green-Refactor, bounded implementation, Phase 2 sensory demo & dev server startup |
 | **Quality & Security** | `/review-ca-agent` · `/verify-ca-agent` · `/security-audit-ca-agent` · `/release-check-ca-agent` | Git diff review, criteria verification scorecard, SAST security scan, production release gate |
-| **Diagnostics & Handoff** | `/errorlogs-ca-agent` · `/gitlogs-ca-agent` · `/handoff-ca-agent` | Stack trace root-cause triage, git commit audit trails, engineering handoff dossiers |
-| **Agentic Team Ecosystem** | `/team-ecosystem-ca-agent` | **First-choice** 14-team orchestrator (`agentic-team-ecosystem`) across SaaS, E-commerce, Brand, Software, App, ML/DL/DS, CV & OS builds |
+| **Diagnostics, Telemetry & Handoff** | `/errorlogs-ca-agent` · `/gitlogs-ca-agent` · `/dashboard-ca-agent` · `/handoff-ca-agent` | Stack trace root-cause triage, git commit audit trails, live Mission Control dashboard (`:4200`), engineering handoff dossiers |
+| **Agentic Team Ecosystem** | `/team-ecosystem-ca-agent` · `/team-1-ca-agent` .. `/team-14-ca-agent` | **First-choice** 14-team orchestrator (`agentic-team-ecosystem`) plus 1:1 direct team triggers across SaaS, E-commerce, Brand, Software, App, ML/DL/DS, CV & OS builds |
 
 ---
 
@@ -376,7 +384,7 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 - **[SDD-Vibe-Production-Guide-Universal.md](SDD-Vibe-Framework/guides/SDD-Vibe-Production-Guide-Universal.md)** — Universal 1-in-2 production guide with variable mapping for any SaaS, web app, or enterprise platform.
 - **[SDD-Vibe-ADLC-vs-SDLC-and-FDE-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-ADLC-vs-SDLC-and-FDE-Guide.md)** — Dual-Track guide for **ADLC vs. SDLC vs. Hybrid** (Agent Behavioral Specs, Golden/Trajectory/Rubric Evals, AgentOps) and **Forward Deployed Engineering (FDE)** (Field-to-Core customer immersion, hardening & handoff).
 - **[SDD-Vibe-Suggestion-Agent-and-Deployment-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Suggestion-Agent-and-Deployment-Guide.md)** — First-to-Last **Suggestion & Deployment Guidance Agent** guide across Research, Pain-Point Solving, Design, Planning, Build, Testing/Evals, and Live Deployment for Solo & Teams.
-- **[SDD-Vibe-Custom-Slash-Command-Universal.md](SDD-Vibe-Framework/guides/SDD-Vibe-Custom-Slash-Command-Universal.md)** — Tabular operational reference for all 17 commands across the 4-phase hybrid pipeline.
+- **[SDD-Vibe-Custom-Slash-Command-Universal.md](SDD-Vibe-Framework/guides/SDD-Vibe-Custom-Slash-Command-Universal.md)** — Tabular operational reference for all 32 commands (18 canonical + 14 team) across the 4-phase hybrid pipeline.
 
 ### 2. Concrete Reference Implementations (Hospital & School Management System Guides)
 - **[SDD-Vibe-Custom-Slash-Command-SMS.md](SDD-Vibe-Framework/guides/SDD-Vibe-Custom-Slash-Command-SMS.md)** — Complete, layman-friendly, step-by-step granular SDLC guide for building a **Role-Based Hospital Management System (CityCare HMS)** with `/-ca-agent` slash commands, GitHub/official skills & plugins, and `"In Case of Scenario..."` walkthroughs.

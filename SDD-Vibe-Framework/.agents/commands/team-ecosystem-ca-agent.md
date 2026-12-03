@@ -25,6 +25,7 @@ argument-hint: "[project-type or step number, e.g. saas | ecommerce | cv | os | 
 2. **MUST** proceed strictly **step-by-step (Steps 0–9)** using **Just-In-Time (JIT) Opt-In Activation**: before activating any team, either wait for the Developer's explicit request or emit a **Team Activation Notice** (`01-hierarchy-and-auto-triggers.md`) and wait for Developer confirmation.
 3. **MUST** notify and ask to trigger **Team 1** Kanban & Google Sheet CSV export (`Project-Manager-Dashboard` `/api/kanban-export`) immediately after **Step 3 (Frontend / Interface Sensory Demo)** is approved.
 4. **MUST** obey SDD-Vibe spec-lock, Red-Green-Refactor TDD, `logs/*.log` hygiene, and security-first vetting before installing any external skill/MCP/plugin.
+5. **SHOULD** ensure every active Team (`Teams 1–14`) closes its output or suggestion with **either** the **Best Next Move (Recommended)**, **Developer's Choice** options, **or both** together.
 
 ## Ecosystem Team Mapping (Optional JIT)
 - **Step & Team:** `Steps 0–9` → **Main Agent + Team 14** (`/team-14-ca-agent`) | **Direct Team Commands:** `/team-1-ca-agent` .. `/team-14-ca-agent`

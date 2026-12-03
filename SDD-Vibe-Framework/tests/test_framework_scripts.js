@@ -197,4 +197,15 @@ const PYTHON = resolvePython();
   assert.match(res.stderr, /\[skill-trigger\] Advisory.*api-contract-review/);
 }
 
+// 11. .agents/commands maintains 18 canonical + 14 team commands (32 total)
+{
+  const cmdDir = path.join(ROOT, '.agents', 'commands');
+  const cmdFiles = fs.readdirSync(cmdDir).filter((f) => f.endsWith('-ca-agent.md'));
+  const teamCmds = cmdFiles.filter((f) => /^team-\d+-ca-agent\.md$/.test(f));
+  const canonicalCmds = cmdFiles.filter((f) => !/^team-\d+-ca-agent\.md$/.test(f));
+  assert.equal(canonicalCmds.length, 18, `Expected 18 canonical commands, got ${canonicalCmds.length}`);
+  assert.equal(teamCmds.length, 14, `Expected 14 team commands, got ${teamCmds.length}`);
+  assert.equal(cmdFiles.length, 32, `Expected 32 total *-ca-agent.md commands, got ${cmdFiles.length}`);
+}
+
 console.log('test_framework_scripts: all assertions passed');

@@ -12,7 +12,7 @@
     },
     {
       "path": ".agents/commands/README.md",
-      "sha256": "04fc9667709439f6af4f25598bff91a36763bb9529d8931062e3fe1b58ee2b39"
+      "sha256": "04c748e89b993d5802a7a1a7bb58590e4da3c00494a2697cf88319d1e42d4eee"
     },
     {
       "path": ".agents/commands/activate-ca-agent.md",
@@ -132,7 +132,7 @@
     },
     {
       "path": ".agents/commands/team-ecosystem-ca-agent.md",
-      "sha256": "df7b7f1e2ff8b08a03a85ba59bf6daf722389122e8c832734ae4a142b68181d0"
+      "sha256": "4152659c7386a9c6e90c84b2eb4ad7fa77805d4c3c49769d7669689bfc12d492"
     },
     {
       "path": ".agents/commands/testing-ca-agent.md",
@@ -160,7 +160,7 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/SKILL.md",
-      "sha256": "0981ccba3b8232faaa2a11b20667b1609ffd47901e238a9bb46d7c08e4b7db6f"
+      "sha256": "cf529c7fe54248d25d9514c10ff91af140ee06226b76c9bbe8a6a5d966268c09"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/01-hierarchy-and-auto-triggers.md",
@@ -268,11 +268,11 @@
     },
     {
       "path": ".agents/skills/workflow-deployment-guider/SKILL.md",
-      "sha256": "9674ed773ce145e02cd79b5bbab4caf4e089469310c8e546d14d66b3a208800f"
+      "sha256": "14bd25a1624db9820343fa6016a2e40948622a817696cadc067fad2dd052cd82"
     },
     {
       "path": ".agents/templates/AGENT-COMPLETION-REPORT.md",
-      "sha256": "72fa09beef5edce2514eee2c14fee18e06a82675ebb354c8274f6d781c9d18bb"
+      "sha256": "04ec0f49c17522b2ee92512f78e75c3e491c26f89a1ff245907c93f2bcfe3cf1"
     },
     {
       "path": ".agents/templates/AGENT-SPEC-TEMPLATE.md",
@@ -424,7 +424,7 @@
     },
     {
       "path": ".agents/workflows/team-ecosystem-ca-agent.md",
-      "sha256": "df7b7f1e2ff8b08a03a85ba59bf6daf722389122e8c832734ae4a142b68181d0"
+      "sha256": "4152659c7386a9c6e90c84b2eb4ad7fa77805d4c3c49769d7669689bfc12d492"
     },
     {
       "path": ".agents/workflows/testing-ca-agent.md",
@@ -512,15 +512,15 @@
     },
     {
       "path": "AGENTS.md",
-      "sha256": "3757e3a76cc3799415ed2849febdb354806c3138d1cdfd5ddba9dc83f8128723"
+      "sha256": "7956a5a30a76940ab0ca26ddbcdba8bd3f472d65cd3291805b91f070bb13c9b8"
     },
     {
       "path": "CLAUDE.md",
-      "sha256": "86cfd5db5210c3d81f6bff8d402020525b693ab3a732cc8772da783285045ec6"
+      "sha256": "caf66125559866ce2192cfe43f0517dd705330ceb32b0bfbf13150203ab11224"
     },
     {
       "path": "GEMINI.md",
-      "sha256": "5f4003df060c10068ed86a4cbcf681e57f1c1ecbce3572577e5e56fab8b97fff"
+      "sha256": "66a1a0e27d29e1822903d00e6f54897a2968292ebfb38c5179aad6fa7741621d"
     },
     {
       "path": "LICENSE-DECISION.md",
@@ -828,7 +828,7 @@
     },
     {
       "path": "docs/rules.md",
-      "sha256": "ef873a50cd103072a02295a6c2795410f5bf5aeaa1abd0bcfea75b186b27db50"
+      "sha256": "81015f207ce1eea52daa5b8ab83b14b48f710e2da596709aa01e0a9c49565928"
     },
     {
       "path": "docs/runbook.md",
@@ -896,7 +896,7 @@
     },
     {
       "path": "guides/SDD-Vibe-Suggestion-Agent-and-Deployment-Guide.md",
-      "sha256": "8b8e688a5180628ef1830e693486e14c56d7969eab8a52d3bc6430c794b9dcfc"
+      "sha256": "149e78ef981a50102e40285a3a8079aa70d3224383b5353dfb2a1e9ada591d16"
     },
     {
       "path": "guides/SDD-Vibe-Team-Based-Guide.md",
@@ -1248,7 +1248,7 @@
     },
     {
       "path": "scripts/build_plugin.py",
-      "sha256": "c5d42eea4c27a9fa133facadab50058e61376d141f20f99421abe4a253314f45"
+      "sha256": "8bd2a7be5c6b9623c05629793ec69c029fcd38af5d26b00c5c302455c3a4f915"
     },
     {
       "path": "scripts/check_aeo.py",
@@ -1324,7 +1324,7 @@
     },
     {
       "path": "tests/test_framework_scripts.js",
-      "sha256": "2906ccd26aa19dee1a42d17e1c5b9255091d220d7d37ee73949a1533577836e3"
+      "sha256": "064e7df02822a540539b97d1dfcd5ddaf7f156840e7b33766a0f1ef0ec23ed63"
     }
   ]
 }

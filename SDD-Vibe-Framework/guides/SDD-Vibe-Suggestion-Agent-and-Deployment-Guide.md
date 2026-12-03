@@ -17,6 +17,7 @@ Most AI coding assistants fail developers in three ways:
 |---|---|
 | **Intent-Mirroring** | Before writing specs or code, mirror back *What I Want Built*, *How It Should Feel*, *Core Pain Points (`PAIN-##`)*, *Non-Negotiables*, and *Non-Goals*. |
 | **Single-Voice Synthesis** | In Team mode (or 14-team ecosystem), only **one** Guider synthesizes all team inputs into a single **Ranked Suggestion Card** (Max 3 options, 1 recommended default, 1 exact command). |
+| **Chat Next-Move & Developer Choice** | Across everyday chat turns and **all 14 Teams**, close suggestions or completed steps with **either** a concrete **Best Next Move (Recommended)**, **Developer's Choice** options, **or both** together. |
 | **Pain-Point First** | Every suggestion explicitly names the bottleneck or failure mode it solves—never generic "best practice" fluff. |
 | **Intent-Drift Guard** | At every phase gate (Demo, Spec Lock, Pre-Deploy), compare what was built against `DEVELOPER-INTENT-BRIEF.md`. |
 | **Zero-Clash Flexibility** | 100% optional. Works across `SDLC`, `ADLC`, `HYBRID`, and `FDE` without adding overhead to quick tasks. |

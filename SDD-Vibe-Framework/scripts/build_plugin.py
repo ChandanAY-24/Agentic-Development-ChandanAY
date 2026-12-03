@@ -78,6 +78,7 @@ def build_rules_agents_md() -> str:
 4. **Dedicated Logging:** Write runtime, test, and error logs inside `logs/*.log` (with PII/secrets redacted), never in the repository root.
 5. **Brain-Agnostic & Auto-Effort:** Support any closed-weight or open-weight NLP/LLM/VLM/VVLM model meeting capability floors (`>= 14B` Lean, `>= 32B` Standard, `>= 70B` Full, `>= 32K` context). Auto-adjust effort (`low` for intake/dashboard/gitlogs, `medium` for UI/feature coding, `high` for planning/TDD/security/verification).
 6. **Transparency Contract:** Tag verified claims `[VERIFIED: <source>]` vs `[ASSUMPTION — NEEDS CONFIRMATION]`. Never silently load external third-party skills without developer confirmation.
+7. **Proactive Next-Move & Developer Choice (Chat & All Teams):** Whenever giving suggestions or finishing a step in chat (including across `Teams 1–14`), proactively provide **either** the **Best Next Move (Recommended)** for the project (concrete command or action + why), **Developer's Choice** alternatives, **or both** together so the developer can accept or choose their own path.
 """
 
 

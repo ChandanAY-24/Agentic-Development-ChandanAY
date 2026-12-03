@@ -34,5 +34,6 @@ Canonical `.agents/` contracts (`.agents/commands/`, `.agents/skills/`) serve as
 - **MUST** complete **Pre-Start Pin-Point Grilling & Domain Research** (`requirements-analysis` / `/plan-ca-agent`) until `0` `CRITICAL` ambiguities remain before generating PRDs, architecture, or feature specs.
 - **MUST** follow the **Zero-Confusion Universal Skill Activation Policy** (`docs/skills.md` + `07-curated-external-skills-registry.md`): never silently load external skills; disclose `Skill | Ecosystem | Why Now | Mode` and wait for developer `"yes"` on Mode 2/3 skills.
 - **MUST** surface blockers, failed checks, and architectural trade-offs immediately (no silent workarounds) and log decisions in `docs/decision-log.md`.
+- **SHOULD** end every suggestion or completed step in chat (including across all `Teams 1–14`) with **either** a concise **Best Next Move** (1 concrete recommended action, command, or prompt tailored to the project's current state), **Developer's Choice** (2–3 clear options when multiple paths are equally valid), **or both** together, so the developer can accept the optimal next step or steer in their own direction.
 
 **Rule:** IDE switching must never silently change project specifications, engineering guidelines, testing policies, security controls, or repository structure.

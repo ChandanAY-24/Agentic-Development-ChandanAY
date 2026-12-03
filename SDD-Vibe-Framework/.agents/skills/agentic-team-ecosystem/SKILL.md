@@ -31,6 +31,7 @@ description: "Optional default-installed 14-team Agentic AI Development Ecosyste
 - **Next Recommended Team(s):** Team N ([Role]) — *[Reason why it is needed now]*
 - **Dormant Teams (Not Triggered):** [Remaining teams kept inactive]
 - **Action Needed:** Reply **"yes / activate Team N"** to proceed, **"skip"** to bypass, or name a specific team you want to trigger instead.
+- **Best Next Move / Developer's Choice:** Always include **either** the **Best Next Move (Recommended)**, **Developer's Choice** options, **or both** together.
 ```
 
 ### Supported Domain Tracks (Auto-Detected)
@@ -57,7 +58,7 @@ description: "Optional default-installed 14-team Agentic AI Development Ecosyste
 
 ## Step-by-Step Gated Pipeline (Mandatory)
 
-Never skip steps. Each step ends with a **Developer Report & Gate Check**:
+Never skip steps. Each step ends with a **Developer Report & Gate Check** (and **every active Team 1–14** closes its output or suggestion with **either** the **Best Next Move (Recommended)**, **Developer's Choice** options, **or both** together, synthesized into one voice by Team 14 when multiple teams report):
 
 - **Step 0 — Intake & Domain Classification:** Main Agent + Team 14 classify domain track and select active teams.
 - **Step 1 — Discovery, Grilling & Business Viability:** Team 2 (Research) + Team 12 (Business) + Team 13 (Marketing, if Brand/Product).
