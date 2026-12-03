@@ -1,7 +1,7 @@
 {
   "name": "sdd-vibe-framework",
-  "version": "2.1.0",
-  "description": "Unified 1-in-2 Single Workflow Framework: Vibe-Coding + Spec-Driven Development (SDD) & TDD",
+  "version": "2.2.0",
+  "description": "SDD-Vibe 1-in-2 Single Workflow Framework: Vibe-Coding + Spec-Driven Development (SDD), TDD, Dual-Budget Token Telemetry & Grounded Project Chat",
   "private": true,
   "scripts": {
     "test": "node scripts/run-tests.js",

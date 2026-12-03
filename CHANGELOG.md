@@ -5,6 +5,17 @@ All notable changes to **SDD-Vibe** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.2.0] - 2026-12-03
+
+### Added
+- **Advanced & Grounded Project Chat (`project-dashboard`):**
+  - **Live Context Graph & Universal Project History (`contextGraph.ts`, `projectHistory.ts`):** Answers natural-language and `/history` / `/search` / `/changelog` / `/decisions` queries across *any* registered local repository (`repoPath`), including git commit/pickaxe/contributor history and DB updates/meetings.
+  - **Citation & Hyperlink Guard (`citationGuard.ts`):** Verifies `[VERIFIED: path#Lline]` and commit hashes against the workspace, blocks unsafe `javascript:` / `data:` links, and resolves clickable hyperlinks (in-app File Preview Modal, remote commit URLs, and dashboard routes).
+  - **Hybrid Chat Orchestrator & Intent Gate (`chatOrchestrator.ts`):** Routes `@architect`, `@tdd`, `@security`, `@reviewer`, `@debugger`, and `@team-1..14`; presents interactive **Intent & Ambiguity Gate** cards before queueing to `docs/dashboard-inbox.md`; and supports **Deterministic Local**, **`AGENT_CLI_CMD`**, and env-backed **LLM API** modes.
+  - **Hide / Show & Expandable Studio Chat UI (`ProjectChatPanel.tsx`, `ChatMessageCard.tsx`, `AppShell.tsx`, `SettingsPage.tsx`):** Persisted Hide/Show toggle with a topbar **Show Chat** pill, expandable Studio Chat Drawer, Universal Project scope selector, `/` & `@` autocomplete, and Project Chat Engine settings.
+- **External Skills Registry (`07-curated-external-skills-registry.md` & `SDD-Vibe-External-Skills-Guide.md`):** Added Tier 1 [`google-labs-code/stitch-skills`](https://github.com/google-labs-code/stitch-skills) reference for Stitch MCP UI skills.
+- **IDE/CLI Protocol Sync:** Added `CHAT_THREAD_ID`, `INTENT_GATE_CONFIRMED`, and `VERIFIED_CITATIONS` to `DEVELOPER-INTENT-BRIEF.md` and `AGENT-TASK-CONTRACT.md`, and surfaced `pending_inbox_count` in `scripts/hooks/session_start.py`.
+
 ## [2.1.0] - 2026-11-29
 
 ### Added

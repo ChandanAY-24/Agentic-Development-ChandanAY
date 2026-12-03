@@ -7,13 +7,13 @@
 <div align="center">
 
 [![Framework](https://img.shields.io/badge/Framework-1--in--2_Single_Workflow-blue?style=for-the-badge&logo=shield)](.)
-[![Release](https://img.shields.io/badge/Version-2.1.0-indigo?style=for-the-badge)](../CHANGELOG.md)
+[![Release](https://img.shields.io/badge/Version-2.2.0-indigo?style=for-the-badge)](../CHANGELOG.md)
 [![Methodology](https://img.shields.io/badge/Methodology-Vibe_UI_+_SDD_TDD-indigo?style=for-the-badge)](.)
 [![Governance](https://img.shields.io/badge/Governance-Zero_Speculative_Backend-red?style=for-the-badge)](.)
 [![In-IDE Dashboard](https://img.shields.io/badge/Dashboard-Port_4200-teal?style=for-the-badge)](.)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](../LICENSE.md)
 
-**Framework Lead:** Chandan Adhikary · **Release:** `v2.1.0` (Production-Grade Universal)  
+**Framework Lead:** Chandan Adhikary · **Release:** `v2.2.0` (Production-Grade Universal)  
 **Target Domains:** SaaS MVPs · Enterprise Core · FinTech · HealthTech · Modern Web Apps · Regulated Systems  
 **Supported AI Brains (Any Brain — Closed & Open-Weight NLP / LLM / VLM / VVLM):** Gemini `2.5+` · Claude `3.5/3.7+` · OpenAI `GPT-4o/o3-mini/4.1+` · DeepSeek `V3/R1+` · Qwen `2.5-Coder-32B/Qwen3+` · Kimi `k1.5/K2+` · Mistral `Small 3/Codestral 25.01/Large 2+` · Llama `3.3 70B/4+` · Gemma `3 12B/27B+` ([Full Matrix & Parameter Floors](docs/model-compatibility.md))
 
