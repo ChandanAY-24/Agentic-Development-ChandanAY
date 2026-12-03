@@ -75,11 +75,24 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
   const [tokCached, setTokCached] = useState(6000);
 
   // Project form
+  const DOMAIN_PRESETS: Record<string, { label: string; stack: string }> = {
+    saas: { label: 'SaaS & Web Apps', stack: 'TypeScript, React, Node.js, PostgreSQL' },
+    ecommerce: { label: 'E-commerce & Brand', stack: 'Next.js, Stripe, PostgreSQL, SEO/GEO' },
+    app: { label: 'Software & App (Mobile/Desktop)', stack: 'Flutter / Electron, TypeScript, SQLite' },
+    agents: { label: 'Agents Creations', stack: 'Python, LangGraph, MCP, ADLC Evals' },
+    llm: { label: 'LLMs Model Making, Fine-Tuning & Feature Mapping', stack: 'Python, PyTorch, PEFT/LoRA, Feast, vLLM' },
+    aiml: { label: 'AI / ML Development', stack: 'Python, scikit-learn, PyTorch, MLflow, Feast' },
+    genai: { label: 'Generative AI Development', stack: 'Python, RAG, Vector DB, Structured Outputs, Evals' },
+    automation: { label: 'AI Automations', stack: 'Python, Webhooks, Cron/Queue, MCP, HITL Gates' },
+    cv: { label: 'Computer Vision (CV)', stack: 'Python, PyTorch, OpenCV, ONNX/TensorRT' },
+    os: { label: 'Operating System (OS) & Systems', stack: 'Rust / C, QEMU, HAL, Memory Safety' },
+  };
+  const [projDomain, setProjDomain] = useState('saas');
   const [projName, setProjName] = useState('');
   const [projClient, setProjClient] = useState('');
   const [projRepo, setProjRepo] = useState('D:/CONTRIBUTION/');
   const [projBranch, setProjBranch] = useState('main');
-  const [projStack, setProjStack] = useState('TypeScript, React, Node.js');
+  const [projStack, setProjStack] = useState(DOMAIN_PRESETS.saas.stack);
 
   useEffect(() => {
     if (defaultProjectId) {
@@ -166,7 +179,7 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
       await createProject({
         name: projName.trim(),
         client: projClient.trim() || 'Internal Studio',
-        description: 'Developer tracked project',
+        description: `[${DOMAIN_PRESETS[projDomain]?.label ?? 'Universal'}] Developer tracked project`,
         repoPath: projRepo.trim(),
         branch: projBranch.trim() || 'main',
         techStack: projStack.split(',').map((s) => s.trim()).filter(Boolean),
@@ -458,6 +471,22 @@ export const QuickActionModal: React.FC<QuickActionModalProps> = ({
                   className="px-3.5 py-2.5 rounded-xl glass-panel-subtle text-sm outline-none"
                 />
               </div>
+              <select
+                aria-label="Universal Project Domain Track"
+                value={projDomain}
+                onChange={(e) => {
+                  const next = e.target.value;
+                  setProjDomain(next);
+                  if (DOMAIN_PRESETS[next]) setProjStack(DOMAIN_PRESETS[next].stack);
+                }}
+                className="w-full px-3.5 py-2.5 rounded-xl glass-panel-subtle text-xs outline-none"
+              >
+                {Object.entries(DOMAIN_PRESETS).map(([key, cfg]) => (
+                  <option key={key} value={key}>
+                    {cfg.label} ({key})
+                  </option>
+                ))}
+              </select>
               <input
                 value={projRepo}
                 onChange={(e) => setProjRepo(e.target.value)}

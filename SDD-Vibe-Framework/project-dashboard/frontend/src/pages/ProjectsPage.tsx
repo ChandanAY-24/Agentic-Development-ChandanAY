@@ -58,6 +58,7 @@ export const ProjectsPage: React.FC = () => {
   const [checkResult, setCheckResult] = useState<WorkspaceCheckResult | null>(null);
   const [checking, setChecking] = useState(false);
   const [cmdFilter, setCmdFilter] = useState<'all' | 'workflow' | 'team'>('all');
+  const [selectedDomain, setSelectedDomain] = useState<string>('saas');
   const [selectedCmd, setSelectedCmd] = useState<string | null>(null);
   const [resolvedSkills, setResolvedSkills] = useState<SkillResolutionResult | null>(null);
   const [resolvingSkills, setResolvingSkills] = useState(false);
@@ -601,7 +602,26 @@ export const ProjectsPage: React.FC = () => {
                   Click any command to copy it and inspect its active gate skills, 1:1 team, and Rank #1 Git reference
                 </div>
               </div>
-              <div className="inline-flex items-center gap-1 p-1 rounded-full glass-panel-subtle text-[11px]">
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  aria-label="Universal Domain Track"
+                  value={selectedDomain}
+                  onChange={(e) => setSelectedDomain(e.target.value)}
+                  className="px-2.5 py-1 rounded-full glass-panel-subtle text-[11px] font-medium outline-none"
+                >
+                  <option value="saas">SaaS / Web</option>
+                  <option value="ecommerce">E-commerce / Brand</option>
+                  <option value="app">Software / App</option>
+                  <option value="agents">Agents Creations</option>
+                  <option value="llm">LLMs / Fine-Tuning / Features</option>
+                  <option value="aiml">AI / ML Development</option>
+                  <option value="genai">Generative AI</option>
+                  <option value="automation">AI Automations</option>
+                  <option value="ml">ML / DL / DS</option>
+                  <option value="cv">Computer Vision</option>
+                  <option value="os">OS / Systems</option>
+                </select>
+                <div className="inline-flex items-center gap-1 p-1 rounded-full glass-panel-subtle text-[11px]">
                 {(['all', 'workflow', 'team'] as const).map((f) => (
                   <button
                     key={f}
@@ -614,6 +634,7 @@ export const ProjectsPage: React.FC = () => {
                     {f}
                   </button>
                 ))}
+                </div>
               </div>
             </div>
 
@@ -632,7 +653,7 @@ export const ProjectsPage: React.FC = () => {
                       setSelectedCmd(cmd.command);
                       setResolvingSkills(true);
                       try {
-                        const res = await api.resolveSkills({ command: cmd.command, track: 'SDLC' });
+                        const res = await api.resolveSkills({ command: cmd.command, domain: selectedDomain });
                         setResolvedSkills(res);
                       } catch {
                         setResolvedSkills(null);

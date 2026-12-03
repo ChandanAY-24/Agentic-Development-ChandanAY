@@ -149,7 +149,7 @@
       "phases": ["phase-1-plan", "phase-3-spec-lock-tdd", "phase-4-audit-ship"],
       "commands": ["/plan-ca-agent", "/testing-ca-agent", "/verify-ca-agent"],
       "tracks": ["ADLC", "HYBRID"],
-      "file_globs": ["docs/adlc.md", ".agents/templates/AGENT-SPEC-TEMPLATE.md"],
+      "file_globs": ["docs/adlc.md", "docs/llm-fine-tuning.md", ".agents/templates/AGENT-SPEC-TEMPLATE.md"],
       "why_now": "Run golden dataset, trajectory/tool-call, LLM-as-judge, and red-team eval gates for ADLC."
     },
     "ml-evaluation": {
@@ -158,7 +158,7 @@
       "phases": ["phase-3-spec-lock-tdd", "phase-4-audit-ship"],
       "commands": ["/testing-ca-agent", "/verify-ca-agent"],
       "tracks": ["ADLC", "HYBRID"],
-      "file_globs": ["*eval*", "*benchmark*"],
+      "file_globs": ["*eval*", "*benchmark*", "docs/llm-fine-tuning.md", "docs/feature-engineering.md"],
       "why_now": "Evaluate ML/LLM/CV accuracy, drift, hallucination thresholds, and dataset lineage."
     },
     "documentation-sync": {

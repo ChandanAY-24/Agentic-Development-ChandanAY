@@ -22,6 +22,24 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY_PATH = ROOT / ".agents" / "skills" / "skill-triggers.json"
 
+DOMAIN_TRACK_MAP: dict[str, dict[str, Any]] = {
+    "saas": {"canonical": "SaaS & Web Apps", "recommended_track": "SDLC", "teams": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]},
+    "ecommerce": {"canonical": "E-commerce & Brand/Product/Service", "recommended_track": "SDLC", "teams": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]},
+    "brand": {"canonical": "E-commerce & Brand/Product/Service", "recommended_track": "SDLC", "teams": [1, 2, 3, 11, 12, 13, 14]},
+    "software": {"canonical": "Software & App Development", "recommended_track": "SDLC", "teams": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14]},
+    "app": {"canonical": "Software & App Development", "recommended_track": "SDLC", "teams": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14]},
+    "ml": {"canonical": "ML / Deep Learning / Data Science", "recommended_track": "HYBRID", "teams": [1, 2, 4, 5, 7, 8, 9, 10, 11, 12, 14]},
+    "agents": {"canonical": "Agents Creations", "recommended_track": "ADLC", "teams": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 14]},
+    "llm": {"canonical": "LLMs Model Making, Fine-Tuning, Features Engineering & Mapping", "recommended_track": "ADLC", "teams": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14], "docs": ["docs/llm-fine-tuning.md", "docs/feature-engineering.md"]},
+    "fine-tuning": {"canonical": "LLMs Model Making, Fine-Tuning, Features Engineering & Mapping", "recommended_track": "ADLC", "teams": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14], "docs": ["docs/llm-fine-tuning.md", "docs/feature-engineering.md"]},
+    "feature-engineering": {"canonical": "LLMs Model Making, Fine-Tuning, Features Engineering & Mapping", "recommended_track": "HYBRID", "teams": [1, 2, 4, 5, 7, 8, 9, 10, 11, 12, 14], "docs": ["docs/feature-engineering.md"]},
+    "aiml": {"canonical": "AI / ML Development", "recommended_track": "HYBRID", "teams": [1, 2, 4, 5, 7, 8, 9, 10, 11, 12, 14], "docs": ["docs/feature-engineering.md"]},
+    "genai": {"canonical": "Generative AI Development", "recommended_track": "HYBRID", "teams": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14], "docs": ["docs/llm-fine-tuning.md"]},
+    "automation": {"canonical": "AI Automations", "recommended_track": "ADLC", "teams": [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 14]},
+    "cv": {"canonical": "Computer Vision (CV)", "recommended_track": "HYBRID", "teams": [1, 2, 4, 5, 7, 8, 9, 10, 11, 14]},
+    "os": {"canonical": "Operating System (OS) & Systems", "recommended_track": "SDLC", "teams": [1, 2, 4, 5, 6, 7, 8, 11, 14]},
+}
+
 
 def load_registry(registry_path: Path = REGISTRY_PATH) -> dict[str, Any]:
     """Load the machine-readable skill trigger registry."""
@@ -68,7 +86,8 @@ def resolve_skills(
     phase: str | None = None,
     command: str | None = None,
     team: str | None = None,
-    track: str = "SDLC",
+    domain: str | None = None,
+    track: str | None = None,
     fde: bool = False,
     files: list[str] | None = None,
     registry: dict[str, Any] | None = None,
@@ -81,7 +100,14 @@ def resolve_skills(
 
     norm_cmd = _normalize_command(command)
     norm_team = _normalize_team(team)
-    norm_track = (track or "SDLC").upper()
+    norm_domain = domain.strip().lower() if domain else None
+    domain_context = {"domain_key": norm_domain, **DOMAIN_TRACK_MAP[norm_domain]} if norm_domain and norm_domain in DOMAIN_TRACK_MAP else None
+    if track:
+        norm_track = track.upper()
+    elif domain_context:
+        norm_track = domain_context["recommended_track"]
+    else:
+        norm_track = "SDLC"
     file_list = [f for f in (files or []) if f]
 
     # Resolve team_context & best_git_refs
@@ -157,10 +183,13 @@ def resolve_skills(
     dormant.sort(key=lambda item: item["name"])
 
     return {
+        "track": norm_track,
+        "domain_context": domain_context,
         "context": {
             "phase": phase,
             "command": norm_cmd,
             "team": norm_team,
+            "domain": norm_domain,
             "track": norm_track,
             "fde": fde,
             "files": [_normalize_rel_path(f) for f in file_list],
@@ -192,6 +221,12 @@ def resolve_for_file(file_path: str, track: str = "SDLC", fde: bool = False) -> 
 def format_disclosure(result: dict[str, Any]) -> str:
     """Format active skills, team context, and Rank #1 GitHub references."""
     lines: list[str] = []
+    dc = result.get("domain_context")
+    if dc:
+        lines.append(
+            f"Domain Track: {dc['canonical']} ({dc['domain_key']}) | "
+            f"Recommended Lifecycle: {dc['recommended_track']} | Eligible Teams: {dc['teams']}"
+        )
     tc = result.get("team_context")
     if tc:
         label = tc.get("team_name") or tc.get("command")
@@ -217,7 +252,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--phase", help="SDD-Vibe phase (e.g. phase-1-plan)")
     parser.add_argument("--command", help="Slash command (e.g. /tdd-ca-agent)")
     parser.add_argument("--team", help="Agentic ecosystem team (e.g. team-4 or 4)")
-    parser.add_argument("--track", default="SDLC", choices=["SDLC", "ADLC", "HYBRID"], help="Lifecycle track")
+    parser.add_argument("--domain", help="Domain track (e.g. saas, agents, llm, aiml, genai, automation, cv, os)")
+    parser.add_argument("--track", default=None, choices=["SDLC", "ADLC", "HYBRID"], help="Lifecycle track")
     parser.add_argument("--fde", action="store_true", help="Enable FDE overlay")
     parser.add_argument("--file", action="append", dest="files", default=[], help="Modified or inspected file path")
     parser.add_argument("--json", action="store_true", help="Output machine-readable JSON")
@@ -227,6 +263,7 @@ def main(argv: list[str] | None = None) -> int:
         phase=args.phase,
         command=args.command,
         team=args.team,
+        domain=args.domain,
         track=args.track,
         fde=args.fde,
         files=args.files,

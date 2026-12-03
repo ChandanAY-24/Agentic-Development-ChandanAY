@@ -377,7 +377,7 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
 
   app.get('/api/v1/workspace/skills', async (req, reply) => {
     const execFileAsync = promisify(execFile);
-    const q = (req.query ?? {}) as { command?: string; team?: string; track?: string; fde?: string };
+    const q = (req.query ?? {}) as { command?: string; team?: string; domain?: string; track?: string; fde?: string };
     const settings = await getSettings(db);
     const root = resolveWorkspaceRoot(settings.workspaceRoot);
     const resolverPath = path.join(root, 'scripts', 'resolve_skills.py');
@@ -387,6 +387,7 @@ export async function registerApiRoutes(app: FastifyInstance, db: DbAdapter): Pr
     const args = [resolverPath, '--json'];
     if (q.command?.trim()) args.push('--command', q.command.trim());
     if (q.team?.trim()) args.push('--team', q.team.trim());
+    if (q.domain?.trim()) args.push('--domain', q.domain.trim().toLowerCase());
     if (q.track?.trim()) args.push('--track', q.track.trim().toUpperCase());
     if (q.fde === '1' || q.fde === 'true') args.push('--fde');
 

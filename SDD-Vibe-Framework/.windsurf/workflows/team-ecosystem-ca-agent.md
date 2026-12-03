@@ -1,6 +1,6 @@
 ---
-description: "Orchestrate the 14-team Agentic AI Development Ecosystem step by step for SaaS, E-commerce, Brand, Software, App, ML/DL/Data Science, Computer Vision, and OS projects."
-argument-hint: "[project-type or step number, e.g. saas | ecommerce | cv | os | step-1]"
+description: "Orchestrate the 14-team Agentic AI Development Ecosystem step by step for SaaS, E-commerce, Brand, Software, App, Agents, LLM Fine-Tuning/Feature Engineering, AI/ML, GenAI, AI Automations, Computer Vision, and OS projects."
+argument-hint: "[project-type or step number, e.g. saas | ecommerce | agents | llm | aiml | genai | automation | cv | os | step-1]"
 ---
 
 # /team-ecosystem-ca-agent
@@ -17,7 +17,7 @@ argument-hint: "[project-type or step number, e.g. saas | ecommerce | cv | os | 
 ## Inputs
 
 - **MUST** read `AGENTS.md`, `.agents/skills/agentic-team-ecosystem/SKILL.md`, and the relevant `references/*.md` file for the active step only.
-- **MUST** classify the project domain (`SaaS`, `E-commerce`, `Brand`, `Software`, `App`, `ML/DL/Data Science`, `Computer Vision`, `OS`) before activating Group Main Agents.
+- **MUST** classify the project domain (`SaaS`, `E-commerce`, `Brand`, `Software`, `App`, `Agents`, `LLM/Fine-Tuning`, `AI/ML`, `GenAI`, `AI Automations`, `Computer Vision`, `OS`) before activating Group Main Agents.
 
 ## Procedure
 

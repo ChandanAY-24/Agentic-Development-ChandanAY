@@ -231,7 +231,7 @@ Team 11 (Docs) • 12 (BI) • 13 (Marketing)`"]:::grp
 
 | Step | Active Teams | What Happens in Development | SDD-Vibe Commands Triggered |
 |---|---|---|---|
-| **Step 0: Intake** | Main Agent + Team 14 | Classifies domain (`SaaS`, `E-commerce`, `Brand`, `Software`, `App`, `ML/DL/DS`, `CV`, `OS`) and activates only needed teams | `/team-ecosystem-ca-agent` |
+| **Step 0: Intake** | Main Agent + Team 14 | Classifies domain (`SaaS`, `E-commerce`, `Brand`, `Software`, `App`, `Agents`, `LLM/Fine-Tuning/Features`, `AI/ML`, `GenAI`, `AI Automations`, `CV`, `OS`) and activates only needed teams | `/team-ecosystem-ca-agent` |
 | **Step 1: Discovery** | Team 2 + Team 12 (+13 if Brand) | Requirements grilling, ROI/risk analysis, domain vocabulary | `/plan-ca-agent` (Read-Only) |
 | **Step 2: Architecture** | Team 2 | HLD/LLD, DB schema, DFD/UML, `docs/plan.md`, `docs/system-architecture.md` | `/plan-ca-agent` → `/task-ca-agent` |
 | **Step 3: Sensory Demo** | Team 3 + Team 4 | Frontend-first UI shell (`PROTOTYPE` → `DRAFT`) with mock state | `/implement-ca-agent` (UI) → `/run-ca-agent` (`:3000`) |
@@ -369,7 +369,7 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 | **Execution & TDD** | `/testing-ca-agent` · `/tdd-ca-agent` · `/implement-ca-agent` · `/run-ca-agent` | Failing test execution, Red-Green-Refactor, bounded implementation, Phase 2 sensory demo & dev server startup |
 | **Quality & Security** | `/review-ca-agent` · `/verify-ca-agent` · `/security-audit-ca-agent` · `/release-check-ca-agent` | Git diff review, criteria verification scorecard, SAST security scan, production release gate |
 | **Diagnostics, Telemetry & Handoff** | `/errorlogs-ca-agent` · `/gitlogs-ca-agent` · `/dashboard-ca-agent` · `/handoff-ca-agent` | Stack trace root-cause triage, git commit audit trails, live Mission Control dashboard (`:4200`), engineering handoff dossiers |
-| **Agentic Team Ecosystem** | `/team-ecosystem-ca-agent` · `/team-1-ca-agent` .. `/team-14-ca-agent` | **First-choice** 14-team orchestrator (`agentic-team-ecosystem`) plus 1:1 direct team triggers across SaaS, E-commerce, Brand, Software, App, ML/DL/DS, CV & OS builds |
+| **Agentic Team Ecosystem** | `/team-ecosystem-ca-agent` · `/team-1-ca-agent` .. `/team-14-ca-agent` | **First-choice** 14-team orchestrator (`agentic-team-ecosystem`) plus 1:1 direct team triggers across SaaS, E-commerce, Brand, Software, App, Agents, LLM/Fine-Tuning/Feature Engineering, AI/ML, GenAI, AI Automations, CV & OS builds |
 
 ---
 

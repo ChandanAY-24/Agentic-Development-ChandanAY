@@ -65,6 +65,11 @@ Developer (Human Authority & Final Sign-Off)
 | **Software Development** | Teams 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14 | Clean modular architecture, CLI/GUI/API contracts, CI/CD, release packaging |
 | **App Development (Mobile/Desktop)** | Teams 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14 | Responsive/native UI, offline/sync, store compliance, device/E2E testing |
 | **ML / Deep Learning / Data Science** | Teams 1, 2, 4, 5, 7, 8, 9, 10, 11, 12, 14 | Data pipelines, EDA, feature engineering, training/fine-tuning, RAG/LangGraph, model evals & drift |
+| **Agents Creations (`agents`)** | Teams 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 14 (+3 if UI) | Agent topology, MCP/tool contracts, ADLC behavioral specs, trajectory/rubric evals, safety guardrails |
+| **LLMs Model Making, Fine-Tuning, Features Engineering & Mapping (`llm`)** | Teams 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14 | `docs/llm-fine-tuning.md`, `docs/feature-engineering.md`, SFT/LoRA/QLoRA/DPO, tokenization, feature mapping & evals |
+| **AI / ML Development (`aiml`)** | Teams 1, 2, 4, 5, 7, 8, 9, 10, 11, 12, 14 | Classical ML & DL pipelines, `docs/feature-engineering.md`, train/val/test hygiene, drift & MLOps |
+| **Generative AI Development (`genai`)** | Teams 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14 | RAG, multimodal generation, prompt/context engineering, structured outputs, LLM-as-judge & cost/latency evals |
+| **AI Automations (`automation`)** | Teams 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 14 (+3 if UI) | Event/webhook/cron AI workflows, HITL approval gates, idempotency, retry/DLQ, MCP connectors & audit logs |
 | **Computer Vision (CV)** | Teams 1, 2, 4, 5, 7, 8, 9, 10, 11, 14 | Dataset labeling/augmentation, detection/segmentation/VLM pipelines, FPS/latency benchmarks |
 | **Operating System (OS) / Systems** | Teams 1, 2, 4, 5, 6, 7, 8, 11, 14 | Kernel/scheduler/MMU/driver LLD, HAL, QEMU/VM test harness, memory-safety & privilege audits |
 

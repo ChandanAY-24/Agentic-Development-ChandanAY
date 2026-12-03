@@ -38,6 +38,8 @@
 - [`agents.md`](agents.md) — Multi-agent execution and delegation governance.
 - [`model-compatibility.md`](model-compatibility.md) — Universal closed-weight & open-weight NLP/LLM/VLM/VVLM compatibility matrix, parameter & quantization floors, and minimum model versions.
 - [`adlc.md`](adlc.md) — Agent Development Lifecycle (ADLC) standard for probabilistic/agentic AI systems (`SDLC | ADLC | HYBRID`).
+- [`llm-fine-tuning.md`](llm-fine-tuning.md) — Dedicated specification for LLM model making, fine-tuning (`SFT`/`LoRA`/`QLoRA`/`DPO`/`RLHF`), tokenization, and eval gates.
+- [`feature-engineering.md`](feature-engineering.md) — Dedicated specification for feature engineering catalogs, source-to-model feature mapping, and leakage/drift guards.
 - [`forward-deployed-engineering.md`](forward-deployed-engineering.md) — Optional Forward Deployed Engineering (FDE) Field-to-Core overlay for customer-embedded builds.
 - [`memory.md`](memory.md) — Verified project-state recap, never source of new requirements.
 - [`skills.md`](skills.md) — Registry of portable reusable agent skills.

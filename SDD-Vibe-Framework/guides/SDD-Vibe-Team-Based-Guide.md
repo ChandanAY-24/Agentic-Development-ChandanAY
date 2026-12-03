@@ -161,6 +161,11 @@ You never need all 14 teams for every project. Use this domain map:
 | **E-commerce / Brand / Product** | `/team-ecosystem-ca-agent ecommerce` | **Teams 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14** (heavy Team 3, 12, 13 for brand, pricing, SEO/GEO) | None |
 | **Software / Desktop / Mobile App** | `/team-ecosystem-ca-agent app` | **Teams 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 14** | Team 12 & 13 (unless commercial launch) |
 | **ML / Deep Learning / Data Science** | `/team-ecosystem-ca-agent ml` | **Teams 1, 2, 4, 5, 7, 8, 9, 10, 11, 12, 14** | Team 3 (unless dashboard UI), Team 13 |
+| **Agents Creations** | `/team-ecosystem-ca-agent agents` | **Teams 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 14** (+ADLC evals, MCP/tool contracts) | Team 3 (unless studio UI), Team 13 |
+| **LLMs Model Making, Fine-Tuning & Feature Engineering** | `/team-ecosystem-ca-agent llm` | **Teams 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14** (`docs/llm-fine-tuning.md` + `docs/feature-engineering.md`) | Team 3 (unless eval UI), Team 13 |
+| **AI / ML Development** | `/team-ecosystem-ca-agent aiml` | **Teams 1, 2, 4, 5, 7, 8, 9, 10, 11, 12, 14** (`docs/feature-engineering.md`, drift & MLOps) | Team 3 (unless UI), Team 13 |
+| **Generative AI Development** | `/team-ecosystem-ca-agent genai` | **Teams 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14** (RAG, multimodal, structured outputs, evals) | Team 13 (unless public GTM) |
+| **AI Automations** | `/team-ecosystem-ca-agent automation` | **Teams 1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 14** (webhooks/cron, HITL gates, idempotency, DLQ) | Team 3 (unless builder UI), Team 13 |
 | **Computer Vision (CV)** | `/team-ecosystem-ca-agent cv` | **Teams 1, 2, 4, 5, 7, 8, 9, 10, 11, 14** | Team 3 (unless UI), Team 12, Team 13 |
 | **Operating System (OS) / Systems** | `/team-ecosystem-ca-agent os` | **Teams 1, 2, 4, 5, 6, 7, 8, 11, 14** (QEMU/VM + memory-safety audits) | Team 3, Team 9 (cloud), Team 10, Team 12, Team 13 |
 

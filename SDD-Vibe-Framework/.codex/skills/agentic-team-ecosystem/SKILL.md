@@ -1,6 +1,6 @@
 ---
 name: agentic-team-ecosystem
-description: "Optional default-installed 14-team Agentic AI Development Ecosystem for SaaS, E-commerce, Brand, Software, App, ML/DL/Data Science, Computer Vision, and OS projects across Claude, Codex, Antigravity, Cursor, Windsurf, and Copilot."
+description: "Optional default-installed 14-team Agentic AI Development Ecosystem for SaaS, E-commerce, Brand, Software, App, Agents Creations, LLMs/Fine-Tuning/Feature Engineering, AI/ML/DL/DS, Generative AI, AI Automations, Computer Vision, and OS projects across Claude, Codex, Antigravity, Cursor, Windsurf, and Copilot."
 ---
 
 # Skill: agentic-team-ecosystem
@@ -42,6 +42,11 @@ description: "Optional default-installed 14-team Agentic AI Development Ecosyste
 | **E-commerce & Brand/Product/Service** | Brand discovery & identity, customer psychology, packaging, SEO/AEO/GEO, CRM/lead outreach, payment proposals |
 | **Software & App Development (Mobile/Desktop)** | Cross-platform/native architecture, offline/sync, store packaging, device/E2E testing |
 | **ML / Deep Learning / Data Science** | Dataset curation, feature engineering, model training/fine-tuning, RAG/LangGraph/LangSmith, model evals & drift |
+| **Agents Creations (`agents`)** | Multi-agent orchestration, tool-use/MCP/A2A contracts, ADLC behavioral specs, trajectory/rubric evals, memory & guardrails |
+| **LLMs Model Making, Fine-Tuning, Features Engineering & Mapping (`llm`)** | Pre-training/continual pre-training, SFT/LoRA/QLoRA/DPO/RLHF, tokenization, `docs/llm-fine-tuning.md`, `docs/feature-engineering.md`, feature store parity & evals |
+| **AI / ML Development (`aiml`)** | Classical ML, Deep Learning, Data Science, tabular/time-series/NLP pipelines, training/validation splits, drift monitoring & MLOps |
+| **Generative AI Development (`genai`)** | RAG pipelines, multimodal generation (text/image/audio/video), prompt/context engineering, structured outputs, LLM-as-judge & latency/cost evals |
+| **AI Automations (`automation`)** | Event/webhook/cron-driven AI workflows, human-in-the-loop approvals, idempotency keys, retry/dead-letter queues, MCP connectors & audit logs |
 | **Computer Vision (CV)** | Vision datasets, annotation quality, inference latency/throughput, edge/GPU deployment, visual evals |
 | **Operating System (OS) & Systems** | Kernel/scheduler/memory/driver LLD, HAL, QEMU/VM test harness, memory-safety & privilege-boundary audits |
 

@@ -208,4 +208,36 @@ const PYTHON = resolvePython();
   assert.equal(cmdFiles.length, 32, `Expected 32 total *-ca-agent.md commands, got ${cmdFiles.length}`);
 }
 
+// 12. resolve_skills.py auto-detects AI/LLM/Agent/GenAI/Automation domain tracks & dedicated docs
+{
+  for (const [dom, expectedTrack] of [
+    ['agents', 'ADLC'],
+    ['llm', 'ADLC'],
+    ['aiml', 'HYBRID'],
+    ['genai', 'HYBRID'],
+    ['automation', 'ADLC'],
+  ]) {
+    const out = execFileSync(
+      PYTHON,
+      [path.join(ROOT, 'scripts', 'resolve_skills.py'), '--domain', dom, '--command', '/testing-ca-agent', '--json'],
+      { cwd: ROOT, encoding: 'utf8' }
+    );
+    const parsed = JSON.parse(out);
+    assert.equal(parsed.track, expectedTrack, `Expected track ${expectedTrack} for domain ${dom}`);
+    assert.ok(parsed.domain_context && parsed.domain_context.domain_key === dom);
+    const activeNames = parsed.active.map((s) => s.name);
+    assert.ok(activeNames.includes('ml-evaluation'), `Expected ml-evaluation active for ${dom}`);
+  }
+
+  for (const docFile of ['docs/llm-fine-tuning.md', 'docs/feature-engineering.md']) {
+    const out = execFileSync(
+      PYTHON,
+      [path.join(ROOT, 'scripts', 'resolve_skills.py'), '--track', 'HYBRID', '--file', docFile, '--json'],
+      { cwd: ROOT, encoding: 'utf8' }
+    );
+    const activeNames = JSON.parse(out).active.map((s) => s.name);
+    assert.ok(activeNames.includes('ml-evaluation'), `Expected ml-evaluation active for ${docFile}`);
+  }
+}
+
 console.log('test_framework_scripts: all assertions passed');

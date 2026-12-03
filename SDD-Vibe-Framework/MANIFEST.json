@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 549,
+  "file_count_excluding_manifest": 551,
   "files": [
     {
       "path": ".agents/README.md",
@@ -132,7 +132,7 @@
     },
     {
       "path": ".agents/commands/team-ecosystem-ca-agent.md",
-      "sha256": "4152659c7386a9c6e90c84b2eb4ad7fa77805d4c3c49769d7669689bfc12d492"
+      "sha256": "3ba8095bb03b32f98dfdd7fdd6cbabb967fb9d5438bbd44fbee4d6aae735a6e1"
     },
     {
       "path": ".agents/commands/testing-ca-agent.md",
@@ -160,11 +160,11 @@
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/SKILL.md",
-      "sha256": "cf529c7fe54248d25d9514c10ff91af140ee06226b76c9bbe8a6a5d966268c09"
+      "sha256": "4c4ca7339a5a352dd3037515bb8e83756f836acce36be8128c5a5608d579e123"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/01-hierarchy-and-auto-triggers.md",
-      "sha256": "bef03bfc557bff313cbc0bbc49fa5f1ff0ea9ad3fc09757f5eca86012eaafcf1"
+      "sha256": "a158e9dd52e1530ee4bef3ffb73afdb357be22f7d201dc4117ca1acead87bb04"
     },
     {
       "path": ".agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
@@ -248,7 +248,7 @@
     },
     {
       "path": ".agents/skills/skill-triggers.json",
-      "sha256": "0926c7e220f3f6ae8d0f6d50fe123716e48fdb08f9abada5f8e5d0237d2c4554"
+      "sha256": "a59954ede49712b3de83a9410a3fa904d93fd56ebc30d4969e223de5df07b441"
     },
     {
       "path": ".agents/skills/spec-validator/SKILL.md",
@@ -424,7 +424,7 @@
     },
     {
       "path": ".agents/workflows/team-ecosystem-ca-agent.md",
-      "sha256": "4152659c7386a9c6e90c84b2eb4ad7fa77805d4c3c49769d7669689bfc12d492"
+      "sha256": "3ba8095bb03b32f98dfdd7fdd6cbabb967fb9d5438bbd44fbee4d6aae735a6e1"
     },
     {
       "path": ".agents/workflows/testing-ca-agent.md",
@@ -552,7 +552,7 @@
     },
     {
       "path": ".claude/commands/team-ecosystem-ca-agent.md",
-      "sha256": "4152659c7386a9c6e90c84b2eb4ad7fa77805d4c3c49769d7669689bfc12d492"
+      "sha256": "3ba8095bb03b32f98dfdd7fdd6cbabb967fb9d5438bbd44fbee4d6aae735a6e1"
     },
     {
       "path": ".claude/commands/testing-ca-agent.md",
@@ -576,11 +576,11 @@
     },
     {
       "path": ".claude/skills/agentic-team-ecosystem/SKILL.md",
-      "sha256": "cf529c7fe54248d25d9514c10ff91af140ee06226b76c9bbe8a6a5d966268c09"
+      "sha256": "4c4ca7339a5a352dd3037515bb8e83756f836acce36be8128c5a5608d579e123"
     },
     {
       "path": ".claude/skills/agentic-team-ecosystem/references/01-hierarchy-and-auto-triggers.md",
-      "sha256": "bef03bfc557bff313cbc0bbc49fa5f1ff0ea9ad3fc09757f5eca86012eaafcf1"
+      "sha256": "a158e9dd52e1530ee4bef3ffb73afdb357be22f7d201dc4117ca1acead87bb04"
     },
     {
       "path": ".claude/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
@@ -800,7 +800,7 @@
     },
     {
       "path": ".codex/prompts/team-ecosystem-ca-agent.md",
-      "sha256": "4152659c7386a9c6e90c84b2eb4ad7fa77805d4c3c49769d7669689bfc12d492"
+      "sha256": "3ba8095bb03b32f98dfdd7fdd6cbabb967fb9d5438bbd44fbee4d6aae735a6e1"
     },
     {
       "path": ".codex/prompts/testing-ca-agent.md",
@@ -820,11 +820,11 @@
     },
     {
       "path": ".codex/skills/agentic-team-ecosystem/SKILL.md",
-      "sha256": "cf529c7fe54248d25d9514c10ff91af140ee06226b76c9bbe8a6a5d966268c09"
+      "sha256": "4c4ca7339a5a352dd3037515bb8e83756f836acce36be8128c5a5608d579e123"
     },
     {
       "path": ".codex/skills/agentic-team-ecosystem/references/01-hierarchy-and-auto-triggers.md",
-      "sha256": "bef03bfc557bff313cbc0bbc49fa5f1ff0ea9ad3fc09757f5eca86012eaafcf1"
+      "sha256": "a158e9dd52e1530ee4bef3ffb73afdb357be22f7d201dc4117ca1acead87bb04"
     },
     {
       "path": ".codex/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md",
@@ -1044,7 +1044,7 @@
     },
     {
       "path": ".cursor/commands/team-ecosystem-ca-agent.md",
-      "sha256": "4152659c7386a9c6e90c84b2eb4ad7fa77805d4c3c49769d7669689bfc12d492"
+      "sha256": "3ba8095bb03b32f98dfdd7fdd6cbabb967fb9d5438bbd44fbee4d6aae735a6e1"
     },
     {
       "path": ".cursor/commands/testing-ca-agent.md",
@@ -1220,7 +1220,7 @@
     },
     {
       "path": ".github/prompts/team-ecosystem-ca-agent.prompt.md",
-      "sha256": "4152659c7386a9c6e90c84b2eb4ad7fa77805d4c3c49769d7669689bfc12d492"
+      "sha256": "3ba8095bb03b32f98dfdd7fdd6cbabb967fb9d5438bbd44fbee4d6aae735a6e1"
     },
     {
       "path": ".github/prompts/testing-ca-agent.prompt.md",
@@ -1376,7 +1376,7 @@
     },
     {
       "path": ".windsurf/workflows/team-ecosystem-ca-agent.md",
-      "sha256": "4152659c7386a9c6e90c84b2eb4ad7fa77805d4c3c49769d7669689bfc12d492"
+      "sha256": "3ba8095bb03b32f98dfdd7fdd6cbabb967fb9d5438bbd44fbee4d6aae735a6e1"
     },
     {
       "path": ".windsurf/workflows/testing-ca-agent.md",
@@ -1424,7 +1424,7 @@
     },
     {
       "path": "docs/INDEX.md",
-      "sha256": "ee1fdd50ba005f33a8e085bb1fa5f2041b3f1fc56255bc618ecdb826d780f244"
+      "sha256": "ec250d5ec798439d27ba5b60dd36af2c237789b75cdf2bc3083adf4e5b9b079c"
     },
     {
       "path": "docs/acceptance-criteria.md",
@@ -1607,6 +1607,10 @@
       "sha256": "5a4b8a721ce693b589523bbf0e84c8a16eb88e282aedfb613bd9ba2ee069e4e8"
     },
     {
+      "path": "docs/feature-engineering.md",
+      "sha256": "a5b581b4fd7ac5e944d05b84fb0376d3a2fe7daff7888daab1ffa29c980ce5d1"
+    },
+    {
       "path": "docs/features/001-example-feature/acceptance.md",
       "sha256": "9658e565a2e3717db645ef9bb90a5b849dba3e5a85f3848580a57263be507995"
     },
@@ -1649,6 +1653,10 @@
     {
       "path": "docs/hooks.md",
       "sha256": "13067f16645add6b82ea7010665a675bed4aaa8eac538d32c5dedb78d7f190ba"
+    },
+    {
+      "path": "docs/llm-fine-tuning.md",
+      "sha256": "f68274ab3ff63b7aa87aea04e6314ab58c3f42ee4f00e05a97baaf1e184d5168"
     },
     {
       "path": "docs/memory.md",
@@ -1752,7 +1760,7 @@
     },
     {
       "path": "guides/SDD-Vibe-Custom-Slash-Command-Universal.md",
-      "sha256": "7d16e006a49c5a7be849712de0916aa39281cb1a4e7a6d02845e52dfbb3d770d"
+      "sha256": "3eaf6537b012f2ed34325eacde9911047f0c4c60947d3ddd67052b34f3802fe9"
     },
     {
       "path": "guides/SDD-Vibe-External-Skills-Guide.md",
@@ -1776,7 +1784,7 @@
     },
     {
       "path": "guides/SDD-Vibe-Team-Based-Guide.md",
-      "sha256": "489ef98f83ca9774d840a0857bbdd8983a2ee7fd96a08551ebd5033d14661ba5"
+      "sha256": "51410f78a1eb5184f2bfe0acd23dde03c1fc206d2ce089946c460489a3519202"
     },
     {
       "path": "guides/SDD-Vibe-Token-Optimization-Guide.md",
@@ -1896,7 +1904,7 @@
     },
     {
       "path": "project-dashboard/backend/src/routes/api.ts",
-      "sha256": "f377022a18c41c1356de798cea8b1f2beac871b734989f545524d72553f5df11"
+      "sha256": "45cdd403020b7e6636ca10c3dcb9c4e51d51e86f6299a48d9f38a07709d800b0"
     },
     {
       "path": "project-dashboard/backend/src/server.ts",
@@ -2032,7 +2040,7 @@
     },
     {
       "path": "project-dashboard/frontend/src/components/modals/QuickActionModal.tsx",
-      "sha256": "980bfd4c116916a3b871cb5a8d694bd0da174fe8b5f48a91b4b39c6aa0eed41e"
+      "sha256": "c5fdd14af80e9b972bf4c98e6539b0bbd3f751e903bea5b5785293ba5bc5dfdb"
     },
     {
       "path": "project-dashboard/frontend/src/components/ui/Badges.tsx",
@@ -2076,7 +2084,7 @@
     },
     {
       "path": "project-dashboard/frontend/src/pages/ProjectsPage.tsx",
-      "sha256": "d8e6d496d70fe5dc173fe916353e19545f9983089f74419f207a5520c85c20e8"
+      "sha256": "be46dbce84ecb520f18ad9377d663af79dcfe70e06a4cdea882a22d364dc8c22"
     },
     {
       "path": "project-dashboard/frontend/src/pages/SettingsPage.tsx",
@@ -2092,7 +2100,7 @@
     },
     {
       "path": "project-dashboard/frontend/src/services/api.ts",
-      "sha256": "d219e1015801f81fe75918a92d6953242ad51aa9f4ba53e5cc8583887c2c7d31"
+      "sha256": "7b5e747a2f13e43706709fa9c076f1d2793df0181be93c607b58bfdee8f8be34"
     },
     {
       "path": "project-dashboard/frontend/src/styles/tokens.css",
@@ -2168,7 +2176,7 @@
     },
     {
       "path": "scripts/resolve_skills.py",
-      "sha256": "c1b20b187712998bd79fe93f3df42b74fe11bd0cb9ee18221a733011026bd4f6"
+      "sha256": "54a38ad3c524014612f344190f7f145227fe88d77b6263c9be8c44f88d4cfc88"
     },
     {
       "path": "scripts/run-tests.js",
@@ -2200,7 +2208,7 @@
     },
     {
       "path": "tests/test_framework_scripts.js",
-      "sha256": "064e7df02822a540539b97d1dfcd5ddaf7f156840e7b33766a0f1ef0ec23ed63"
+      "sha256": "8296e1ad513a5e70c1b0bcfd792d124c095dc2cfc132f0bdf151f9bc8be50860"
     }
   ]
 }
