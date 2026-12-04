@@ -1,12 +1,13 @@
-# Agentic-SDD-Vibe — Dual-Framework Engineering Suite
-### 🧭 `SDD-Vibe-Framework/` (1-in-2 SDLC: Vibe-Coding + SDD + TDD) & 🤖 `Agentic-Development-Framework/` (ADLC + 14-Team Ecosystem + FDE)
+<div align="center">
+
+# Agentic-SDD-Vibe
+### Dual-Framework Engineering Suite: `SDD-Vibe-Framework/` (1-in-2 SDLC) & `Agentic-Development-Framework/` (ADLC + 14-Team + FDE)
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
 ![SDD-Vibe 1-in-2 Single Workflow 3D Stack](docs/diagrams/3d-sdd-vibe-pipeline.svg)
 
-<div align="center">
-
-[![Framework](https://img.shields.io/badge/Framework-1--in--2_Single_Workflow-blue?style=for-the-badge&logo=codewars)](.)
+[![SDLC](https://img.shields.io/badge/SDLC-SDD--Vibe_1--in--2-0284c7?style=for-the-badge)](SDD-Vibe-Framework/README.md)
+[![ADLC](https://img.shields.io/badge/ADLC-Agentic_Development-7c3aed?style=for-the-badge)](Agentic-Development-Framework/README.md)
 [![Release](https://img.shields.io/badge/Version-2.2.0_Universal-indigo?style=for-the-badge)](CHANGELOG.md)
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE.md)
 [![Security](https://img.shields.io/badge/Security-Enforced-red?style=for-the-badge)](.github/SECURITY.md)
@@ -16,7 +17,7 @@
 **Supported Platforms:** Claude Code · Cursor · Windsurf · Antigravity · OpenCode · Codex · Trae · VS Code  
 **Supported AI Brains (Closed & Open-Weight NLP / LLM / VLM / VVLM):** Gemini `2.5+` · Claude `3.5 Haiku / 3.7 Sonnet+` · OpenAI `GPT-4o / o3-mini / 4.1+` · DeepSeek `V3 / R1+` · Qwen `2.5-Coder-32B / Qwen3 / 2.5-VL+` · Kimi `k1.5 / K2+` · Mistral `Small 3 / Codestral 25.01 / Large 2+` · Llama `3.3 70B / 4+` · Gemma `3 12B/27B+` — see [Model Compatibility & Minimum Versions](Agentic-Development-Framework/docs/model-compatibility.md)
 
-[🌟 Executive Overview](#-executive-overview) • [🧭 1-in-2 Single Workflow](#-the-1-in-2-single-workflow-framework) • [🔄 Hybrid Pipeline](#-prompt-workflow-diagram) • [🤖 Agentic Skill Workflow](#-agentic-team-ecosystem-skill-workflow-first-choice) • [📦 Collections](#-complete-blueprint-collections) • [📁 Blueprint](#-repository-architecture-blueprint) • [⚡ Quick-Start](#-quick-start-guide-step-by-step-for-any-project) • [❓ FAQ](#-frequently-asked-questions-faq)
+[🌟 Executive Overview](#-executive-overview) • [🧭 1-in-2 Single Workflow](#-the-1-in-2-single-workflow-framework) • [🔄 Hybrid Pipeline](#-prompt-workflow-diagram) • [🤖 Agentic Ecosystem](#-agentic-team-ecosystem-skill-workflow-first-choice) • [📦 Collections](#-complete-blueprint-collections) • [📁 Blueprint](#-repository-architecture-blueprint) • [⚡ Quick-Start](#-quick-start-guide-step-by-step-for-any-project) • [❓ FAQ](#-frequently-asked-questions-faq)
 
 </div>
 
@@ -26,10 +27,16 @@
 
 ## 🌟 Executive Overview
 
-This repository provides a dual-framework, battle-tested engineering suite—**Agentic-SDD-Vibe**—uniting two standalone, composable frameworks for **production-grade deterministic and agentic software**:
-- **`SDD-Vibe-Framework/` (1-in-2 SDLC):** Combines **Vibe-Coding's** frontend-first sensory demo (`:3000`) with **Spec-Driven Development (SDD) + TDD** (`docs/features/`, Red-Green-Refactor, 17 canonical `*-ca-agent` commands, 17 deterministic skills).
-- **`Agentic-Development-Framework/` (ADLC + 14-Team Ecosystem + FDE):** Governs probabilistic AI agents, multi-agent orchestration, LLM fine-tuning, ML/DL evaluation, Forward Deployed Engineering (`docs/agents/`, `AGENT-###` contracts, Golden/Trajectory/Red-Team evals, OWASP LLM/Agentic Top-10 checks, 32 `*-ca-agent` commands, 21 skills).
-Use either framework standalone or compose both together for `HYBRID` AI-native applications.
+**Agentic-SDD-Vibe** is a zero-dependency, MIT-licensed **dual-framework engineering suite** built for autonomous AI coding agents. Choose either framework standalone or compose both together for **`HYBRID`** AI-native applications:
+
+| Dimension | [`SDD-Vibe-Framework/`](SDD-Vibe-Framework/README.md) *(Deterministic SDLC)* | [`Agentic-Development-Framework/`](Agentic-Development-Framework/README.md) *(Probabilistic ADLC)* |
+| :--- | :--- | :--- |
+| **Best For** | Web apps, SaaS MVPs, APIs, databases, auth | AI agents, RAG, MCP tool loops, LLM fine-tuning, ML/CV, FDE |
+| **Lifecycle** | **1-in-2 SDLC:** Stage A (`:3000` UI demo) → Stage B (TDD) | **4-Phase ADLC:** Autonomy & Budgets → Sandbox → Evals → AgentOps |
+| **Contracts** | `docs/features/` (`FEAT-###` · `AC-*` → `TEST-*`) | `docs/agents/` (`AGENT-###` · `EVAL-AGENT###-##` → `TEST-*`) |
+| **Assets** | `17` canonical `*-ca-agent` commands · `17` skills | `32` `*-ca-agent` commands (17 + 15 team) · `21` skills |
+| **Dashboard Ports** | Frontend **`:4200`** · Backend **`:4000`** *(keeps `:3000` free)* | Frontend **`:4300`** · Backend **`:4100`** *(keeps `:3000` free)* |
+| **Security & Evals** | SAST, secret scan, `check_docs.py`, `manifest.py` | OWASP LLM/Agentic Top-10 (`ai_security_check.py`) + Red-Team Evals |
 
 ![SDD-Vibe 1-in-2 Executive Overview](docs/diagrams/workflow-executive-overview.svg)
 
@@ -67,7 +74,7 @@ Review • Verify • SAST • Release Gate`"]:::sdd
         AgentEngine["`**🤖 .agents/ Asset Repository**
 17 SDLC Commands (SDD-Vibe) • 32 ADLC Commands`"]:::core
         DashboardEngine["`**🖥️ In-IDE Mission Control**
-Zero-Dependency Daemon (Port 4200)`"]:::core
+SDLC (:4200/:4000) • ADLC (:4300/:4100)`"]:::core
         DocGovernance["`**📑 docs/ Governance Engine**
 Plan, Prompts, Constitution, Spec & ADRs`"]:::core
     end
