@@ -4,7 +4,7 @@
   "created": "2026-11-04",
   "license": "Guideline package: MIT (repository root LICENSE); instantiated project: select per LICENSE-DECISION.md",
   "hash_note": "sha256 of file bytes; text files normalized to LF line endings before hashing",
-  "file_count_excluding_manifest": 399,
+  "file_count_excluding_manifest": 406,
   "files": [
     {
       "path": ".agents/README.md",
@@ -1296,7 +1296,31 @@
     },
     {
       "path": "project-dashboard/backend/src/routes/api.ts",
-      "sha256": "d04cd6c497a2d2582e0e468f327577f3a546ac3b453853bba7a25db7479387b1"
+      "sha256": "e5bc8c17abf651a17cc3705e3431fa441004a265d24f6b8505dfd3e957512f0f"
+    },
+    {
+      "path": "project-dashboard/backend/src/routes/chatRoutes.ts",
+      "sha256": "1386b8bf4d501e8b4746d4dd94f262b028d9ab67f973ebdc0ddb42e719f5f9a2"
+    },
+    {
+      "path": "project-dashboard/backend/src/routes/helpers.ts",
+      "sha256": "32afd8be7294b5bbb14b7104b3fd16113512e5cd9469cb9634e33a94165b6fc3"
+    },
+    {
+      "path": "project-dashboard/backend/src/routes/meetingsRoutes.ts",
+      "sha256": "fabb7b771362fa33cfd5f75822f2b6c5a133a076734c3631862c63e356026cef"
+    },
+    {
+      "path": "project-dashboard/backend/src/routes/projectsRoutes.ts",
+      "sha256": "eeab619656f52b7b3ece2dfe6fa360a97698f1b558518df9d222835f6e92e381"
+    },
+    {
+      "path": "project-dashboard/backend/src/routes/studioRoutes.ts",
+      "sha256": "80218ba657ad09a0bb4f5006d584a86a8d62265d19512465c628b2caeca6ffc6"
+    },
+    {
+      "path": "project-dashboard/backend/src/routes/workspaceRoutes.ts",
+      "sha256": "50b5e3629c6a5bcf926c4424109deff812983151e886a1ce79847cf1a952322a"
     },
     {
       "path": "project-dashboard/backend/src/server.ts",
@@ -1404,7 +1428,7 @@
     },
     {
       "path": "project-dashboard/frontend/package.json",
-      "sha256": "7df15e2d6ccd9035eb8614085a6b542c8057a69f306cf86bbe4c92392016d0a0"
+      "sha256": "9ce69c0456fd36b4ccc65778044c7121f1f43985fc90e47847c6a3aa8f4d6bc4"
     },
     {
       "path": "project-dashboard/frontend/postcss.config.js",
@@ -1509,6 +1533,10 @@
     {
       "path": "project-dashboard/frontend/tests/api.test.mjs",
       "sha256": "6683ca3d4c95aa19d992a551079ee7a23dfd09e7a63a545eb5c9664bac8ea927"
+    },
+    {
+      "path": "project-dashboard/frontend/tests/app.test.mjs",
+      "sha256": "3eb967f2234c40c7ea8960f7c75974a71a40030c3c8298cace0dca5067db14df"
     },
     {
       "path": "project-dashboard/frontend/tsconfig.json",

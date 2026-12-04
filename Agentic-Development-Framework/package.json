@@ -20,12 +20,12 @@
     "dashboard:build": "npm --prefix project-dashboard/backend run build && npm --prefix project-dashboard/frontend run build"
   },
   "keywords": [
-    "sdd",
-    "tdd",
-    "vibe-coding",
+    "adlc",
+    "agentic-development",
+    "multi-agent",
     "ai-agents",
-    "framework",
-    "spec-driven-development"
+    "evals",
+    "ai-security"
   ],
   "author": "Chandan Adhikary",
   "license": "MIT",

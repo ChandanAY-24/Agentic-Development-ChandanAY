@@ -32,19 +32,28 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Framework parity guard (shared scripts & project-dashboard)
+        run: python ".github/scripts/check_framework_parity.py"
       - name: Docs, feature specs and agent assets (SDD-Vibe-Framework)
         run: python "SDD-Vibe-Framework/scripts/check_docs.py"
       - name: MANIFEST.json is current (SDD-Vibe-Framework)
         run: python "SDD-Vibe-Framework/scripts/manifest.py" --check
+      - name: AEO readiness check (SDD-Vibe-Framework)
+        run: python "SDD-Vibe-Framework/scripts/check_aeo.py"
       - name: Docs, agent contracts and skills (Agentic-Development-Framework)
         run: python "Agentic-Development-Framework/scripts/check_docs.py"
       - name: MANIFEST.json is current (Agentic-Development-Framework)
         run: python "Agentic-Development-Framework/scripts/manifest.py" --check
+      - name: AEO readiness check (Agentic-Development-Framework)
+        run: python "Agentic-Development-Framework/scripts/check_aeo.py"
       - name: Universal AI Security check (Agentic-Development-Framework)
         run: python "Agentic-Development-Framework/scripts/ai_security_check.py"
 
   tests:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        framework: [SDD-Vibe-Framework, Agentic-Development-Framework]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -53,20 +62,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run all framework test suites (SDD-Vibe-Framework)
-        working-directory: SDD-Vibe-Framework
+      - name: Run all framework test suites (${{ matrix.framework }})
+        working-directory: ${{ matrix.framework }}
         run: node scripts/run-tests.js
-      - name: Run all framework test suites (Agentic-Development-Framework)
-        working-directory: Agentic-Development-Framework
-        run: node scripts/run-tests.js
-      - name: Build and test project-dashboard backend
-        working-directory: SDD-Vibe-Framework/project-dashboard/backend
+      - name: Build and test project-dashboard backend (${{ matrix.framework }})
+        working-directory: ${{ matrix.framework }}/project-dashboard/backend
         run: |
           npm ci
           npm run build
           npm test
-      - name: Build and test project-dashboard frontend
-        working-directory: SDD-Vibe-Framework/project-dashboard/frontend
+      - name: Build and test project-dashboard frontend (${{ matrix.framework }})
+        working-directory: ${{ matrix.framework }}/project-dashboard/frontend
         run: |
           npm ci
           npm test
@@ -90,11 +96,11 @@ jobs:
           FOUND=0
           if grep -rn --include="*.js" --include="*.ts" --include="*.py" --include="*.md" \
             -E "(AKIA[0-9A-Z]{16}|sk-[a-zA-Z0-9]{48}|ghp_[a-zA-Z0-9]{36}|password\s*=\s*['\"][^'\"]+['\"])" \
-            SDD-Vibe-Framework/ 2>/dev/null; then
+            SDD-Vibe-Framework/ Agentic-Development-Framework/ 2>/dev/null; then
             echo "⚠️ Potential secrets found above"
             FOUND=1
           fi
-          if find SDD-Vibe-Framework/logs -name "*.log" -exec grep -ln -E "(password|secret|token|api.key)" {} \; 2>/dev/null | head -5; then
+          if find SDD-Vibe-Framework/logs Agentic-Development-Framework/logs -name "*.log" -exec grep -ln -E "(password|secret|token|api.key)" {} \; 2>/dev/null | head -5; then
             echo "⚠️ Potential PII in log files"
             FOUND=1
           fi
