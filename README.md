@@ -339,34 +339,47 @@ node --version     # >= v18.0.0
 ```
 
 ### Download / Clone / Fork Options
-- **Local ZIP (No Git or GitHub Required):** Click **Code → Download ZIP** on GitHub, extract `SDD-Vibe-Framework/`, and work 100% locally.
+- **Local ZIP (No Git or GitHub Required):** Click **Code → Download ZIP** on GitHub, extract **`SDD-Vibe-Framework/`** (deterministic SDLC) or **`Agentic-Development-Framework/`** (ADLC + 14-Team + FDE), and work 100% locally.
 - **GitHub Fork / Template / Clone (Optional):** **Fork** the repository, click **Use this template**, or run `git clone https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY.git` if you want version control, team PR workflows, or CI.
 
 ---
 
 ## ⚡ Quick-Start Guide (Step-by-Step for Any Project)
 
-### Option A: 1-Click GitHub Template
-Click **Use this template → Create a new repository** on GitHub *(enabled via Repo Settings → Template repository)*, then rename or open `SDD-Vibe-Framework/` in your IDE.
+### Step 1: Choose & Copy Your Blueprint (`SDD-Vibe-Framework/` or `Agentic-Development-Framework/`)
 
-### Option B: Copy & Rename the Unified Blueprint
-1. Copy `SDD-Vibe-Framework/` to your clean workspace.
-2. Rename the directory to your target application name using **any naming style you prefer** — `UPPERCASE`, `lowercase`, `CamelCase`, `PascalCase`, `snake_case`, or `kebab-case` (e.g., `MyAwesomeSaaS/`, `my-awesome-saas/`, `MY_SAAS/`, or `myAwesomeApp/`).
-3. Open the directory at the root in your AI coding IDE (Cursor, Windsurf, Claude Code, Antigravity, VS Code).
+- **Option A — 1-Click GitHub Template:** Click **Use this template → Create a new repository** on GitHub *(enabled via Repo Settings → Template repository)*, then open your chosen framework folder at the workspace root.
+- **Option B — Copy & Rename Locally:**
+  1. Copy **`SDD-Vibe-Framework/`** *(for web/SaaS/APIs)* **or** **`Agentic-Development-Framework/`** *(for AI agents/RAG/MCP/fine-tuning/FDE)* to your clean workspace.
+  2. Rename the directory to your target application name using **any naming style you prefer** — `UPPERCASE`, `lowercase`, `CamelCase`, `PascalCase`, `snake_case`, or `kebab-case` (e.g., `MyAwesomeSaaS/`, `my-agent-app/`, `MY_SAAS/`, or `myAwesomeApp/`).
+  3. Open the renamed folder at the **root** in your AI coding IDE (Cursor, Windsurf, Claude Code, Antigravity, VS Code).
 
-### Step 2: Collision-Free Activation (`activate ca agents`) & Slash Commands
-After renaming `SDD-Vibe-Framework/` to your project folder:
+### Step 2: Collision-Free Activation (`activate ca agents`), Verification & Dashboard
+Inside your renamed project folder:
 1. **In AI Chat (Zero-Friction):** Type **`activate ca agents`** (or `/activate-ca-agent`) — runs `python scripts/init_project.py --ides all`, verifies `logs/`, `check_docs.py`, and `manifest.py --check`. *(Avoids bare `activate`, `start`, or `run` which conflict with Python `venv`, PowerShell `Start-Process`, and IDE built-ins.)*
 2. **In Terminal (Wrapper or `.py`):** Run `.\activate-ca-agents.bat` (Windows), `./activate-ca-agents` (macOS/Linux), or `python scripts/init_project.py --ides all`.
-3. **Chat Dropdown:** Focus your AI assistant chat box and type `/`. In `SDD-Vibe-Framework/`, verify all `17` canonical `*-ca-agent` commands appear; in `Agentic-Development-Framework/`, verify all `32` commands (`17` canonical + `/team-ecosystem-ca-agent` + `14` `/team-1-ca-agent` .. `/team-14-ca-agent`) appear with descriptions.
+3. **Chat Dropdown:** Focus your AI assistant chat box and type `/`:
+   - In **`SDD-Vibe-Framework/`**: verify all `17` canonical `*-ca-agent` commands appear.
+   - In **`Agentic-Development-Framework/`**: verify all `32` commands (`17` canonical + `/team-ecosystem-ca-agent` + `14` `/team-1-ca-agent` .. `/team-14-ca-agent`) appear.
+4. **Launch Mission Control Dashboard (Zero Port Conflict with `:3000` Project Frontend):**
+   ```bash
+   # SDD-Vibe-Framework (SDLC) -> Frontend :4200, Backend :4000
+   node scripts/run_dashboard.js --install
 
-### Lean Quick-Start Profile (Solo / MVP Fast-Track — 4 Core Commands)
-Building a solo MVP or rapid prototype? You do **not** need all 32 commands on day one. Run the entire 1-in-2 loop with just **4 core commands**:
-1. **`/activate-ca-agent`** (or `activate ca agents`) — Sync IDE adapters and verify `logs/`.
-2. **`/plan-ca-agent`** — Formulate system design + create 1 `PROTOTYPE` spec in `docs/features/`.
-3. **`/run-ca-agent`** — Build and visually verify the Stage A frontend-first sensory demo (`:3000`).
-4. **`/tdd-ca-agent`** → **`/verify-ca-agent`** — Lock the spec (`APPROVED`), run Red-Green-Refactor for backend/auth, and verify all `AC-*` gates.
-*(Scale up to `/dashboard-ca-agent`, `/security-audit-ca-agent`, or `/team-ecosystem-ca-agent` only when your project grows.)*
+   # Agentic-Development-Framework (ADLC) -> Frontend :4300, Backend :4100
+   node scripts/run_dashboard.js --install --topic "ADLC Multi-Agent"
+   # Additional ADLC AI Security gate:
+   python scripts/ai_security_check.py
+   ```
+
+### Lean Quick-Start Profiles (Fast-Track)
+
+| Track | Framework | 4–5 Step Fast-Track Loop |
+|---|---|---|
+| **SDLC Track** *(Web / SaaS / API)* | `SDD-Vibe-Framework/` | `/activate-ca-agent` → `/plan-ca-agent` (`docs/features/` `PROTOTYPE`) → `/run-ca-agent` (`:3000` UI demo) → `/tdd-ca-agent` (`APPROVED` + Red-Green-Refactor) → `/verify-ca-agent` |
+| **ADLC Track** *(Agents / RAG / LLM / FDE)* | `Agentic-Development-Framework/` | `/activate-ca-agent` → `/team-ecosystem-ca-agent` or `/plan-ca-agent` (`docs/agents/` `AGENT-###` + autonomy/budgets) → `/run-ca-agent` (trajectory sandbox) → `/tdd-ca-agent` (`adlc-evals`) → `/security-audit-ca-agent` (`ai_security_check.py`) → `/verify-ca-agent` |
+
+*(Scale up to `/dashboard-ca-agent`, `/change-request-ca-agent`, or `/handoff-ca-agent` whenever your project grows.)*
 
 ---
 
