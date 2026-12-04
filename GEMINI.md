@@ -1,33 +1,38 @@
-# GEMINI.md — Master Gemini & Antigravity Agent Configuration
-### Autonomous Agent Governance, Dual-Track Architecture & Operational Contracts
+# GEMINI.md — Agentic-SDD-Vibe Master Agent Configuration
+### Dual-Framework Governance: `SDD-Vibe-Framework/` (SDLC) & `Agentic-Development-Framework/` (ADLC)
 
-> **Canonical System Instruction:** This document defines the primary behavioral contract and architectural entry point for Google Antigravity, Gemini CLI, and Gemini-powered autonomous coding agents operating within this repository.
+> **Canonical System Instruction:** This document defines the primary behavioral contract for Google Antigravity, Gemini CLI, and autonomous coding agents operating within **`Agentic-SDD-Vibe`**.
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
 ![Cross-IDE Portability Engine 3D Sync Hub](docs/diagrams/3d-cross-ide-portability.svg)
 
 ---
 
-## 1. Repository 1-in-2 Single Workflow Architecture
+## 1. Dual-Framework Architecture (`Agentic-SDD-Vibe`)
 
-This repository provides a single, unified, production-grade engineering framework blueprint (**SDD-Vibe**):
+This repository provides two clean, standalone, production-grade engineering frameworks that can be used independently or composed together for `HYBRID` applications:
 
 ```text
 =============================================================================================
-                  1-IN-2 SINGLE WORKFLOW FRAMEWORK (SDD-VIBE)
+                  AGENTIC-SDD-VIBE DUAL-FRAMEWORK REPOSITORY
 ---------------------------------------------------------------------------------------------
-* Location:   SDD-Vibe-Framework/
-* Pipeline:   Phase 1 (Architecture & Vibe Discovery) -> Phase 2 (Frontend Sensory Demo)
-              -> Phase 3 (Formal Spec Lock & TDD Red-Green-Refactor) -> Phase 4 (Audit & Ship)
-* Philosophy: Frontend-first visual feedback + contract-first, zero-regression backend/auth
-* Specs:      Living 'docs/features/' (PROTOTYPE -> DRAFT -> IN REVIEW -> APPROVED; Flat/Modular)
-* Testing:    Sensory UI verification (:3000) + Test-First TDD (Red-Green-Refactor)
-* Best For:   All SaaS MVPs, interactive web apps, enterprise core, fintech & healthtech
+1. SDD-Vibe-Framework/              Pure 1-in-2 SDLC (Vibe-Coding + SDD + TDD)
+   * Pipeline: Phase 1 (Architecture) -> Phase 2 (Frontend Sensory Demo :3000)
+               -> Phase 3 (Formal Spec Lock & TDD Red-Green-Refactor) -> Phase 4 (Ship)
+   * Specs:    docs/features/ (Flat, Modular 2.1 Single-Feature, Modular 2.2 Module Folder)
+   * Best For: Web apps, SaaS MVPs, APIs, databases, auth, deterministic software
+
+2. Agentic-Development-Framework/   Pure ADLC (Multi-Agent, 14-Team Ecosystem, Evals, FDE)
+   * Pipeline: Phase 1 (Autonomy & Budgets) -> Phase 2 (Trajectory Sandbox)
+               -> Phase 3 (AGENT-### Lock + Golden/Trajectory/Red-Team Evals) -> Phase 4 (AgentOps)
+   * Specs:    docs/agents/ (Flat & Modular AGENT-### contracts + EVAL-AGENT###-##)
+   * Best For: AI agents, RAG, MCP tool loops, LLM fine-tuning, ML/CV, FDE engagements
 =============================================================================================
 ```
 
 When an agent session begins, defer to the canonical framework instructions:
-- `SDD-Vibe-Framework/GEMINI.md` and `SDD-Vibe-Framework/AGENTS.md`
+- Deterministic SDLC projects: `SDD-Vibe-Framework/GEMINI.md` and `SDD-Vibe-Framework/AGENTS.md`
+- Agentic / ADLC / 14-Team projects: `Agentic-Development-Framework/GEMINI.md` and `Agentic-Development-Framework/AGENTS.md`
 
 ---
 

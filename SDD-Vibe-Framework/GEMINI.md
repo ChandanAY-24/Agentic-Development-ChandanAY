@@ -23,13 +23,13 @@
    - Implement strictly one feature specification at a time (`FEAT-###`).
    - Complete the full cycle, pass all automated tests, update documentation (`docs/task.md`, `docs/error-tracker.md`), and only then proceed to the next spec.
 
-3. **Mandatory Spec Inquiry (Flat vs. Modular):**
-   - When initiating a new feature specification, the agent **MUST ALWAYS ask the developer first**:
-     > *"Would you prefer this specification in **Flat format** (`docs/features/NNN-name.md`) or **Modular format** (`docs/features/NNN-name/{feature,acceptance,test-plan}.md`)?"*
+3. **Mandatory Spec Inquiry (Universal Per-Feature: Flat vs. Modular):**
+   - Different features in the same project may use different spec formats. When initiating a new feature specification, the agent **MUST ALWAYS ask the developer first**:
+     > *"Would you prefer this specification in **1. Flat Mode** (`docs/features/NNN-name.md`), **2.1 Modular Single-Feature Folder** (`docs/features/NNN-name/{feature,acceptance,test-plan}.md`), or **2.2 Modular Multi-Feature Module Folder** (`docs/features/<module>/NNN-name/{feature,acceptance,test-plan}.md`)?"*
    - If the developer does not specify, default by complexity tier:
-     - Tier 1 (Easy, 1–2 files): Flat format.
-     - Tier 2 (Intermediate, 3–6 files): Flat format.
-     - Tier 3 (Hard / Complex, 7+ files): Modular format.
+     - Tier 1 (Easy, 1–2 files): Flat Mode.
+     - Tier 2 (Intermediate, 3–6 files): Flat Mode.
+     - Tier 3 (Hard / Complex, 7+ files): Modular Mode (2.1 or 2.2 when grouping multiple features under a module).
 
 4. **Strict TDD Implementation Cycle (Red → Green → Refactor):**
    - **Red (`/testing-ca-agent`):** Write failing tests mapped to each `AC-FEAT###-##` and confirm they fail with expected error messages.

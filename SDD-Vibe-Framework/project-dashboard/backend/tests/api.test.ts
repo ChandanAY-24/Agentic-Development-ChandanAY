@@ -312,14 +312,14 @@ describe('project-dashboard API (universal workspace sync)', () => {
     }
   });
 
-  it('scans 32 *-ca-agent commands with categories and resolves skills via /api/v1/workspace/skills', async () => {
+  it('scans 17 *-ca-agent workflow commands and resolves skills via /api/v1/workspace/skills', async () => {
     const bootRes = await app.inject({ method: 'GET', url: '/api/v1/bootstrap' });
     assert.equal(bootRes.statusCode, 200);
     const cmds = bootRes.json().workspaceContext.commands as Array<{ command: string; category: string }>;
     assert.equal(cmds.some((c) => c.command === '/README'), false);
-    assert.equal(cmds.length, 32);
-    assert.equal(cmds.filter((c) => c.category === 'workflow').length, 18);
-    assert.equal(cmds.filter((c) => c.category === 'team').length, 14);
+    assert.equal(cmds.length, 17);
+    assert.equal(cmds.filter((c) => c.category === 'workflow').length, 17);
+    assert.equal(cmds.filter((c) => c.category === 'team').length, 0);
 
     const repoRoot = path.resolve(process.cwd(), '../..');
     fs.mkdirSync(path.join(tmpWorkspace, 'scripts'), { recursive: true });
@@ -333,17 +333,8 @@ describe('project-dashboard API (universal workspace sync)', () => {
     const skillBody = skillRes.json();
     assert.ok(Array.isArray(skillBody.active));
     assert.ok(skillBody.active.some((s: { name: string }) => s.name === 'tdd-enforcer'));
-    assert.ok(skillBody.team_context?.teams?.includes('team-4'));
-
-    const teamSkillRes = await app.inject({
-      method: 'GET',
-      url: '/api/v1/workspace/skills?command=/team-3-ca-agent&track=SDLC',
-    });
-    assert.equal(teamSkillRes.statusCode, 200);
-    const teamSkillBody = teamSkillRes.json();
-    assert.equal(teamSkillBody.team_context?.team_id, 'team-3');
-    assert.equal(teamSkillBody.best_git_refs?.[0]?.repo, 'vercel-labs/agent-skills');
-    assert.ok(Array.isArray(teamSkillBody.active) && teamSkillBody.active.length > 0);
+    assert.ok(skillBody.active.some((s: { name: string }) => s.name === 'spec-validator'));
+    assert.equal(skillBody.team_context, null);
   });
 
   it('enforces meetingsEnabled default false, validates/normalizes provider URLs, and provisions system-defined custom rooms', async () => {

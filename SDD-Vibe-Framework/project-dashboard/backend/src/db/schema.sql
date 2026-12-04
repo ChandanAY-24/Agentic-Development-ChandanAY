@@ -115,4 +115,3 @@ CREATE INDEX IF NOT EXISTS idx_tasks_status ON tasks(status);
 CREATE INDEX IF NOT EXISTS idx_token_events_project_id ON token_events(project_id);
 CREATE INDEX IF NOT EXISTS idx_token_events_created_at ON token_events(created_at);
 CREATE INDEX IF NOT EXISTS idx_chat_messages_created_at ON chat_messages(created_at);
-CREATE INDEX IF NOT EXISTS idx_chat_messages_thread_id ON chat_messages(thread_id);

@@ -29,10 +29,6 @@ argument-hint: "[FEAT-### version and task summary]"
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.
 
-## Ecosystem Team Mapping (Optional JIT)
-- **Step & Team:** `Step 4` → **Team 1** (`/team-1-ca-agent`) | **Playbook:** `.agents/skills/agentic-team-ecosystem/references/06-kanban-gsheet-and-token-ops.md`
-- **Best Git Reference (Rank #1):** [`paperclipai/paperclip`](https://github.com/paperclipai/paperclip) (`Tier 2`)
-
 ## Stop conditions
 
 **MUST** stop on an unauthorized feature, baseline conflict, credential exposure, failed blocking gate, or missing approval.

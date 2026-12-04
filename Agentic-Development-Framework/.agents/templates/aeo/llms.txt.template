@@ -1,0 +1,17 @@
+# {{PROJECT_NAME}}
+
+> {{TAGLINE}}
+
+Canonical URL: {{BASE_URL}}
+Full Context: {{BASE_URL}}/llms-full.txt
+
+## Agent Instructions
+
+- Read `docs/spec.md` and `docs/features/` before modifying application behavior.
+- Use `/run-ca-agent` for Stage A frontend verification and `/tdd-ca-agent` for Stage B TDD.
+
+## Core Documentation
+
+- [Home]({{BASE_URL}}/): Primary product overview and structured capabilities.
+- [API / Reference]({{BASE_URL}}/docs): Endpoints, schemas, and integration guide.
+- [FAQ]({{BASE_URL}}/#faq): Direct answers to common developer and user questions.

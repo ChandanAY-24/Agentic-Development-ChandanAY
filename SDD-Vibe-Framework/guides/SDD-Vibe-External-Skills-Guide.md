@@ -12,7 +12,7 @@
 [![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](../../LICENSE.md)
 
 **Engineering Lead:** Chandan Adhikary · **Release:** SDD-Vibe 2.0.0 Universal  
-**Canonical Registry:** [07-curated-external-skills-registry.md](../.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md) · **Policy:** [docs/skills.md](../docs/skills.md)
+**Canonical Registry:** [docs/skills.md](../docs/skills.md) · **Policy:** [docs/skills.md](../docs/skills.md)
 
 </div>
 

@@ -23,16 +23,27 @@ const DASHBOARD_DIR = path.join(ROOT, "project-dashboard");
 const BACKEND_DIR = path.join(DASHBOARD_DIR, "backend");
 const FRONTEND_DIR = path.join(DASHBOARD_DIR, "frontend");
 
-const args = new Set(process.argv.slice(2));
+const rawArgs = process.argv.slice(2);
+const args = new Set(rawArgs);
 const chartsMode = args.has("--charts") || args.has("--analytics");
 const shouldOpen = args.has("--open") || chartsMode;
 const autoInstall = args.has("--install");
 
+function parseArgValue(flag) {
+  for (let i = 0; i < rawArgs.length; i += 1) {
+    const a = rawArgs[i];
+    if (a.startsWith(`${flag}=`)) return a.slice(flag.length + 1);
+    if (a === flag && i + 1 < rawArgs.length) return rawArgs[i + 1];
+  }
+  return undefined;
+}
+
 const isWindows = process.platform === "win32";
 const npmCmd = isWindows ? "npm.cmd" : "npm";
 
-const FRONTEND_PORT = process.env.FRONTEND_PORT || "3000";
-const BACKEND_PORT = process.env.PORT || "4000";
+const FRONTEND_PORT = parseArgValue("--frontend-port") || process.env.FRONTEND_PORT || "4200";
+const BACKEND_PORT = parseArgValue("--backend-port") || process.env.BACKEND_PORT || process.env.PORT || "4000";
+const PROJECT_TOPIC = parseArgValue("--topic") || process.env.PROJECT_TOPIC || "1-in-2 SDLC · Vibe-Coding + SDD + TDD";
 const targetPath = chartsMode ? "/analytics" : "/home";
 const frontendUrl = `http://127.0.0.1:${FRONTEND_PORT}${targetPath}`;
 const chartsUrl = `http://127.0.0.1:${FRONTEND_PORT}/analytics`;
@@ -138,17 +149,37 @@ function main() {
     env: {
       ...process.env,
       PORT: BACKEND_PORT,
+      BACKEND_PORT,
+      FRONTEND_PORT,
+      PROJECT_TOPIC,
       SDD_WORKSPACE_ROOT: process.env.SDD_WORKSPACE_ROOT || ROOT,
     },
   });
   children.push(backend);
 
-  const frontend = spawn(npmCmd, ["run", "dev"], {
-    cwd: FRONTEND_DIR,
-    stdio: "inherit",
-    shell: isWindows,
-    env: process.env,
-  });
+  const viteBin = path.join(FRONTEND_DIR, "node_modules", "vite", "bin", "vite.js");
+  const frontend = fs.existsSync(viteBin)
+    ? spawn(process.execPath, [viteBin, "--port", FRONTEND_PORT], {
+        cwd: FRONTEND_DIR,
+        stdio: "inherit",
+        env: {
+          ...process.env,
+          FRONTEND_PORT,
+          BACKEND_PORT,
+          PROJECT_TOPIC,
+        },
+      })
+    : spawn(npmCmd, ["run", "dev"], {
+        cwd: FRONTEND_DIR,
+        stdio: "inherit",
+        shell: isWindows,
+        env: {
+          ...process.env,
+          FRONTEND_PORT,
+          BACKEND_PORT,
+          PROJECT_TOPIC,
+        },
+      });
   children.push(frontend);
 
   const onChildExit = (name) => (code) => {

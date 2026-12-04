@@ -4,8 +4,8 @@
 
 - **Version:** `2.1.0`
 - **License:** MIT (`LICENSE.md`)
-- **Canonical Showcase:** https://chandanay-24.github.io/Agentic-Development-ChandanAY/
-- **GitHub Repository:** https://github.com/ChandanAY-24/Agentic-Development-ChandanAY
+- **Canonical Showcase:** https://chandanay-24.github.io/Agentic-Development-SDD-Vibe-ChandanAY/
+- **GitHub Repository:** https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY
 - **Dependencies:** Zero external `npm` or `pip` dependencies for the core framework (`Python 3.9+` stdlib & `Node.js >= 18.0.0`).
 
 ---

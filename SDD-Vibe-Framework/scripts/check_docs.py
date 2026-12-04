@@ -139,24 +139,48 @@ def header_value(text: str, field: str) -> str | None:
     return m.group(1) if m else None
 
 
+FEATURE_DIR_RE = re.compile(r"^(\d{3})-[a-z0-9]+(?:-[a-z0-9]+)*$")
+FLAT_FILE_RE = re.compile(r"^(\d{3})-[a-z0-9]+(?:-[a-z0-9]+)*\.md$")
+MODULE_DIR_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+
+def _collect_modular(feature_dir: Path, num: str, found: list[tuple[str, Path, list[Path]]]) -> None:
+    parts = [feature_dir / "feature.md", feature_dir / "acceptance.md", feature_dir / "test-plan.md"]
+    for part in parts:
+        if not part.exists():
+            err(f"{rel(feature_dir)}: modular feature is missing {part.name}")
+    found.append((num, feature_dir / "feature.md", [x for x in parts if x.exists()]))
+
+
 def features() -> list[tuple[str, Path, list[Path]]]:
     """Return (number, header_file, all_files) for each feature."""
-    found = []
+    found: list[tuple[str, Path, list[Path]]] = []
     for p in sorted(FEATURES.iterdir()) if FEATURES.exists() else []:
-        if p.name in NON_FEATURE:
+        if p.name in NON_FEATURE or p.name.startswith("."):
             continue
-        m = re.match(r"^(\d{3})-[a-z0-9]+(?:-[a-z0-9]+)*(\.md)?$", p.name)
-        if not m or (p.is_file() and not m.group(2)) or (p.is_dir() and m.group(2)):
-            err(f"{rel(p)}: feature name must be 'NNN-kebab-name.md' (flat) or 'NNN-kebab-name/' (modular)")
-            continue
-        if p.is_dir():
-            parts = [p / "feature.md", p / "acceptance.md", p / "test-plan.md"]
-            for part in parts:
-                if not part.exists():
-                    err(f"{rel(p)}: modular feature is missing {part.name}")
-            found.append((m.group(1), p / "feature.md", [x for x in parts if x.exists()]))
-        else:
+        if p.is_file():
+            m = FLAT_FILE_RE.match(p.name)
+            if not m:
+                err(f"{rel(p)}: flat feature must be 'NNN-kebab-name.md'")
+                continue
             found.append((m.group(1), p, [p]))
+        elif p.is_dir():
+            m = FEATURE_DIR_RE.match(p.name)
+            if m:
+                _collect_modular(p, m.group(1), found)
+            elif MODULE_DIR_RE.match(p.name):
+                sub_features = [c for c in sorted(p.iterdir()) if not c.name.startswith(".")]
+                if not sub_features:
+                    err(f"{rel(p)}: module folder must contain at least one 'NNN-kebab-name/' feature")
+                    continue
+                for child in sub_features:
+                    cm = FEATURE_DIR_RE.match(child.name) if child.is_dir() else None
+                    if not cm:
+                        err(f"{rel(child)}: feature inside module folder must be 'NNN-kebab-name/'")
+                        continue
+                    _collect_modular(child, cm.group(1), found)
+            else:
+                err(f"{rel(p)}: must be 'NNN-kebab-name/' (feature) or 'kebab-name/' (module folder)")
     return found
 
 
@@ -317,35 +341,6 @@ def check_skill_triggers() -> None:
         for ref_skill in re.findall(r"\.agents/skills/([a-z0-9-]+)(?:/SKILL\.md)?", content):
             if not (ROOT / ".agents" / "skills" / ref_skill / "SKILL.md").exists():
                 err(f"{rel(cmd_file)}: referenced skill '{ref_skill}' does not exist")
-
-    team_map = data.get("team_mapping", {})
-    for tid in [f"team-{i}" for i in range(1, 15)]:
-        if tid not in team_map:
-            err(f".agents/skills/skill-triggers.json: missing '{tid}' in team_mapping")
-            continue
-        tcfg = team_map[tid]
-        tcmd = tcfg.get("command", "").lstrip("/")
-        if not (cmd_dir / f"{tcmd}.md").exists():
-            err(f".agents/skills/skill-triggers.json: team '{tid}' command '{tcfg.get('command')}' missing")
-        for pcmd in tcfg.get("paired_commands", []):
-            if not (cmd_dir / f"{pcmd.lstrip('/')}.md").exists():
-                err(f".agents/skills/skill-triggers.json: team '{tid}' paired command '{pcmd}' missing")
-        pb = tcfg.get("playbook", "")
-        if not pb or not (ROOT / pb).exists():
-            err(f".agents/skills/skill-triggers.json: team '{tid}' playbook '{pb}' missing")
-        gref = tcfg.get("best_git_ref", {})
-        if not str(gref.get("url", "")).startswith("https://github.com/"):
-            err(f".agents/skills/skill-triggers.json: team '{tid}' best_git_ref.url must be a https://github.com/ URL")
-
-    for cmd, ccfg in data.get("command_team_map", {}).items():
-        if not (cmd_dir / f"{cmd.lstrip('/')}.md").exists():
-            err(f".agents/skills/skill-triggers.json: command_team_map '{cmd}' does not exist")
-        pb = ccfg.get("playbook", "")
-        if not pb or not (ROOT / pb).exists():
-            err(f".agents/skills/skill-triggers.json: command_team_map '{cmd}' playbook '{pb}' missing")
-        gref = ccfg.get("best_git_ref", {})
-        if not str(gref.get("url", "")).startswith("https://github.com/"):
-            err(f".agents/skills/skill-triggers.json: command_team_map '{cmd}' best_git_ref.url must be a https://github.com/ URL")
 
 
 def main() -> int:

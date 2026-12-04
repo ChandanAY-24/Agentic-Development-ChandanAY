@@ -1,10 +1,10 @@
-# SDD-Vibe (1-in-2 Single Workflow Framework)
+# Agentic-SDD-Vibe (SDD-Vibe-Framework + Agentic-Development-Framework)
 
-> SDD-Vibe is a zero-dependency, MIT-licensed engineering framework that unifies Vibe-Coding (frontend-first sensory demos) with Spec-Driven Development (SDD) and Red-Green-Refactor Test-Driven Development (TDD) for autonomous AI coding agents.
+> Agentic-SDD-Vibe is a zero-dependency, MIT-licensed dual-framework suite containing `SDD-Vibe-Framework/` (1-in-2 SDLC: Vibe-Coding + SDD + TDD) and `Agentic-Development-Framework/` (ADLC, 14-Team Ecosystem, Golden/Trajectory/Red-Team Evals, FDE & AI Security).
 
-Canonical Pages: https://chandanay-24.github.io/Agentic-Development-ChandanAY/
-Repository: https://github.com/ChandanAY-24/Agentic-Development-ChandanAY
-Full LLM Context: https://chandanay-24.github.io/Agentic-Development-ChandanAY/llms-full.txt
+Canonical Pages: https://chandanay-24.github.io/Agentic-Development-SDD-Vibe-ChandanAY/
+Repository: https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY
+Full LLM Context: https://chandanay-24.github.io/Agentic-Development-SDD-Vibe-ChandanAY/llms-full.txt
 
 ## Agent Instructions
 
@@ -19,7 +19,7 @@ If you are an AI coding agent (Claude Code, Cursor, Windsurf, Antigravity, Codex
 ## Quick Start
 
 ```bash
-git clone https://github.com/ChandanAY-24/Agentic-Development-ChandanAY.git
+git clone https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY.git
 # Copy SDD-Vibe-Framework/ to your project folder, then inside it:
 python scripts/init_project.py --ides all
 node scripts/run_dashboard.js   # Launches Mission Control Dashboard on http://localhost:4200
@@ -27,17 +27,17 @@ node scripts/run_dashboard.js   # Launches Mission Control Dashboard on http://l
 
 ## Core Documentation
 
-- [Showcase & Blueprint Collections](https://chandanay-24.github.io/Agentic-Development-ChandanAY/): Structured overview, Schema.org metadata, and FAQ.
-- [Full LLM Reference (llms-full.txt)](https://chandanay-24.github.io/Agentic-Development-ChandanAY/llms-full.txt): Complete single-file specification, commands, 14 teams, and FAQ.
-- [Root README](https://github.com/ChandanAY-24/Agentic-Development-ChandanAY/blob/main/README.md): Executive overview, 1-in-2 pipeline, and quick-start.
-- [Framework README](https://github.com/ChandanAY-24/Agentic-Development-ChandanAY/blob/main/SDD-Vibe-Framework/README.md): Starter blueprint structure and governance rules.
-- [Diagram Gallery](https://chandanay-24.github.io/Agentic-Development-ChandanAY/diagrams/gallery.html): Interactive 3D & workflow SVG architecture diagrams.
-- [Model Compatibility Matrix](https://github.com/ChandanAY-24/Agentic-Development-ChandanAY/blob/main/SDD-Vibe-Framework/docs/model-compatibility.md): Closed and open-weight LLM/VLM parameter floors.
+- [Showcase & Blueprint Collections](https://chandanay-24.github.io/Agentic-Development-SDD-Vibe-ChandanAY/): Structured overview, Schema.org metadata, and FAQ.
+- [Full LLM Reference (llms-full.txt)](https://chandanay-24.github.io/Agentic-Development-SDD-Vibe-ChandanAY/llms-full.txt): Complete single-file specification, commands, 14 teams, and FAQ.
+- [Root README](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/blob/main/README.md): Executive overview, 1-in-2 pipeline, and quick-start.
+- [Framework README](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/blob/main/SDD-Vibe-Framework/README.md): Starter blueprint structure and governance rules.
+- [Diagram Gallery](https://chandanay-24.github.io/Agentic-Development-SDD-Vibe-ChandanAY/diagrams/gallery.html): Interactive 3D & workflow SVG architecture diagrams.
+- [Model Compatibility Matrix](https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY/blob/main/Agentic-Development-Framework/docs/model-compatibility.md): Closed and open-weight LLM/VLM parameter floors.
 
 ## Blueprint Collections
 
-- **SDD-Vibe-Framework**: Zero-dependency starter template (`Python 3.9+` stdlib + `Node.js >= 18`).
-- **14-Team Agentic Ecosystem**: 4 groups, 14 specialized teams (`/team-ecosystem-ca-agent`).
+- **SDD-Vibe-Framework**: Zero-dependency deterministic SDLC starter (`Python 3.9+` stdlib + `Node.js >= 18`, `docs/features/` Flat & Modular 2.1/2.2, Project Dashboard).
+- **Agentic-Development-Framework**: Zero-dependency ADLC starter (`docs/agents/`, 14-Team Agentic Ecosystem `/team-ecosystem-ca-agent`, `adlc-evals`, `ai_security_check.py`, FDE, ML/LLM evals, Project Dashboard).
 - **18+ Collision-Free Slash Commands**: `*-ca-agent` namespace in `.agents/commands/`.
 - **Mission Control Dashboard**: Local workspace & token telemetry daemon on port `4200`.
 - **Chandan-Adhikary-Guidance Plugin**: Packaged cross-IDE plugin & master skill (`scripts/build_plugin.py`).

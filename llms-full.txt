@@ -1,11 +1,11 @@
-# SDD-Vibe — Complete Answer-Engine & LLM Context (`llms-full.txt`)
+# Agentic-SDD-Vibe — Complete Answer-Engine & LLM Context (`llms-full.txt`)
 
-> **Entity Summary:** SDD-Vibe (1-in-2 Single Workflow Framework) is an open-source, zero-dependency, MIT-licensed engineering framework created by Chandan Adhikary. It unifies rapid Vibe-Coding (frontend-first sensory prototyping) with Spec-Driven Development (SDD) and Red-Green-Refactor Test-Driven Development (TDD) for autonomous AI coding agents across Claude Code, Cursor, Windsurf, Antigravity, Codex, OpenCode, Trae, and VS Code.
+> **Entity Summary:** Agentic-SDD-Vibe is an open-source, zero-dependency, MIT-licensed dual-framework engineering suite created by Chandan Adhikary. It pairs `SDD-Vibe-Framework/` (1-in-2 SDLC: Vibe-Coding + SDD + TDD) with `Agentic-Development-Framework/` (ADLC, 14-Team Ecosystem, Golden/Trajectory/Red-Team Evals, FDE, and OWASP LLM/Agentic Top-10 AI Security) across Claude Code, Cursor, Windsurf, Antigravity, Codex, OpenCode, Trae, and VS Code.
 
-- **Version:** `2.1.0`
+- **Version:** `2.2.0`
 - **License:** MIT (`LICENSE.md`)
-- **Canonical Showcase:** https://chandanay-24.github.io/Agentic-Development-ChandanAY/
-- **GitHub Repository:** https://github.com/ChandanAY-24/Agentic-Development-ChandanAY
+- **Canonical Showcase:** https://chandanay-24.github.io/Agentic-Development-SDD-Vibe-ChandanAY/
+- **GitHub Repository:** https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY
 - **Dependencies:** Zero external `npm` or `pip` dependencies for the core framework (`Python 3.9+` stdlib & `Node.js >= 18.0.0`).
 
 ---
@@ -25,9 +25,10 @@
 
 | Collection | Location | Contents | Tech Stack / Runtime |
 |---|---|---|---|
-| **SDD-Vibe-Framework** | `SDD-Vibe-Framework/` | Core 1-in-2 starter template, `docs/`, `guides/`, `playbooks/`, `scripts/` | Python 3.9+ stdlib, Node.js >= 18 |
-| **18+ Slash Commands** | `SDD-Vibe-Framework/.agents/commands/` | Collision-free `*-ca-agent` workflow contracts | Markdown + YAML frontmatter |
-| **14-Team Agentic Ecosystem** | `SDD-Vibe-Framework/.agents/skills/agentic-team-ecosystem/` | 4 Groups, 14 specialized teams (Kanban, Arch, UI, Dev, QA, Sec, Docs, Marketing/AEO/GEO) | Agent Skills Standard |
+| **SDD-Vibe-Framework** | `SDD-Vibe-Framework/` | Pure 1-in-2 SDLC starter template, `docs/features/`, `guides/`, `playbooks/`, `scripts/` | Python 3.9+ stdlib, Node.js >= 18 |
+| **Agentic-Development-Framework** | `Agentic-Development-Framework/` | Pure ADLC starter template, `docs/agents/`, Golden/Trajectory/Red-Team evals, `ai_security_check.py`, FDE | Python 3.9+ stdlib, Node.js >= 18 |
+| **17+ Slash Commands** | `SDD-Vibe-Framework/.agents/commands/` | 17 canonical `*-ca-agent` SDLC workflow contracts (32 including team commands in `Agentic-Development-Framework/`) | Markdown + YAML frontmatter |
+| **14-Team Agentic Ecosystem** | `Agentic-Development-Framework/.agents/skills/agentic-team-ecosystem/` | 4 Groups, 14 specialized teams (Kanban, Arch, UI, Dev, QA, Sec, Docs, Marketing/AEO/GEO) | Agent Skills Standard |
 | **Mission Control Dashboard** | `SDD-Vibe-Framework/project-dashboard/` | Local Kanban, agent inbox, & token telemetry UI (`:4200`) | React, TypeScript, Vite, Tailwind, Node.js |
 | **3D & Workflow SVG Pack** | `docs/diagrams/` | 19 architecture & pipeline SVGs + `gallery.html` | Pure SVG + HTML |
 | **AEO Starter Templates** | `SDD-Vibe-Framework/.agents/templates/aeo/` | `llms.txt`, `robots.txt`, `sitemap.xml`, `Schema.org` JSON-LD templates + `check_aeo.py` | Markdown, XML, JSON-LD, Python stdlib |
@@ -73,4 +74,4 @@ A: It supports Antigravity, Claude Code, Cursor, Windsurf, OpenCode, Codex, Trae
 A: SDD-Vibe is released under the MIT License (`LICENSE.md`). Projects instantiated from `SDD-Vibe-Framework/` retain full sovereignty to choose any license for their own applications, including unlimited personal and commercial use.
 
 **Q: How do I verify AEO and documentation integrity?**
-A: Run `python SDD-Vibe-Framework/scripts/check_aeo.py --check`, `python SDD-Vibe-Framework/scripts/check_docs.py`, `python SDD-Vibe-Framework/scripts/manifest.py --check`, and `node SDD-Vibe-Framework/scripts/run-tests.js`.
+A: Run `python SDD-Vibe-Framework/scripts/check_aeo.py --check`, `python SDD-Vibe-Framework/scripts/check_docs.py`, `python Agentic-Development-Framework/scripts/check_docs.py`, `python Agentic-Development-Framework/scripts/ai_security_check.py`, and `node SDD-Vibe-Framework/tests/test_framework_scripts.js` / `node Agentic-Development-Framework/tests/test_framework_scripts.js`.

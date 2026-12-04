@@ -29,10 +29,6 @@ argument-hint: "[release version, e.g. v1.0.0]"
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.
 
-## Ecosystem Team Mapping (Optional JIT)
-- **Step & Teams:** `Step 8` → **Team 9** (`/team-9-ca-agent`) + **Team 14** (`/team-14-ca-agent`) | **Playbook:** `.agents/skills/agentic-team-ecosystem/references/08-production-security-geo-checklist.md`
-- **Best Git Reference (Rank #1):** [`aquasecurity/trivy`](https://github.com/aquasecurity/trivy) (`Tier 1`)
-
 ## Stop conditions
 
 **MUST** stop on an unauthorized feature, baseline conflict, credential exposure, failed blocking gate, or missing approval.

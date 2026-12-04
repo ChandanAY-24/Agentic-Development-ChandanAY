@@ -296,6 +296,7 @@ export interface WorkspaceContextInfo {
   gitDirtyCount: number;
   gitDirtyFiles?: string[];
   frameworkVersion: string;
+  projectTopic?: string;
   features: WorkspaceFeature[];
   commands: WorkspaceCommand[];
   decisions: WorkspaceDecision[];

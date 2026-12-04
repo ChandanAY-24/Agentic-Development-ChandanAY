@@ -66,6 +66,7 @@ export async function createDatabase(options?: {
         await adapter.execute(`ALTER TABLE chat_messages ADD COLUMN ${colName} ${colDef}`);
       }
     }
+    await adapter.execute('CREATE INDEX IF NOT EXISTS idx_chat_messages_thread_id ON chat_messages(thread_id)');
   } else {
     const pgMigrations: Array<[string, string]> = [
       ['completed_action_items', "TEXT NOT NULL DEFAULT '[]'"],

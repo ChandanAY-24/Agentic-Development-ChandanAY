@@ -15,7 +15,7 @@
 
 **Framework Lead:** Chandan Adhikary · **Release:** `v2.2.0` (Production-Grade Universal)  
 **Target Domains:** SaaS MVPs · Enterprise Core · FinTech · HealthTech · Modern Web Apps · Regulated Systems  
-**Supported AI Brains (Any Brain — Closed & Open-Weight NLP / LLM / VLM / VVLM):** Gemini `2.5+` · Claude `3.5/3.7+` · OpenAI `GPT-4o/o3-mini/4.1+` · DeepSeek `V3/R1+` · Qwen `2.5-Coder-32B/Qwen3+` · Kimi `k1.5/K2+` · Mistral `Small 3/Codestral 25.01/Large 2+` · Llama `3.3 70B/4+` · Gemma `3 12B/27B+` ([Full Matrix & Parameter Floors](docs/model-compatibility.md))
+**Supported AI Brains (Any Brain — Closed & Open-Weight NLP / LLM / VLM / VVLM):** Gemini `2.5+` · Claude `3.5/3.7+` · OpenAI `GPT-4o/o3-mini/4.1+` · DeepSeek `V3/R1+` · Qwen `2.5-Coder-32B/Qwen3+` · Kimi `k1.5/K2+` · Mistral `Small 3/Codestral 25.01/Large 2+` · Llama `3.3 70B/4+` · Gemma `3 12B/27B+` (see `Agentic-Development-Framework/docs/model-compatibility.md`)
 
 [🌟 Framework Overview](#-framework-overview) • [🏛️ Hybrid Pipeline](#️-1-in-2-hybrid-staged-pipeline) • [🤖 Agentic Skill Workflow](#-agentic-team-ecosystem-workflow-first-choice) • [🔄 Traceability Flow](#-spec-to-code-traceability-contract) • [⚡ Quick-Start](#-quick-start-guide) • [🛡️ Slash Commands](#️-collision-free-agent-slash-commands--ca-agent) • [📁 Structure](#-repository-structure--component-map) • [📋 Governance](#-governance-rules--policies)
 
@@ -126,7 +126,7 @@ IN REVIEW → APPROVED`"]:::gov
 
 ## 🤖 Agentic Team Ecosystem Workflow (First Choice)
 
-> **First-Choice Feature Development:** Whole features are developed through [`.agents/skills/agentic-team-ecosystem/SKILL.md`](.agents/skills/agentic-team-ecosystem/SKILL.md) (`/team-ecosystem-ca-agent`), with **SDD-Vibe's 18 `-ca-agent` slash commands, spec locks, and TDD gates triggering at each step** and **Team 14 (Manual Workflow Guider)** coaching the developer at every gate. *(See [`guides/SDD-Vibe-Team-Based-Guide.md`](guides/SDD-Vibe-Team-Based-Guide.md) for the detailed "When & What to Use" guide for all 14 teams.)*
+> **First-Choice Feature Development:** Whole features are developed through `Agentic-Development-Framework` (`/team-ecosystem-ca-agent`), with **SDD-Vibe's 18 `-ca-agent` slash commands, spec locks, and TDD gates triggering at each step** and **Team 14 (Manual Workflow Guider)** coaching the developer at every gate. *(See [`guides/SDD-Vibe-Team-Based-Guide.md`](guides/SDD-Vibe-Team-Based-Guide.md) for the detailed "When & What to Use" guide for all 14 teams.)*
 
 ### Steps 0–9 Execution & Trigger Matrix
 
@@ -290,6 +290,6 @@ Structured Runtime Logs • Redacted PII`"]:::log
 - **Traceability Requirement:** All tests must carry `TEST-FEAT###-## / AC-FEAT###-##: <behavior>` in their title.
 - **Development Logging:** All command runs and background test suites must write sanitized output to `logs/*.log`.
 - **Execution Playbooks (`playbooks/`):** Operational `.txt` runbooks (`01-Setup-Project.txt` through `11-Checklist.txt`) govern setup, implementation, feature specs, auth, MCP, integrations, QA, debugging, validation, error handling, and release checklists.
-- **Granular Feature Workflow & External Skills:** Follow [`docs/granular-feature-workflow.md`](docs/granular-feature-workflow.md) for Tier 1–3 feature pacing, and [`07-curated-external-skills-registry.md`](.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md) for verified GitHub/official external skills and plugins.
-- **Dual-Track ADLC vs. SDLC & Forward Deployed Engineering (FDE):** Supports deterministic `SDLC`, probabilistic `ADLC` ([`docs/adlc.md`](docs/adlc.md)), `HYBRID` builds, and an optional `FDE` Field-to-Core overlay ([`docs/forward-deployed-engineering.md`](docs/forward-deployed-engineering.md))—see [`guides/SDD-Vibe-ADLC-vs-SDLC-and-FDE-Guide.md`](guides/SDD-Vibe-ADLC-vs-SDLC-and-FDE-Guide.md).
+- **Granular Feature Workflow & External Skills:** Follow [`docs/granular-feature-workflow.md`](docs/granular-feature-workflow.md) for Tier 1–3 feature pacing, and [`docs/skills.md`](docs/skills.md) for verified GitHub/official external skills and plugins.
+- **Dual-Track ADLC vs. SDLC & Forward Deployed Engineering (FDE):** Supports deterministic `SDLC`, probabilistic `ADLC` (`Agentic-Development-Framework/docs/adlc.md`), `HYBRID` builds, and an optional `FDE` Field-to-Core overlay (`Agentic-Development-Framework/docs/forward-deployed-engineering.md`)—see `Agentic-Development-Framework/guides/SDD-Vibe-ADLC-vs-SDLC-and-FDE-Guide.md`.
 - **AEO & AI-Agent Discoverability:** Reusable `llms.txt`, `robots.txt`, `sitemap.xml`, and `Schema.org` JSON-LD starter templates live in [`.agents/templates/aeo/`](.agents/templates/aeo/), validated by `python scripts/check_aeo.py --check`.

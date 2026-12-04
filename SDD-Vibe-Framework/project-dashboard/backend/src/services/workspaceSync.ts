@@ -106,6 +106,22 @@ async function runSyncWorkspaceToDb(
     );
   }
 
+  // 2b. Keep settings.workspaceRoot aligned when stale/missing or explicitly overridden
+  const settingsRows = await db.query<{ id: string; payload: string }>('SELECT id, payload FROM settings WHERE id = ?', ['default']);
+  if (settingsRows.length > 0) {
+    try {
+      const parsed = JSON.parse(settingsRows[0].payload) as Record<string, unknown>;
+      const currentRoot = typeof parsed.workspaceRoot === 'string' ? parsed.workspaceRoot : '';
+      const hasExplicitOverride = Boolean(explicitRoot || process.env.SDD_WORKSPACE_ROOT);
+      if (!currentRoot || !fs.existsSync(currentRoot) || (hasExplicitOverride && currentRoot !== scan.workspaceRoot)) {
+        parsed.workspaceRoot = scan.workspaceRoot;
+        await db.execute('UPDATE settings SET payload = ? WHERE id = ?', [JSON.stringify(parsed), 'default']);
+      }
+    } catch {
+      // ignore malformed settings JSON
+    }
+  }
+
   // 3. Upsert real git commits into project_updates (deduplicated by commit_ref)
   const existingUpdates = await db.query<{ commit_ref: string | null }>(
     'SELECT commit_ref FROM project_updates WHERE project_id = ? AND commit_ref IS NOT NULL',

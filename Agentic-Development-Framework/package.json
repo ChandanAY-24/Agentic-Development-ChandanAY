@@ -1,0 +1,36 @@
+{
+  "name": "agentic-development-framework",
+  "version": "2.2.0",
+  "description": "Agentic Development Framework: ADLC, Multi-Agent 14-Team Ecosystem, Golden/Trajectory/Red-Team Evals, FDE, AI Security & Project Dashboard",
+  "private": true,
+  "scripts": {
+    "test": "node scripts/run-tests.js",
+    "test:unit": "node scripts/run-tests.js --filter unit",
+    "test:parser": "node scripts/run-tests.js --filter parser",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "check:docs": "python scripts/check_docs.py",
+    "check:manifest": "python scripts/manifest.py --check",
+    "dashboard": "node scripts/run_dashboard.js",
+    "project-dashboard": "node scripts/run_dashboard.js",
+    "dashboard:charts": "node scripts/run_dashboard.js --charts",
+    "dashboard:test": "npm --prefix project-dashboard/backend test",
+    "dashboard:build": "npm --prefix project-dashboard/backend run build && npm --prefix project-dashboard/frontend run build"
+  },
+  "keywords": [
+    "sdd",
+    "tdd",
+    "vibe-coding",
+    "ai-agents",
+    "framework",
+    "spec-driven-development"
+  ],
+  "author": "Chandan Adhikary",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "devDependencies": {}
+}

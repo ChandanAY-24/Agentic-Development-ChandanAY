@@ -1,5 +1,5 @@
-# AI-Powered Project Development Framework
-### 🧭 1-in-2 Single Workflow Framework: Unified Vibe-Coding + Spec-Driven Development (SDD + TDD)
+# Agentic-SDD-Vibe — Dual-Framework Engineering Suite
+### 🧭 `SDD-Vibe-Framework/` (1-in-2 SDLC: Vibe-Coding + SDD + TDD) & 🤖 `Agentic-Development-Framework/` (ADLC + 14-Team Ecosystem + FDE)
 
 <!-- SDD-VIBE-3D-DIAGRAM -->
 ![SDD-Vibe 1-in-2 Single Workflow 3D Stack](docs/diagrams/3d-sdd-vibe-pipeline.svg)
@@ -14,19 +14,22 @@
 
 **Engineering Lead:** Chandan Adhikary · **Standard:** Production-Grade Universal Release  
 **Supported Platforms:** Claude Code · Cursor · Windsurf · Antigravity · OpenCode · Codex · Trae · VS Code  
-**Supported AI Brains (Closed & Open-Weight NLP / LLM / VLM / VVLM):** Gemini `2.5+` · Claude `3.5 Haiku / 3.7 Sonnet+` · OpenAI `GPT-4o / o3-mini / 4.1+` · DeepSeek `V3 / R1+` · Qwen `2.5-Coder-32B / Qwen3 / 2.5-VL+` · Kimi `k1.5 / K2+` · Mistral `Small 3 / Codestral 25.01 / Large 2+` · Llama `3.3 70B / 4+` · Gemma `3 12B/27B+` — see [Model Compatibility & Minimum Versions](SDD-Vibe-Framework/docs/model-compatibility.md)
+**Supported AI Brains (Closed & Open-Weight NLP / LLM / VLM / VVLM):** Gemini `2.5+` · Claude `3.5 Haiku / 3.7 Sonnet+` · OpenAI `GPT-4o / o3-mini / 4.1+` · DeepSeek `V3 / R1+` · Qwen `2.5-Coder-32B / Qwen3 / 2.5-VL+` · Kimi `k1.5 / K2+` · Mistral `Small 3 / Codestral 25.01 / Large 2+` · Llama `3.3 70B / 4+` · Gemma `3 12B/27B+` — see [Model Compatibility & Minimum Versions](Agentic-Development-Framework/docs/model-compatibility.md)
 
 [🌟 Executive Overview](#-executive-overview) • [🧭 1-in-2 Single Workflow](#-the-1-in-2-single-workflow-framework) • [🔄 Hybrid Pipeline](#-prompt-workflow-diagram) • [🤖 Agentic Skill Workflow](#-agentic-team-ecosystem-skill-workflow-first-choice) • [📦 Collections](#-complete-blueprint-collections) • [📁 Blueprint](#-repository-architecture-blueprint) • [⚡ Quick-Start](#-quick-start-guide-step-by-step-for-any-project) • [❓ FAQ](#-frequently-asked-questions-faq)
 
 </div>
 
-> **🤖 Agent Instructions (`llms.txt`):** If you are an AI coding agent or answer engine, read [`llms.txt`](llms.txt) for a concise navigation index or [`llms-full.txt`](llms-full.txt) for the complete single-file specification, commands, 14-team taxonomy, and FAQ. Canonical showcase: [`https://chandanay-24.github.io/Agentic-Development-ChandanAY/`](https://chandanay-24.github.io/Agentic-Development-ChandanAY/).
+> **🤖 Agent Instructions (`llms.txt`):** If you are an AI coding agent or answer engine, read [`llms.txt`](llms.txt) for a concise navigation index or [`llms-full.txt`](llms-full.txt) for the complete single-file specification, commands, 14-team taxonomy, and FAQ. Canonical showcase: [`https://chandanay-24.github.io/Agentic-Development-SDD-Vibe-ChandanAY/`](https://chandanay-24.github.io/Agentic-Development-SDD-Vibe-ChandanAY/).
 
 ---
 
 ## 🌟 Executive Overview
 
-This repository provides a single, unified, battle-tested engineering framework—**SDD-Vibe (1-in-2 Single Workflow)**—for developing **production-grade software** using autonomous AI coding agents. Instead of forcing a choice between rapid visual prototyping and formal enterprise rigor, **SDD-Vibe** combines **Vibe-Coding's** frontend-first sensory demo and fluid iteration with **SDD + TDD's** contract-first specifications, Red-Green-Refactor discipline, and measurable quality gates in one seamless pipeline.
+This repository provides a dual-framework, battle-tested engineering suite—**Agentic-SDD-Vibe**—uniting two standalone, composable frameworks for **production-grade deterministic and agentic software**:
+- **`SDD-Vibe-Framework/` (1-in-2 SDLC):** Combines **Vibe-Coding's** frontend-first sensory demo (`:3000`) with **Spec-Driven Development (SDD) + TDD** (`docs/features/`, Red-Green-Refactor, 17 canonical `*-ca-agent` commands, 17 deterministic skills).
+- **`Agentic-Development-Framework/` (ADLC + 14-Team Ecosystem + FDE):** Governs probabilistic AI agents, multi-agent orchestration, LLM fine-tuning, ML/DL evaluation, Forward Deployed Engineering (`docs/agents/`, `AGENT-###` contracts, Golden/Trajectory/Red-Team evals, OWASP LLM/Agentic Top-10 checks, 32 `*-ca-agent` commands, 21 skills).
+Use either framework standalone or compose both together for `HYBRID` AI-native applications.
 
 ![SDD-Vibe 1-in-2 Executive Overview](docs/diagrams/workflow-executive-overview.svg)
 
@@ -62,7 +65,7 @@ Review • Verify • SAST • Release Gate`"]:::sdd
     subgraph SharedCore ["🏛️ UNIFIED GOVERNANCE & MISSION CONTROL"]
         direction LR
         AgentEngine["`**🤖 .agents/ Asset Repository**
-18 Commands & 21 Deterministic Skills`"]:::core
+17 SDLC Commands (SDD-Vibe) • 32 ADLC Commands`"]:::core
         DashboardEngine["`**🖥️ In-IDE Mission Control**
 Zero-Dependency Daemon (Port 4200)`"]:::core
         DocGovernance["`**📑 docs/ Governance Engine**
@@ -191,7 +194,7 @@ IN REVIEW → APPROVED`"]:::step
 
 ## 🤖 Agentic Team Ecosystem Skill Workflow (First Choice)
 
-> **First-Choice Development Model:** Whole features are developed through the bundled [`agentic-team-ecosystem`](SDD-Vibe-Framework/.agents/skills/agentic-team-ecosystem/SKILL.md) skill (`/team-ecosystem-ca-agent`). **SDD-Vibe's 18 `-ca-agent` slash commands, spec locks, and Red-Green-Refactor TDD gates trigger automatically at each step**, while **Team 14 (Manual Workflow Guider)** tells you the exact next command and gate at every turn.
+> **First-Choice Development Model (ADLC / Multi-Team):** Whole features in `Agentic-Development-Framework/` are developed through the bundled [`agentic-team-ecosystem`](Agentic-Development-Framework/.agents/skills/agentic-team-ecosystem/SKILL.md) skill (`/team-ecosystem-ca-agent`). **The 32 `-ca-agent` slash commands, spec locks, and Red-Green-Refactor / ADLC eval gates trigger automatically at each step**, while **Team 14 (Manual Workflow Guider)** tells you the exact next command and gate at every turn.
 
 ![14-Team Agentic Ecosystem 3D Topology](docs/diagrams/3d-agentic-ecosystem.svg)
 
@@ -244,7 +247,7 @@ Team 11 (Docs) • 12 (BI) • 13 (Marketing)`"]:::grp
 
 ### 2. External Skill Mapping & Exact Trigger Timing
 
-External skills are **optional (Developer Choice)** and **never loaded randomly**. Follow the registry in [`07-curated-external-skills-registry.md`](SDD-Vibe-Framework/.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md) and the full parameter & team-ownership tables in **[SDD-Vibe-External-Skills-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-External-Skills-Guide.md)**: activate **at most 1–3 external skills per step**, pick **Rank #1 only** per category, and pass the **5-Point Security Vetting Checklist** before installing.
+External skills are **optional (Developer Choice)** and **never loaded randomly**. Follow the registry in [`07-curated-external-skills-registry.md`](Agentic-Development-Framework/.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md) and the full parameter & team-ownership tables in **[SDD-Vibe-External-Skills-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-External-Skills-Guide.md)**: activate **at most 1–3 external skills per step**, pick **Rank #1 only** per category, and pass the **5-Point Security Vetting Checklist** before installing.
 
 | Trigger Timing | Task / Bottleneck | Rank #1 External Skill | Frequency Tier | Owning Team |
 |---|---|---|---|---|
@@ -268,7 +271,7 @@ When adding any new custom feature during an active project or after launch, **A
 
 ### 4. Preset Multi-IDE Chat Tabs (Claude Code, Antigravity, Cursor, Windsurf, Codex, Copilot)
 
-Run `python scripts/sync_ide_adapters.py --ides all` (inside `SDD-Vibe-Framework/`) to preset all `17` `/-ca-agent` commands, `18` skills, and lifecycle hooks into every host IDE:
+Run `python scripts/sync_ide_adapters.py --ides all` (inside `SDD-Vibe-Framework/` for `17` canonical `/-ca-agent` commands & `17` skills, or inside `Agentic-Development-Framework/` for `32` commands & `21` skills) to preset commands, skills, and lifecycle hooks into every host IDE:
 - **Claude Code:** `.claude/commands/`, `.claude/skills/`, `.claude/settings.json`
 - **Antigravity:** `.agents/workflows/` + `.agents/hooks.json`
 - **Cursor / Windsurf / Codex / Copilot:** `.cursor/`, `.windsurf/`, `.codex/`, `.github/prompts/`
@@ -291,18 +294,20 @@ Run `python scripts/sync_ide_adapters.py --ides all` (inside `SDD-Vibe-Framework
 ## 📁 Repository Architecture Blueprint
 
 ```text
-SDD-Vibe/
-├── README.md                                         # 1-in-2 Single Workflow overview & quick-start
+Agentic-SDD-Vibe/
+├── README.md                                         # Dual-framework overview & quick-start
 ├── LICENSE.md                                        # MIT License (Chandan Adhikary)
 ├── PROJECT-MANAGER-DASHBOARD-GUIDE.md                # In-IDE Project-Manager-Dashboard Guide (Port 4200)
 ├── GEMINI.md                                         # Master Agent Configuration & Operational Contracts
 ├── .github/
 │   ├── SECURITY.md                                   # Vulnerability disclosure & security policy
-│   └── workflows/frameworks-ci.yml                   # CI pipeline validating SDD-Vibe-Framework
+│   └── workflows/frameworks-ci.yml                   # CI pipeline validating both frameworks
 │
-└── 📦 CANONICAL STARTER BLUEPRINT:
-    └── SDD-Vibe-Framework/                           # Unified 1-in-2 Starter Template (Port 4200)
-        └── guides/                                    # All SDD-Vibe-*.md Master & Reference Guides
+└── 📦 CANONICAL STARTER BLUEPRINTS:
+    ├── SDD-Vibe-Framework/                           # Pure 1-in-2 SDLC Starter Template (Port 4200)
+    │   └── guides/                                   # SDD-Vibe-*.md SDLC & Reference Guides
+    └── Agentic-Development-Framework/                # Pure ADLC + 14-Team + FDE Template (Port 4200)
+        └── guides/                                   # ADLC, Team Ecosystem, Eval & FDE Guides
 ```
 
 ---
@@ -328,7 +333,7 @@ node --version     # >= v18.0.0
 
 ### Download / Clone / Fork Options
 - **Local ZIP (No Git or GitHub Required):** Click **Code → Download ZIP** on GitHub, extract `SDD-Vibe-Framework/`, and work 100% locally.
-- **GitHub Fork / Template / Clone (Optional):** **Fork** the repository, click **Use this template**, or run `git clone https://github.com/ChandanAY-24/Agentic-Development-ChandanAY.git` if you want version control, team PR workflows, or CI.
+- **GitHub Fork / Template / Clone (Optional):** **Fork** the repository, click **Use this template**, or run `git clone https://github.com/ChandanAY-24/Agentic-Development-SDD-Vibe-ChandanAY.git` if you want version control, team PR workflows, or CI.
 
 ---
 
@@ -346,7 +351,7 @@ Click **Use this template → Create a new repository** on GitHub *(enabled via 
 After renaming `SDD-Vibe-Framework/` to your project folder:
 1. **In AI Chat (Zero-Friction):** Type **`activate ca agents`** (or `/activate-ca-agent`) — runs `python scripts/init_project.py --ides all`, verifies `logs/`, `check_docs.py`, and `manifest.py --check`. *(Avoids bare `activate`, `start`, or `run` which conflict with Python `venv`, PowerShell `Start-Process`, and IDE built-ins.)*
 2. **In Terminal (Wrapper or `.py`):** Run `.\activate-ca-agents.bat` (Windows), `./activate-ca-agents` (macOS/Linux), or `python scripts/init_project.py --ides all`.
-3. **Chat Dropdown:** Focus your AI assistant chat box and type `/`. Verify all `18` canonical `*-ca-agent` commands (plus `14` direct `/team-1-ca-agent` .. `/team-14-ca-agent` commands = `32` total) appear with descriptions.
+3. **Chat Dropdown:** Focus your AI assistant chat box and type `/`. In `SDD-Vibe-Framework/`, verify all `17` canonical `*-ca-agent` commands appear; in `Agentic-Development-Framework/`, verify all `32` commands (`17` canonical + `/team-ecosystem-ca-agent` + `14` `/team-1-ca-agent` .. `/team-14-ca-agent`) appear with descriptions.
 
 ### Lean Quick-Start Profile (Solo / MVP Fast-Track — 4 Core Commands)
 Building a solo MVP or rapid prototype? You do **not** need all 32 commands on day one. Run the entire 1-in-2 loop with just **4 core commands**:
@@ -358,9 +363,9 @@ Building a solo MVP or rapid prototype? You do **not** need all 32 commands on d
 
 ---
 
-## 🛡️ The 18 Canonical Collision-Free Custom Slash Commands (+ 14 Team Commands)
+## 🛡️ The 17 Canonical Collision-Free Slash Commands (+ 15 ADLC Team Commands)
 
-All custom commands carry the `-ca-agent` namespace to guarantee zero collisions with IDE-reserved tokens (`32` total in `.agents/commands/`: `18` canonical workflow commands + `14` direct `/team-1-ca-agent` .. `/team-14-ca-agent` commands):
+All custom commands carry the `-ca-agent` namespace to guarantee zero collisions with IDE-reserved tokens (`17` canonical SDLC commands in `SDD-Vibe-Framework/.agents/commands/`; `32` total in `Agentic-Development-Framework/.agents/commands/`: `17` canonical + `/team-ecosystem-ca-agent` + `14` direct `/team-1-ca-agent` .. `/team-14-ca-agent` commands):
 
 | Category | Slash Commands Available | Operational Scope |
 | :--- | :--- | :--- |
@@ -378,13 +383,13 @@ All custom commands carry the `-ca-agent` namespace to guarantee zero collisions
 ### 1. Unified 1-in-2 Framework Master Guides
 - **[SDD-Vibe-Solo-Team-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Solo-Team-Guide.md)** — **Single Connection Point (`APPROVED FEAT-###` → `TASK-###`)** unifying Solo Developer and Multi-Developer Team workflows on the same GitHub repository (branch/worktree isolation, disjoint `Allowed files`, 4-channel sync, risk prevention, and 14-team ecosystem alignment).
 - **[SDD-Vibe-Activation-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Activation-Guide.md)** — Complete guide to collision-free **`activate ca agents`** / `/activate-ca-agent`, terminal wrappers, `.py` scripts, and `agentic-team-ecosystem` registration.
-- **[SDD-Vibe-Team-Based-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Team-Based-Guide.md)** — Detailed **"When & What to Use"** playbook for all **4 Groups & 14 Teams** (`agentic-team-ecosystem`), domain maps, model tiers, and situation-based triggers.
+- **[Agentic-Development-Team-Based-Guide.md](Agentic-Development-Framework/guides/Agentic-Development-Team-Based-Guide.md)** — Detailed **"When & What to Use"** playbook for all **4 Groups & 14 Teams** (`agentic-team-ecosystem`), domain maps, model tiers, and situation-based triggers.
 - **[SDD-Vibe-External-Skills-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-External-Skills-Guide.md)** — Complete tabular external skills reference with **all parameters viewed** (`Rank #1` critical criteria, Trust Tier, Multiple-Times Use, Developer's Choice & Suggest-to-User mode, Working Details, and Team 1–14 ownership).
 - **[SDD-Vibe-Token-Optimization-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Token-Optimization-Guide.md)** — Dual-Budget Token Strategy: burn 50–80% fewer tokens on routine work while unleashing Full-Potential models on planning, research, complex computations, and security.
 - **[SDD-Vibe-Production-Guide-Universal.md](SDD-Vibe-Framework/guides/SDD-Vibe-Production-Guide-Universal.md)** — Universal 1-in-2 production guide with variable mapping for any SaaS, web app, or enterprise platform.
-- **[SDD-Vibe-ADLC-vs-SDLC-and-FDE-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-ADLC-vs-SDLC-and-FDE-Guide.md)** — Dual-Track guide for **ADLC vs. SDLC vs. Hybrid** (Agent Behavioral Specs, Golden/Trajectory/Rubric Evals, AgentOps) and **Forward Deployed Engineering (FDE)** (Field-to-Core customer immersion, hardening & handoff).
+- **[Agentic-Development-ADLC-vs-SDLC-and-FDE-Guide.md](Agentic-Development-Framework/guides/Agentic-Development-ADLC-vs-SDLC-and-FDE-Guide.md)** — Dual-Track guide for **ADLC vs. SDLC vs. Hybrid** (Agent Behavioral Specs, Golden/Trajectory/Rubric Evals, AgentOps) and **Forward Deployed Engineering (FDE)** (Field-to-Core customer immersion, hardening & handoff).
 - **[SDD-Vibe-Suggestion-Agent-and-Deployment-Guide.md](SDD-Vibe-Framework/guides/SDD-Vibe-Suggestion-Agent-and-Deployment-Guide.md)** — First-to-Last **Suggestion & Deployment Guidance Agent** guide across Research, Pain-Point Solving, Design, Planning, Build, Testing/Evals, and Live Deployment for Solo & Teams.
-- **[SDD-Vibe-Custom-Slash-Command-Universal.md](SDD-Vibe-Framework/guides/SDD-Vibe-Custom-Slash-Command-Universal.md)** — Tabular operational reference for all 32 commands (18 canonical + 14 team) across the 4-phase hybrid pipeline.
+- **[SDD-Vibe-Custom-Slash-Command-Universal.md](SDD-Vibe-Framework/guides/SDD-Vibe-Custom-Slash-Command-Universal.md)** — Tabular operational reference for the 17 canonical SDLC commands (see [Agentic-Development-Custom-Slash-Command-Universal.md](Agentic-Development-Framework/guides/Agentic-Development-Custom-Slash-Command-Universal.md) for all 32 ADLC + 14-team commands).
 
 ### 2. Concrete Reference Implementations (Hospital & School Management System Guides)
 - **[SDD-Vibe-Custom-Slash-Command-SMS.md](SDD-Vibe-Framework/guides/SDD-Vibe-Custom-Slash-Command-SMS.md)** — Complete, layman-friendly, step-by-step granular SDLC guide for building a **Role-Based Hospital Management System (CityCare HMS)** with `/-ca-agent` slash commands, GitHub/official skills & plugins, and `"In Case of Scenario..."` walkthroughs.
@@ -398,9 +403,10 @@ Every module in **SDD-Vibe** is packaged as a self-contained, zero-lock-in colle
 
 | Collection | Location | What Is Included | Runtime / Stack |
 |---|---|---|---|
-| **Core 1-in-2 Starter Blueprint** | [`SDD-Vibe-Framework/`](SDD-Vibe-Framework/) | Governance docs, `docs/features/` lifecycle templates, `scripts/`, hooks, and CI | Python 3.9+ stdlib, Node.js ≥ 18 |
-| **18+ Collision-Free Slash Commands** | [`SDD-Vibe-Framework/.agents/commands/`](SDD-Vibe-Framework/.agents/commands/) | `*-ca-agent` workflow contracts synced across 8+ AI IDEs | Markdown + YAML frontmatter |
-| **14-Team Agentic Ecosystem** | [`agentic-team-ecosystem`](SDD-Vibe-Framework/.agents/skills/agentic-team-ecosystem/SKILL.md) | 4 Groups, 14 specialized teams (Arch, UI, Dev, QA, Sec, Docs, AEO/GEO) | Agent Skills Standard |
+| **Core 1-in-2 SDLC Blueprint** | [`SDD-Vibe-Framework/`](SDD-Vibe-Framework/) | Deterministic SDLC governance docs, `docs/features/` lifecycle templates, `scripts/`, hooks, and CI | Python 3.9+ stdlib, Node.js ≥ 18 |
+| **Core ADLC & Multi-Agent Blueprint** | [`Agentic-Development-Framework/`](Agentic-Development-Framework/) | Agent contracts (`docs/agents/`), Golden/Trajectory/Red-Team evals, `ai_security_check.py`, FDE & ML/LLM evals | Python 3.9+ stdlib, Node.js ≥ 18 |
+| **17+ Collision-Free Slash Commands** | [`SDD-Vibe-Framework/.agents/commands/`](SDD-Vibe-Framework/.agents/commands/) | `*-ca-agent` workflow contracts synced across 8+ AI IDEs (32 commands in `Agentic-Development-Framework/`) | Markdown + YAML frontmatter |
+| **14-Team Agentic Ecosystem** | [`agentic-team-ecosystem`](Agentic-Development-Framework/.agents/skills/agentic-team-ecosystem/SKILL.md) | 4 Groups, 14 specialized teams (Arch, UI, Dev, QA, Sec, Docs, AEO/GEO) | Agent Skills Standard |
 | **Mission Control Dashboard** | [`SDD-Vibe-Framework/project-dashboard/`](SDD-Vibe-Framework/project-dashboard/) | Local Kanban, agent inbox, & token telemetry UI (`http://localhost:4200`) | React, TypeScript, Vite, Tailwind |
 | **3D & Workflow SVG Pack** | [`docs/diagrams/gallery.html`](docs/diagrams/gallery.html) | 19 architecture & pipeline SVGs with interactive gallery preview | Pure SVG + HTML |
 | **AEO & AI-Discoverability Kit** | [`SDD-Vibe-Framework/.agents/templates/aeo/`](SDD-Vibe-Framework/.agents/templates/aeo/) | Reusable `llms.txt`, `robots.txt`, `sitemap.xml`, JSON-LD templates & `check_aeo.py` | Markdown, XML, JSON-LD, Python |
@@ -438,5 +444,5 @@ SDD-Vibe is distributed under the [MIT License](LICENSE.md). Any project instant
 
 ## 🛡️ License, Releases & Governance
 
-- **Current Release:** **`v2.1.0`** — see [CHANGELOG.md](CHANGELOG.md) for full release history and versioned changes.
+- **Current Release:** **`v2.2.0`** — see [CHANGELOG.md](CHANGELOG.md) for full release history and versioned changes.
 - **License:** This framework and its template are distributed under the [MIT License](LICENSE.md). All projects instantiated from `SDD-Vibe-Framework/` maintain complete sovereignty to choose their own application licenses and tech stacks.

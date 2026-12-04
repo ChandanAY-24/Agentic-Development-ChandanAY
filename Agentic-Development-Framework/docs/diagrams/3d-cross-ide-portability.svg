@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="100%" role="img" aria-label="Cross-IDE Portability Engine (3D Sync Hub)">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <pattern id="bgGrid" width="40" height="23.1" patternUnits="userSpaceOnUse"><path d="M 0 11.55 L 20 0 L 40 11.55 L 20 23.1 Z" fill="none" stroke="#1e293b" stroke-width="0.6" opacity="0.5"/></pattern>
+    <filter id="glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000000" flood-opacity="0.42"/>
+    </filter>
+    <marker id="arrow-64748b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#64748b"/></marker>
+    <marker id="arrow-38bdf8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#38bdf8"/></marker>
+    <marker id="arrow-818cf8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#818cf8"/></marker>
+    <marker id="arrow-c084fc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#c084fc"/></marker>
+    <marker id="arrow-34d399" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#34d399"/></marker>
+    <marker id="arrow-fbbf24" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fbbf24"/></marker>
+    <marker id="arrow-fb7185" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#fb7185"/></marker>
+  </defs>
+  <rect width="960" height="600" rx="14" fill="url(#bgGrad)" stroke="#1e293b" stroke-width="1.5"/>
+  <rect width="960" height="600" rx="14" fill="url(#bgGrid)"/>
+  <text x="32" y="38" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="19" font-weight="800" fill="#f8fafc">Cross-IDE Portability Engine (3D Sync Hub)</text>
+  <text x="32" y="58" font-family="JetBrains Mono, Consolas, monospace" font-size="11.2" fill="#94a3b8">Canonical .agents/ -&gt; scripts/sync_ide_adapters.py -&gt; 8 AI Coding IDEs</text>
+  <g filter="url(#glow)">
+  <polygon points="150.9,239.0 280.8,304.0 280.8,328.0 150.9,263.0" fill="#0369a1" stroke="#38bdf8" stroke-width="1.2" opacity="0.95"/>
+  <polygon points="376.1,256.4 280.8,304.0 280.8,328.0 376.1,280.4" fill="#075985" stroke="#38bdf8" stroke-width="1.2" opacity="0.95"/>
+  <polygon points="246.2,191.4 376.1,256.4 280.8,304.0 150.9,239.0" fill="#0284c7" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="263.5" y="243.7" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#e0f2fe">Claude &amp; Antigravity</text>
+  <text x="263.5" y="260.7" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#e2e8f0" opacity="0.92">.claude/ · .agents/workflows/</text>
+  <polygon points="618.6,239.0 748.5,304.0 748.5,328.0 618.6,263.0" fill="#6d28d9" stroke="#c084fc" stroke-width="1.2" opacity="0.95"/>
+  <polygon points="843.7,256.4 748.5,304.0 748.5,328.0 843.7,280.4" fill="#5b21b6" stroke="#c084fc" stroke-width="1.2" opacity="0.95"/>
+  <polygon points="713.8,191.4 843.7,256.4 748.5,304.0 618.6,239.0" fill="#7c3aed" stroke="#c084fc" stroke-width="1.6"/>
+  <text x="731.1" y="243.7" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#f3e8ff">Cursor &amp; Windsurf</text>
+  <text x="731.1" y="260.7" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#e2e8f0" opacity="0.92">.cursor/ · .windsurf/</text>
+  <polygon points="129.3,362.4 259.2,427.4 259.2,451.4 129.3,386.4" fill="#047857" stroke="#34d399" stroke-width="1.2" opacity="0.95"/>
+  <polygon points="354.4,379.8 259.2,427.4 259.2,451.4 354.4,403.8" fill="#065f46" stroke="#34d399" stroke-width="1.2" opacity="0.95"/>
+  <polygon points="224.5,314.8 354.4,379.8 259.2,427.4 129.3,362.4" fill="#059669" stroke="#34d399" stroke-width="1.6"/>
+  <text x="241.8" y="367.1" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#d1fae5">Codex &amp; Copilot</text>
+  <text x="241.8" y="384.1" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#e2e8f0" opacity="0.92">.codex/ · .github/prompts/</text>
+  <polygon points="640.2,362.4 770.1,427.4 770.1,451.4 640.2,386.4" fill="#b45309" stroke="#fbbf24" stroke-width="1.2" opacity="0.95"/>
+  <polygon points="865.4,379.8 770.1,427.4 770.1,451.4 865.4,403.8" fill="#92400e" stroke="#fbbf24" stroke-width="1.2" opacity="0.95"/>
+  <polygon points="735.5,314.8 865.4,379.8 770.1,427.4 640.2,362.4" fill="#d97706" stroke="#fbbf24" stroke-width="1.6"/>
+  <text x="752.8" y="367.1" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#fef3c7">OpenCode &amp; Trae</text>
+  <text x="752.8" y="384.1" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#e2e8f0" opacity="0.92">AGENTS.md Discovery</text>
+  <line x1="263.5" y1="247.7" x2="480.0" y2="175.0" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.85"/><circle cx="263.5" cy="247.7" r="3.5" fill="#38bdf8"/>
+  <line x1="731.1" y1="247.7" x2="480.0" y2="175.0" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.85"/><circle cx="731.1" cy="247.7" r="3.5" fill="#c084fc"/>
+  <line x1="241.8" y1="371.1" x2="480.0" y2="175.0" stroke="#34d399" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.85"/><circle cx="241.8" cy="371.1" r="3.5" fill="#34d399"/>
+  <line x1="752.8" y1="371.1" x2="480.0" y2="175.0" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.85"/><circle cx="752.8" cy="371.1" r="3.5" fill="#fbbf24"/>
+  <polygon points="350.1,145.0 480.0,209.9 480.0,239.9 350.1,175.0" fill="#4338ca" stroke="#818cf8" stroke-width="1.2" opacity="0.95"/>
+  <polygon points="609.9,145.0 480.0,209.9 480.0,239.9 609.9,175.0" fill="#3730a3" stroke="#818cf8" stroke-width="1.2" opacity="0.95"/>
+  <polygon points="480.0,80.1 609.9,145.0 480.0,209.9 350.1,145.0" fill="#4f46e5" stroke="#818cf8" stroke-width="1.6"/>
+  <text x="480.0" y="141.0" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#e0e7ff">Canonical .agents/</text>
+  <text x="480.0" y="158.0" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#e2e8f0" opacity="0.92">18 Commands · 18 Skills · Hooks</text>
+  </g>
+  <rect x="36.0" y="566" width="12" height="12" rx="3" fill="#4f46e5" stroke="#818cf8" stroke-width="1.2"/><text x="54.0" y="576" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#cbd5e1">Canonical Hub</text>
+  <rect x="166.39999999999998" y="566" width="12" height="12" rx="3" fill="#0284c7" stroke="#38bdf8" stroke-width="1.2"/><text x="184.39999999999998" y="576" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#cbd5e1">Claude/AGY</text>
+  <rect x="276.4" y="566" width="12" height="12" rx="3" fill="#7c3aed" stroke="#c084fc" stroke-width="1.2"/><text x="294.4" y="576" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#cbd5e1">Cursor/Windsurf</text>
+  <rect x="420.4" y="566" width="12" height="12" rx="3" fill="#059669" stroke="#34d399" stroke-width="1.2"/><text x="438.4" y="576" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#cbd5e1">Codex/Copilot</text>
+  <rect x="550.8" y="566" width="12" height="12" rx="3" fill="#d97706" stroke="#fbbf24" stroke-width="1.2"/><text x="568.8" y="576" font-family="Inter, Segoe UI, sans-serif" font-size="11" fill="#cbd5e1">OpenCode/Trae</text>
+  <text x="932" y="576" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#64748b">SDD-Vibe · Pure 3D Topology</text>
+</svg>

@@ -29,10 +29,6 @@ argument-hint: "[scope: path, service or dependency set]"
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.
 
-## Ecosystem Team Mapping (Optional JIT)
-- **Step & Team:** `Step 6b` → **Team 6** (`/team-6-ca-agent`) | **Playbook:** `.agents/skills/agentic-team-ecosystem/references/08-production-security-geo-checklist.md`
-- **Best Git Reference (Rank #1):** [`semgrep/semgrep`](https://github.com/semgrep/semgrep) (`Tier 1`) & [`gitleaks/gitleaks`](https://github.com/gitleaks/gitleaks) (`Tier 1`)
-
 ## Stop conditions
 
 **MUST** stop on an unauthorized feature, baseline conflict, credential exposure, failed blocking gate, or missing approval.

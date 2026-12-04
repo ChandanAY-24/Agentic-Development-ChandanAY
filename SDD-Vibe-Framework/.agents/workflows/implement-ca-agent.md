@@ -28,10 +28,6 @@ argument-hint: "[TASK-### and FEAT-### version]"
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.
 
-## Ecosystem Team Mapping (Optional JIT)
-- **Step & Team:** `Step 5` → **Team 4** (`/team-4-ca-agent`) | **Playbook:** `.agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md`
-- **Best Git Reference (Rank #1):** [`upstash/context7`](https://github.com/upstash/context7) (`Tier 1`) & [`anthropics/skills`](https://github.com/anthropics/skills) (`Tier 1`)
-
 ## Stop conditions
 
 **MUST** stop on an unauthorized feature, baseline conflict, credential exposure, failed blocking gate, or missing approval.

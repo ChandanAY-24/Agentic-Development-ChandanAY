@@ -32,10 +32,6 @@ argument-hint: "[optional flags, e.g. --ides all | --clean-samples | --install-g
 5. **Report Activation Ready:**
    - Confirm all `18` `*-ca-agent` slash commands are active, offer `/dashboard-ca-agent` (`http://127.0.0.1:4200`), and recommend `/team-ecosystem-ca-agent` or `/plan-ca-agent` as the next step.
 
-## Ecosystem Team Mapping (Optional JIT)
-- **Step & Team:** `Step 0` → **Team 14** (`/team-14-ca-agent`) | **Playbook:** `.agents/skills/agentic-team-ecosystem/references/01-hierarchy-and-auto-triggers.md`
-- **Best Git Reference (Rank #1):** [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official) (`Tier 1`)
-
 ## Stop conditions
 
 **MUST** stop if `scripts/init_project.py`, `check_docs.py`, or `manifest.py --check` reports errors.

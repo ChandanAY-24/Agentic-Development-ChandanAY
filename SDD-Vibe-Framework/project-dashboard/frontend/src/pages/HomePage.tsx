@@ -43,6 +43,11 @@ export const HomePage: React.FC = () => {
             <span className="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 font-semibold">
               Live Sync · SDD-Vibe v{workspaceContext.frameworkVersion}
             </span>
+            {workspaceContext.projectTopic && (
+              <span className="px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-300 font-medium">
+                {workspaceContext.projectTopic}
+              </span>
+            )}
             <span className="font-mono text-[var(--text-secondary)] truncate max-w-md" title={workspaceContext.workspaceRoot}>
               {workspaceContext.workspaceRoot}
             </span>

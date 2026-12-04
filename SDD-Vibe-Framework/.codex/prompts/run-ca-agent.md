@@ -28,10 +28,6 @@ argument-hint: "[service or entry point]"
 4. **MUST** run applicable objective checks; never invent execution results.
 5. **MUST** report changed files, actual results, deviations and next authorized action.
 
-## Ecosystem Team Mapping (Optional JIT)
-- **Step & Teams:** `Step 3` → **Team 3** (`/team-3-ca-agent`) + **Team 4 [UI]** (`/team-4-ca-agent`) | **Playbook:** `.agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md`
-- **Best Git Reference (Rank #1):** [`vercel-labs/agent-skills`](https://github.com/vercel-labs/agent-skills) (`Tier 1`)
-
 ## Stop conditions
 
 **MUST** stop on an unauthorized feature, baseline conflict, credential exposure, failed blocking gate, or missing approval.

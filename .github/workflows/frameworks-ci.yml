@@ -1,4 +1,4 @@
-# Validates the unified 1-in-2 SDD-Vibe-Framework package in this guide repository.
+# Validates both SDD-Vibe-Framework (SDLC) and Agentic-Development-Framework (ADLC) in this repository.
 # The package also ships its own .github/workflows/docs-ci.yml for projects instantiated from it.
 name: frameworks-ci
 
@@ -32,12 +32,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Docs, feature specs and agent assets
+      - name: Docs, feature specs and agent assets (SDD-Vibe-Framework)
         run: python "SDD-Vibe-Framework/scripts/check_docs.py"
-      - name: MANIFEST.json is current
+      - name: MANIFEST.json is current (SDD-Vibe-Framework)
         run: python "SDD-Vibe-Framework/scripts/manifest.py" --check
-      - name: Universal AI Security check
-        run: python "SDD-Vibe-Framework/scripts/ai_security_check.py"
+      - name: Docs, agent contracts and skills (Agentic-Development-Framework)
+        run: python "Agentic-Development-Framework/scripts/check_docs.py"
+      - name: MANIFEST.json is current (Agentic-Development-Framework)
+        run: python "Agentic-Development-Framework/scripts/manifest.py" --check
+      - name: Universal AI Security check (Agentic-Development-Framework)
+        run: python "Agentic-Development-Framework/scripts/ai_security_check.py"
 
   tests:
     runs-on: ubuntu-latest
@@ -49,8 +53,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run all framework test suites
+      - name: Run all framework test suites (SDD-Vibe-Framework)
         working-directory: SDD-Vibe-Framework
+        run: node scripts/run-tests.js
+      - name: Run all framework test suites (Agentic-Development-Framework)
+        working-directory: Agentic-Development-Framework
         run: node scripts/run-tests.js
       - name: Build and test project-dashboard backend
         working-directory: SDD-Vibe-Framework/project-dashboard/backend

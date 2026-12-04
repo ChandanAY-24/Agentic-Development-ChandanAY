@@ -205,6 +205,7 @@ async function buildBootstrapPayload(db: DbAdapter, scan?: WorkspaceScanResult) 
       gitDirtyCount: activeScan.gitDirtyCount,
       gitDirtyFiles: activeScan.gitDirtyFiles,
       frameworkVersion: activeScan.frameworkVersion,
+      projectTopic: activeScan.projectTopic,
       features: activeScan.features,
       commands: activeScan.commands,
       decisions: activeScan.decisions,

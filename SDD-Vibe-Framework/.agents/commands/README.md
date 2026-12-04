@@ -99,7 +99,7 @@ Standardized Report to Chat & UI`"]):::report
 | Command | Category | Purpose | Required Evidence |
 | :--- | :--- | :--- | :--- |
 | **`/activate-ca-agent`** | Setup | Collision-free workspace activation (`activate ca agents`) after renaming `SDD-Vibe-Framework/`. | Synced IDE adapters, `check_docs.py`, `manifest.py --check`, `logs/`. |
-| **`/team-ecosystem-ca-agent`** | Orchestration | Step-by-step 14-team Agentic AI Development Ecosystem (`agentic-team-ecosystem`). | Domain classification, gated step report, `logs/*.log`. |
+| **`/team-ecosystem-ca-agent`** | Orchestration | Step-by-step 14-team Agentic AI Development Ecosystem (). | Domain classification, gated step report, `logs/*.log`. |
 | **`/plan-ca-agent`** | Planning | Scoped, read-only system design proposal. | Plan artifact, risk analysis, no code modified. |
 | **`/task-ca-agent`** | Planning | Atomic task harness initialization and contract tracking. | `docs/task.md` entry, sequential task ID. |
 | **`/spec-check-ca-agent`** | Specs | Feature specification compliance verification. | Traceability verification table against `AC-*`. |
@@ -116,4 +116,4 @@ Standardized Report to Chat & UI`"]):::report
 | **`/gitlogs-ca-agent`** | Diagnostics | Git history, commit traceability, and branch state check. | Commit hash audit, DD-MM-YYYY dates verified. |
 | **`/handoff-ca-agent`** | Handoff | Verifiable engineering handoff report generation. | Complete handoff dossier for engineering team. |
 | **`/dashboard-ca-agent`** | Telemetry | Live Project Dashboard (`:3000` UI + `:4000` API). | Health check + observed URLs. |
-| **`/team-1-ca-agent` .. `/team-14-ca-agent`** | Team Direct (14) | 1:1 direct JIT invocation of Teams 1–14 in `agentic-team-ecosystem`. | `resolve_skills.py --team team-N` + Rank #1 Git ref. |
+| **`/team-1-ca-agent` .. `/team-14-ca-agent`** | Team Direct (14) | 1:1 direct JIT invocation of Teams 1–14 in . | `resolve_skills.py --team team-N` + Rank #1 Git ref. |

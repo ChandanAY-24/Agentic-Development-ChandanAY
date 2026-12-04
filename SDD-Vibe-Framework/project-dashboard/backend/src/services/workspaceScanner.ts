@@ -100,6 +100,7 @@ export interface WorkspaceScanResult {
   logs: WorkspaceLogSummary[];
   inbox: DashboardInboxItem[];
   frameworkVersion: string;
+  projectTopic: string;
   hasProjectDashboard: boolean;
   skillTriggersAvailable: boolean;
   aeoReady: boolean;
@@ -243,33 +244,45 @@ function parseFeatures(root: string): WorkspaceFeature[] {
     }
   }
 
-  // Also discover any unindexed feature files in docs/features/
+  // Also discover any unindexed feature files in docs/features/ (Flat, Modular 2.1, Modular 2.2)
   const featuresDir = path.join(root, 'docs', 'features');
   if (fs.existsSync(featuresDir)) {
     const knownPaths = new Set(features.map((f) => normalizePosix(f.filePath)));
     const entries = fs.readdirSync(featuresDir, { withFileTypes: true });
     for (const entry of entries) {
-      if (entry.name.toLowerCase() === 'readme.md') continue;
-      const relPath = entry.isDirectory()
-        ? `docs/features/${entry.name}/feature.md`
-        : entry.name.endsWith('.md')
-          ? `docs/features/${entry.name}`
-          : null;
-      if (!relPath || knownPaths.has(relPath)) continue;
-      const full = path.join(root, relPath);
-      if (!fs.existsSync(full)) continue;
-      const content = safeReadText(full) ?? '';
-      const heading = content.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? entry.name;
-      const statusMatch = content.match(/Status:\s*\*?\*?([A-Z _-]+)\*?\*?/i)?.[1]?.trim() ?? 'DRAFT';
-      features.push({
-        id: entry.name.toUpperCase().slice(0, 12),
-        title: heading,
-        version: '0.1.0',
-        status: statusMatch,
-        approval: 'Pending',
-        effectiveDate: '—',
-        filePath: relPath,
-      });
+      const lower = entry.name.toLowerCase();
+      if (lower === 'readme.md' || lower === 'feature-template.md' || entry.name.startsWith('.')) continue;
+      const candidatePaths: string[] = [];
+      if (entry.isDirectory()) {
+        if (fs.existsSync(path.join(featuresDir, entry.name, 'feature.md'))) {
+          candidatePaths.push(`docs/features/${entry.name}/feature.md`);
+        } else {
+          const subEntries = fs.readdirSync(path.join(featuresDir, entry.name), { withFileTypes: true });
+          for (const sub of subEntries) {
+            if (sub.isDirectory() && fs.existsSync(path.join(featuresDir, entry.name, sub.name, 'feature.md'))) {
+              candidatePaths.push(`docs/features/${entry.name}/${sub.name}/feature.md`);
+            }
+          }
+        }
+      } else if (entry.name.endsWith('.md')) {
+        candidatePaths.push(`docs/features/${entry.name}`);
+      }
+      for (const relPath of candidatePaths) {
+        if (knownPaths.has(relPath)) continue;
+        const full = path.join(root, relPath);
+        const content = safeReadText(full) ?? '';
+        const heading = content.match(/^#\s+(.+)$/m)?.[1]?.trim() ?? path.basename(relPath, '.md');
+        const statusMatch = content.match(/Status:\s*\*?\*?([A-Z _-]+)\*?\*?/i)?.[1]?.trim() ?? 'DRAFT';
+        features.push({
+          id: heading.match(/^FEAT-\d+/i)?.[0]?.toUpperCase() ?? entry.name.toUpperCase().slice(0, 12),
+          title: heading,
+          version: '0.1.0',
+          status: statusMatch,
+          approval: 'Pending',
+          effectiveDate: '—',
+          filePath: relPath,
+        });
+      }
     }
   }
 
@@ -573,6 +586,7 @@ export function scanWorkspace(explicitRoot?: string): WorkspaceScanResult {
     logs,
     inbox,
     frameworkVersion: manifest?.version ?? pkg?.version ?? '2.1.0',
+    projectTopic: process.env.PROJECT_TOPIC || '1-in-2 SDLC · Vibe-Coding + SDD + TDD',
     hasProjectDashboard: fs.existsSync(path.join(workspaceRoot, 'project-dashboard')),
     skillTriggersAvailable,
     aeoReady,

@@ -1,0 +1,32 @@
+03-Agents-Development
+=====================
+
+Purpose: Author, review, approve, and evolve agent contracts in `docs/agents/` (`AGENT-###`) with mandatory Flat vs Modular developer inquiry and ADLC eval gates.
+Read trigger: MUST read before creating a new agent spec or modifying an existing agent.
+Applicability: Agentic-Development-Framework (ADLC / Multi-Agent / FDE)
+
+Prerequisites:
+- Read `docs/agents/README.md`, `docs/adlc.md`, `docs/ai-security.md`, `docs/connectors.md`, and `docs/change-control.md`.
+- All agent contracts live in `docs/agents/`; repository-level `specs/` is prohibited.
+
+Commands & Skills:
+- Commands: `/plan-ca-agent`, `/spec-check-ca-agent`, `/testing-ca-agent`, `/verify-ca-agent`, `/security-audit-ca-agent`, `/team-ecosystem-ca-agent`
+- Skills: `adlc-evals`, `fde-engagement`, `ml-evaluation`, `agentic-team-ecosystem`, `requirements-analysis`, `architecture-review`
+
+Procedure:
+1. Format Inquiry & Autonomy Tiering:
+   - **MANDATORY DEVELOPER PROMPT:** Ask the developer which layout to use for `docs/agents/`:
+     - Flat Mode: `docs/agents/NNN-agent-name.md`
+     - Modular Mode (Single-Agent Folder): `docs/agents/NNN-agent-name/{agent.md, evals.md, safety.md}`
+     - Modular Mode (Multi-Agent Domain Folder): `docs/agents/<domain>/NNN-agent-name/{agent.md, evals.md, safety.md}`
+   - Classify autonomy tier: `READ_ONLY`, `WRITE_WITH_HITL`, or `AUTONOMOUS_BOUNDED`.
+2. Intake & Authoring:
+   - Copy from `docs/agents/AGENT-TEMPLATE.md` (or `.agents/templates/AGENT-SPEC-TEMPLATE.md`).
+   - Assign canonical IDs: `AGENT-###`, `EVAL-AGENT###-##` (Given/When/Then), and `TEST-AGENT###-##`.
+3. AI Security & Tool Boundaries:
+   - Define least-privilege MCP/tool matrix, HITL gates, and prompt-injection defenses (`docs/ai-security.md`).
+4. Eval Gate & Approval:
+   - Run `/spec-check-ca-agent`, `python scripts/ai_security_check.py`, and `adlc-evals` (Golden, Trajectory, Rubric, Red-Team).
+   - Obtain human approval in `docs/approvals/APR-###.md` and update `docs/spec.md`.
+5. AgentOps & Logging:
+   - Maintain execution, eval, and trajectory logs in `logs/` (`logs/*.log`) with PII/secrets redacted.

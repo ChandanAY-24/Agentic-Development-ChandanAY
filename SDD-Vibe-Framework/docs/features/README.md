@@ -45,9 +45,45 @@ Adhere strictly to chosen format`"]:::start
     
     AutoTier -->|"Tier 1 / Tier 2"| FlatFormat["`**📄 Scaffold Flat Format**
 docs/features/NNN-name.md`"]:::flat
-    AutoTier -->|"Tier 3"| ModularFormat["`**📁 Scaffold Modular Format**
+    AutoTier -->|"Tier 3 (Single)"| ModularSingle["`**📁 Modular: Single-Feature**
 docs/features/NNN-name/`"]:::modular
+    AutoTier -->|"Tier 3 (Grouped)"| ModularGrouped["`**🗂️ Modular: Module Folder**
+docs/features/<module>/NNN-name/`"]:::modular
 ```
+
+### Supported `docs/features/` Layouts (Universal Per-Feature Basis)
+
+Different features in the **same project** can use different spec formats (Flat, Modular Single-Feature, or Modular Multi-Feature) while maintaining **globally unique `NNN` (`FEAT-###`) numbers** across `docs/features/`:
+
+1. **Flat Mode** (`docs/features/NNN-feature-example.md`) — one self-contained markdown file per feature:
+   ```text
+   docs/features/
+   ├── 001-feature-example1.md
+   └── 002-feature-example2.md
+   ```
+2. **Modular Mode** (`{acceptance.md, feature.md, test-plan.md}` per feature) — two supported folder layouts:
+   - **2.1 Single-Feature Module Folder** (one folder = one feature directly under `docs/features/`):
+     ```text
+     docs/features/
+     ├── 001-example-feature1/
+     │   ├── acceptance.md
+     │   ├── feature.md
+     │   └── test-plan.md
+     └── 002-example-feature2/
+         ├── acceptance.md
+         ├── feature.md
+         └── test-plan.md
+     ```
+   - **2.2 Multi-Feature Module Folder** (one module folder = multiple features grouped under `docs/features/<module-name>/`):
+     ```text
+     docs/features/
+     ├── example1/
+     │   ├── 001-feature-example1/{acceptance.md, feature.md, test-plan.md}
+     │   └── 002-feature-example2/{acceptance.md, feature.md, test-plan.md}
+     └── example2/
+         ├── 003-feature-example1/{acceptance.md, feature.md, test-plan.md}
+         └── 004-feature-example2/{acceptance.md, feature.md, test-plan.md}
+     ```
 
 ---
 

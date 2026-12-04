@@ -1,9 +1,17 @@
 # Changelog
 
-All notable changes to **SDD-Vibe** are documented in this file.
+All notable changes to **Agentic-SDD-Vibe** (`SDD-Vibe-Framework/` & `Agentic-Development-Framework/`) are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Changed
+- **Dual-Framework Separation (`Agentic-SDD-Vibe`):**
+  - **`SDD-Vibe-Framework/` (Pure 1-in-2 SDLC):** Focused exclusively on deterministic software development (`docs/features/`, Vibe-Coding Stage A `:3000` + SDD/TDD Stage B, 17 canonical `*-ca-agent` commands, 17 skills). Removed ADLC, 14-team ecosystem, FDE, and ML/LLM fine-tuning bloat.
+  - **`Agentic-Development-Framework/` (Pure ADLC):** Standalone framework for autonomous AI agents, `AGENT-###` contracts (`docs/agents/`), 14-team `agentic-team-ecosystem` (`/team-ecosystem-ca-agent` + `/team-1-ca-agent`..`/team-14-ca-agent`, 32 commands, 21 skills), Golden/Trajectory/Red-Team evals, Forward Deployed Engineering (FDE), ML/LLM fine-tuning, and OWASP LLM/Agentic Top-10 security (`scripts/ai_security_check.py`).
+  - **Root & AEO Sync:** Updated `README.md`, `GEMINI.md`, `docs/index.html`, `docs/llms.txt`, `llms.txt`, and `llms-full.txt` to document both frameworks and their independent or `HYBRID` composition.
 
 ## [2.2.0] - 2026-12-03
 

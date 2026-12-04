@@ -30,10 +30,6 @@ argument-hint: "[FEAT-### or docs/features path]"
 6. **MUST** run `python scripts/check_docs.py` and report its real output.
 7. **MUST** report a PASS/FAIL table per check, blocking issues and the next authorized action. Never modify the spec during the check.
 
-## Ecosystem Team Mapping (Optional JIT)
-- **Step & Teams:** `Step 2 / Gate` → **Team 2** (`/team-2-ca-agent`) + **Team 8** (`/team-8-ca-agent`) | **Playbook:** `.agents/skills/agentic-team-ecosystem/references/02-discovery-design-dev-teams.md`
-- **Best Git Reference (Rank #1):** [`google/elephant-goldfish-model`](https://github.com/google/elephant-goldfish-model) (`Tier 1`)
-
 ## Stop conditions
 
 **MUST** stop on an unauthorized feature, baseline conflict, credential exposure, failed blocking gate, or missing approval.

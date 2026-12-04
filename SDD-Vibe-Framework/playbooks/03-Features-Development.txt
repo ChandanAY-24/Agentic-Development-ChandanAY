@@ -14,13 +14,14 @@ Commands & Skills:
 - Skills: Core repo skills (`requirements-analysis`, `spec-validator`, `architecture-review`).
 
 Procedure:
-1. Format Inquiry & Complexity Categorization:
+1. Format Inquiry & Complexity Categorization (Universal Per-Feature Basis):
    - **MANDATORY DEVELOPER PROMPT:** Always ask the developer:
-     "Would you prefer this specification in Flat format (docs/features/NNN-name.md) or Modular format (docs/features/NNN-name/{feature,acceptance,test-plan}.md)?"
+     "Would you prefer this specification in 1. Flat Mode (docs/features/NNN-name.md), 2.1 Modular Single-Feature Folder (docs/features/NNN-name/{feature,acceptance,test-plan}.md), or 2.2 Modular Multi-Feature Module Folder (docs/features/<module>/NNN-name/{feature,acceptance,test-plan}.md)?"
+   - Different features in the same project can use different spec formats while keeping `NNN` (`FEAT-###`) globally unique.
    - If developer does not specify, classify by complexity tier:
-     - Tier 1 (Easy, 1-2 files): Flat format.
-     - Tier 2 (Intermediate, 3-6 files): Flat format.
-     - Tier 3 (Hard/Complex, 7+ files): Modular format.
+     - Tier 1 (Easy, 1-2 files): Flat Mode.
+     - Tier 2 (Intermediate, 3-6 files): Flat Mode.
+     - Tier 3 (Hard/Complex, 7+ files): Modular Mode (2.1 or 2.2).
 2. Intake & Authoring:
    - Copy from `docs/features/FEATURE-TEMPLATE.md`.
    - Assign canonical IDs: `FEAT-###`, `FR-FEAT###-##`, `NFR-FEAT###-##`, `AC-FEAT###-##` (Given/When/Then), and `TEST-FEAT###-##`.

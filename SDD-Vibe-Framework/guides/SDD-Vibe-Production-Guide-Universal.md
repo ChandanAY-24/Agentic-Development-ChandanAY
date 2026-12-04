@@ -54,7 +54,7 @@ flowchart LR
 - **Never Code Speculatively:** Inspect `AGENTS.md`, `docs/INDEX.md`, and `docs/constitution.md` before writing code.
 - **Pre-Prompting Domain & System Design Synthesis:** Establish domain vocabulary, compliance rules, and HLD/LLD before Prompt 1.
 - **Mandatory Development Logging (`logs/`):** Write all sanitized dev, test, server, and error logs to `logs/dev.log`, `logs/test.log`, `logs/server.log`, and `logs/error.log`.
-- **Single-Feature Pacing & Dual Spec Format:** Build one `FEAT-###` at a time using Flat (`docs/features/NNN-name.md`) for Tier 1–2 or Modular (`docs/features/NNN-name/{feature,acceptance,test-plan}.md`) for Tier 3.
+- **Single-Feature Pacing & Universal Spec Format:** Build one `FEAT-###` at a time using Flat (`docs/features/NNN-name.md`) for Tier 1–2, Modular 2.1 (`docs/features/NNN-name/{feature,acceptance,test-plan}.md`), or Modular 2.2 (`docs/features/<module>/NNN-name/{feature,acceptance,test-plan}.md`) for Tier 3.
 
 ---
 
@@ -111,7 +111,7 @@ Replace these placeholders when adapting this guide to any project:
 3. Use dedicated chat tabs per Group/Step (e.g., Tab 1: `/team-ecosystem-ca-agent` + `/plan-ca-agent`, Tab 2: `/run-ca-agent`, Tab 3: `/tdd-ca-agent`, Tab 4: `/dashboard-ca-agent`) to keep context windows lean.
 
 ### External Skill Mapping & Exact Trigger Timing (Max 1–3/Step, Rank #1 Only)
-All external skills require the **5-Point Security Vetting Checklist** ([`07-curated-external-skills-registry.md`](../.agents/skills/agentic-team-ecosystem/references/07-curated-external-skills-registry.md)) before installation:
+All external skills require the **5-Point Security Vetting Checklist** ([`docs/skills.md`](../docs/skills.md)) before installation:
 - **Core (Always-On):** `anthropics/skills`, `claude-mem`, `serena`, `playwright`, `gitleaks`.
 - **Step 1 (Discovery):** `grill-me` (Team 2 + Team 14 requirement grilling) → triggers `/plan-ca-agent`.
 - **Step 2 (Architecture):** `find-skill` (Team 2 verified skill lookup) → triggers `/task-ca-agent`.
